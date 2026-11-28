@@ -65,7 +65,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
 
       // ---- 코스 (legacy 값 그대로) ----
       const NQ = ext ? ext.quizzes.length : 2;
-      const L = ext ? Math.round(45400 * (1 + Math.max(0, NQ - 5) * 0.12)) : 33600; // 레슨: 퀴즈 존이 5곳보다 많으면 코스도 길게 // 코스 길이: 42000의 80% (원장님 요청으로 20% 짧게) — 퀴즈 · 레인 · 빗길 · 바나나 위치도 비율대로 함께 줄어듦
+      const L = ext ? Math.round(45400 * 0.8 * (1 + Math.max(0, NQ - 5) * 0.12)) : 33600; // 레슨 코스 20% 짧게 (퀴즈 수는 그대로) // 레슨: 퀴즈 존이 5곳보다 많으면 코스도 길게 // 코스 길이: 42000의 80% (원장님 요청으로 20% 짧게) — 퀴즈 · 레인 · 빗길 · 바나나 위치도 비율대로 함께 줄어듦
       const LS = L / 22100;
       const RW = Math.min(310, W * 0.76); // 도로를 넓게 (원래 232 / 58%)
       const AMP = Math.max(26, (W - RW) / 2 - 10);
@@ -102,7 +102,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
       const inRain = (d) => d > RAIN.d0 && d < RAIN.d1;
       let rainShown = false;
       const LANE_LEN = 900;
-      const LZ = ext ? ext.lanes.slice(0, 4).map((ln, i) => ({ d: Math.round(L * [0.2, 0.42, 0.64, 0.86][i]), target: ln.target, word: ln.word, labels: ln.labels, hint: ln.hint, done: false, shown: false })) : [0.2, 0.55, 0.88].map((f) => { // 품사 레인 5 → 3 (운전 구간을 넉넉하게)
+      const LZ = ext ? ext.lanes.slice(0, 4).map((ln, i) => ({ d: Math.round(L * [0.2, 0.42, 0.64, 0.86][i]), target: ln.target, word: ln.word, def: ln.def, labels: ln.labels, hint: ln.hint, done: false, shown: false })) : [0.2, 0.55, 0.88].map((f) => { // 품사 레인 5 → 3 (운전 구간을 넉넉하게)
         const target = bagPick('kart-pos', ['명사', '동사', '형용사', '부사']); // 레인 품사도 골고루
         const word = bagPick(`kart-${target}`, mg.pos[target]);
         const others = ['명사', '동사', '형용사', '부사'].filter((x) => x !== target);
@@ -572,14 +572,14 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
               const show = z && ME.d < start;
               if (show && laneShown !== z) {
                 laneShown = z; laneBigUntil = performance.now() + 1800; // 처음엔 화면 가운데 크게 → 위로 올라가서 계속 반짝
-                laneEl.innerHTML = `<span class="kl-t">🛣️ ${ext ? (z.hint || '뜻 레인') : '품사 레인'}</span><b>${z.word}</b><em>${z.labels.map((l) => `<i>${l}</i>`).join('')}</em><u id="lzDist"></u>`; // 맨 위 한 줄로 작게 (도로를 가리지 않게)
+                laneEl.innerHTML = `<span class="kl-t">🛣️ ${ext ? (z.hint || '뜻 레인') : '품사 레인'}</span>${z.def ? `<b class="kdef">${z.def}</b>` : `<b>${z.word}</b>`}<em>${z.labels.map((l) => `<i>${l}</i>`).join('')}</em><u id="lzDist"></u>`; // 맨 위 한 줄로 작게 (도로를 가리지 않게)
               }
               if (!show) laneShown = null;
-              laneEl.className = `klane${show ? ' on' : ''}${show && performance.now() < laneBigUntil ? ' big' : ''}${show && start - ME.d < 300 ? ' flash' : ''}`;
+              laneEl.className = `klane${show && z.def ? ' hasdef' : ''}${show ? ' on' : ''}${show && performance.now() < laneBigUntil ? ' big' : ''}${show && start - ME.d < 300 ? ' flash' : ''}`;
               if (show) { const dEl = laneEl.querySelector('#lzDist'); if (dEl) dEl.textContent = `${Math.ceil((start - ME.d) / 10)}m`; }
             }
             LZ.forEach((z) => {
-              if (!z.shown && ME.d > z.d - LANE_LEN - 1700) { z.shown = true; MSG.textContent = ext ? `🛣️ 단어 레인! 「<span class="tg">${z.word}</span>」의 ${z.hint || '뜻'} 레인으로!` : `🛣️ 품사 레인! 「<span class="tg">${z.word}</span>」의 품사 레인으로 달려라!`; lsfx([660, 880], 'square', 0.06, 0.05); }
+              if (!z.shown && ME.d > z.d - LANE_LEN - 1700) { z.shown = true; MSG.textContent = ext ? (z.def ? '🛣️ 영영풀이 레인! 위 풀이에 알맞은 단어 레인으로!' : `🛣️ 단어 레인! 「<span class="tg">${z.word}</span>」의 ${z.hint || '뜻'} 레인으로!`) : `🛣️ 품사 레인! 「<span class="tg">${z.word}</span>」의 품사 레인으로 달려라!`; lsfx([660, 880], 'square', 0.06, 0.05); }
               if (!z.done && ME.d >= z.d) {
                 z.done = true;
                 const c = cx(z.d);
@@ -642,7 +642,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
               rr(c - 92, ys - 20, 184, 34, 12, '#FFFBF0');
               ctx.strokeStyle = '#E0453A'; ctx.lineWidth = 3; roundRect(ctx, c - 92, ys - 20, 184, 34, 12); ctx.stroke();
               ctx.font = "400 18px Jua, 'Noto Sans KR', sans-serif"; ctx.textAlign = 'center'; ctx.fillStyle = '#E0453A';
-              ctx.fillText(ext ? `「${z.word}」 ${z.hint || '뜻'} 레인으로!` : `「${z.word}」 품사 레인으로!`, c, ys + 3); ctx.textAlign = 'left';
+              ctx.fillText(ext ? (z.def ? '📖 영영풀이에 맞는 단어 레인으로!' : `「${z.word}」 ${z.hint || '뜻'} 레인으로!`) : `「${z.word}」 품사 레인으로!`, c, ys + 3); ctx.textAlign = 'left';
             }
             // 끝 판정선
             if (y1 > -10 && y1 < H + 10) { const c = cx(z.d); ctx.fillStyle = '#FFD43B'; ctx.fillRect(c - RW / 2, y1 - 3, RW, 6); }

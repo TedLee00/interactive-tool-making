@@ -342,3 +342,9 @@
 .mg-run .mg-mission b { display: inline; font-size: 15px; line-height: 1.25; }
 .mg-run .mg-mission em { font-size: 11px; line-height: 1.25; margin-top: 1px; }
 
+.klane b.kdef { display: block !important; font-family: 'Noto Sans KR', sans-serif; font-weight: 800; font-size: 17px; line-height: 1.3; color: #2B2350; -webkit-text-stroke: 0; margin: 2px 0 4px; }
+.klane.flash b.kdef { animation: none; }
+.mg-kart .klane b.kdef, .mg-kart .klane.big b.kdef { font-size: 16px !important; -webkit-text-stroke: 0 !important; flex-basis: 100%; white-space: normal; color: #2B2350; }
+.mg-kart .klane.big b.kdef { font-size: 20px !important; }
+.mg-kart .klane.hasdef { flex-wrap: wrap; white-space: normal; justify-content: center; row-gap: 3px; }
+.mg-kart .klane.hasdef .kl-t { flex-basis: 100%; }
