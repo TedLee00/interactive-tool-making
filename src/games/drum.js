@@ -202,10 +202,11 @@ export function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], 
 function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
   let SONG = SONGS[song] || SONGS[1];
   WORDBANK = ext?.words || null;
-  if (ext) { // 곡 길이 +20% · 단계(속도)도 같은 비율로 · 퀴즈 5번을 고르게
-    const bars = Math.round(SONG.bars * 1.2);
+  if (ext) { // 곡 길이 (기본의 1.2배 → 원장님 요청으로 20% 줄여 0.96배) · 단계(속도)도 같은 비율로 · 퀴즈 5번을 고르게
+    const LEN = 1.2 * 0.8;
+    const bars = Math.round(SONG.bars * LEN);
     const nq = ext.quizzes.length || 5;
-    SONG = { ...SONG, bars, tiers: SONG.tiers.map((t) => Math.round(t * 1.2)), quizAt: Array.from({ length: nq }, (_, k) => Math.round(bars * (0.14 + (0.7 * k) / Math.max(1, nq - 1)))) };
+    SONG = { ...SONG, bars, tiers: SONG.tiers.map((t) => Math.round(t * LEN)), quizAt: Array.from({ length: nq }, (_, k) => Math.round(bars * (0.14 + (0.7 * k) / Math.max(1, nq - 1)))) };
   }
   applySong(SONG);
   const isEncore = !ext && (song === 'encore' || song === 'rock' || song === 'kpop');

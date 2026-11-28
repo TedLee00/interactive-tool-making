@@ -109,7 +109,8 @@ function newRun(name, char) {
   const sent = shuffle(data.sentences.map((_, i) => i));
   const sents = [0, 1, 2].map((r) => sent.slice(r * KART_Q, r * KART_Q + KART_Q));
   const hard = shuffle(W.map((w, i) => (HARD.includes(w.w) ? i : -1)).filter((i) => i >= 0)).slice(0, 12);
-  const lanes = [0, 1, 2].map((r) => hard.slice(r * 4, r * 4 + 4).map((wi, k) => ({ wi, e2k: k % 2 === 0 })));
+  // 레인 4번: 영어→뜻 · 📖 영영풀이→단어 · 뜻→영어 · 📖 영영풀이→단어 (어려운 단어 · 매력적인 오답)
+  const lanes = [0, 1, 2].map((r) => hard.slice(r * 4, r * 4 + 4).map((wi, k) => ({ wi, e2k: k === 0, def: k % 2 === 1 })));
   // 💬 대화문 사격장 2판 × 5문장 = 10문장
   const dl = shuffle(data.dialogs.map((_, i) => i));
   const dlgs = [dl.slice(0, 5), dl.slice(5, 10)];
@@ -326,7 +327,7 @@ function gameGate(k) {
   const info = {
     drum: `<p>떨어지는 <b>학습지 단어</b>를 박자에 맞춰 쿵! 짝! (영어 ↔ 한글 — 치면 뜻이 바뀌어요)<br>중간에 <b>문법 퀴즈 5번</b> — ${GRAM_LABEL}</p>
       <ul><li>⏱ 한 문제 <b>1분</b> (푸는 동안 연주는 잠깐 멈춤)</li><li>⭕ 정답이면 <b>🥁 드럼 솔로 + 관객 환호</b></li><li>문법 정답 1개마다 총점 <b>+500</b></li></ul>`,
-    kart: `<p>6명 레이스! 퀴즈 존 <b>${KART_Q}곳</b>에서 <b>교과서 본문 핵심 문장</b>의 빈칸을 채우고<br><b>단어 레인 4번</b>에서는 알맞은 뜻(단어) 레인으로 달려요</p>
+    kart: `<p>6명 레이스! 퀴즈 존 <b>${KART_Q}곳</b>에서 <b>교과서 본문 핵심 문장</b>의 빈칸을 채우고<br><b>단어 레인 4번</b>에서는 알맞은 뜻 · 단어 레인으로 달려요 (📖 어려운 <b>영영풀이</b> 2번 포함)</p>
       <ul><li>✍️ 빈칸 2~3개 · 알맞은 말 묶음 고르기 (<b>1분</b>)</li><li>🛣 단어 레인 정답 → 부스터 + 게이지 50%</li><li>영작 · 레인 정답마다 총점 <b>+500 / +200</b></li></ul>`,
     shoot: g.round === 1 ? `<p><b>1판 · 단어 배열</b> — 위에 뜬 <b>한글 대화문</b>을 보고<br>영어 단어 과녁을 순서대로 쏴서 문장을 완성해요</p>
       <ul><li>⏱ 문장당 <b>30초</b>(긴 문장은 더 길게) · 대화 핵심 <b>${data.dialogs.length}문장</b></li><li>⚠️ 헷갈리는 <b>오답 단어 과녁</b>이 많이 섞여 있어요</li><li>순서가 틀린 과녁은 -100 · -1초 · 문장 완성마다 총점 <b>+300</b></li></ul>`
@@ -355,11 +356,12 @@ function drumWords() {
 // 🛣️ 단어 레인 매력적인 오답: 철자 · 뜻이 비슷해서 헷갈리는 말 (ko = 영어→뜻 레인, en = 뜻→영어 레인)
 const CONF = C.conf || {};
 function laneSet(r) {
-  return (S.lanes[r] || []).map(({ wi, e2k }) => {
+  return (S.lanes[r] || []).map(({ wi, e2k, def }) => {
     const w = W[wi];
     const lab = (x) => (e2k ? koShort(x) : x.w);
     const C = CONF[w.w];
     const others = C ? (e2k ? C.ko : C.en) : shuffle(W.filter((x, k) => k !== wi && x.p === w.p)).slice(0, 2).map(lab);
+    if (def) return { word: '영영풀이', def: `${POS[w.p] || ''} ${w.def}`.trim(), target: w.w, labels: shuffle([w.w, ...others]), hint: '📖 영영풀이 → 알맞은 단어' };
     return { word: e2k ? w.w : koShort(w), target: lab(w), labels: shuffle([lab(w), ...others]), hint: e2k ? '뜻' : '영어 단어' };
   });
 }
