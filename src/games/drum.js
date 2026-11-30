@@ -455,7 +455,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
       }
 
       // ---- 🎓 퀴즈 타임 ----
-      const qLayer = document.createElement('div'); qLayer.className = 'dq'; ctx.layer.appendChild(qLayer);
+      const qLayer = document.createElement('div'); qLayer.className = ext ? 'dq lesson' : 'dq'; ctx.layer.appendChild(qLayer);
       const esc2 = (x) => String(x).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
       // 🎓 퀴즈는 '상' 난이도만, 그리고 뒤로 갈수록 더 어렵게
       //   1번: 영어 청크 품사+단위(짧은 문장) → 2번: 한글 청크 품사+단위 → 3번: 문장 성분(자리) → 4·5번: 가장 긴 문장(성분 · 청크)
@@ -519,6 +519,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
         if (ext) {
           qLayer.querySelectorAll('.dq-o button').forEach((bt) => { bt.disabled = true; if (bt.dataset.p === Q.ans) bt.classList.add('right'); else if (bt.dataset.p === p) bt.classList.add('wrong'); });
           const x = qLayer.querySelector('.dq-x');
+          setTimeout(() => qLayer.scrollTo({ top: qLayer.scrollHeight, behavior: 'smooth' }), 60); // 해설이 화면 아래로 가려지지 않게
           if (ok) {
             const left = Math.max(0, Q.tEnd - clock()); const bonus = 1000 + Math.round((left / Q.dur) * 1000);
             S.qOk++; S.qPts = (S.qPts || 0) + (Q.pts || 0); S.lvl = Math.min(4, S.lvl + 1); S.score += bonus; S.fever = 8 * 8 * STEP; S.shield = 3; S.pendingJam = true; fanfare(); cheer(2.6, 1);
