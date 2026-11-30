@@ -138,12 +138,12 @@ export function playShoot({ ext = null } = {}) {
         }
         const r = R.pool === 'chunks' ? 36 : 31;
         const ry = rows();
-        if (ORDER) { // 대사 카드: 넓은 카드가 줄마다 천천히 지나감
+        if (ORDER) { // 대사 카드: 넓은 카드가 줄마다 지나감 (42 → 70: 한 장이 지나가는 시간 약 18초 → 11초, 대사를 더 자주 볼 수 있게)
           const cw = Math.min(ctx.W - 24, 340); const ch = 58;
           const freeC = [0, 1, 2].filter((row) => { const dir = row % 2 ? -1 : 1; const x0 = dir > 0 ? -cw / 2 : ctx.W + cw / 2; return !S.targets.some((t) => t.alive && t.row === row && Math.abs(t.x - x0) < cw + 30); });
           if (!freeC.length) return;
           const row = pick(freeC); const dir = row % 2 ? -1 : 1;
-          S.targets.push({ kind: 'card', row, label, good: false, x: dir > 0 ? -cw / 2 : ctx.W + cw / 2, y: ry[row], vx: 42 * dir, w: cw, h: ch, r: ch / 2, t: 0, alive: true });
+          S.targets.push({ kind: 'card', row, label, good: false, x: dir > 0 ? -cw / 2 : ctx.W + cw / 2, y: ry[row], vx: 70 * dir, w: cw, h: ch, r: ch / 2, t: 0, alive: true });
           return;
         }
         const lvl = ext ? 0 : Math.min(6, S.round * 1.5); // 라운드마다 조금씩 빨라짐
@@ -377,7 +377,7 @@ export function playShoot({ ext = null } = {}) {
           S.pops.forEach((q) => { q.life -= dt; }); S.pops = S.pops.filter((q) => q.life > 0);
           S.spawnT -= dt;
           const alive = S.targets.filter((t) => t.alive).length;
-          if (S.spawnT <= 0 && alive < (ORDER ? 4 : ext ? 8 : 6)) { spawn(); S.spawnT = ORDER ? 1.6 : ext ? 0.5 : Math.max(0.45, 0.78 - S.round * 0.08); }
+          if (S.spawnT <= 0 && alive < (ORDER ? 4 : ext ? 8 : 6)) { spawn(); S.spawnT = ORDER ? 1.1 : ext ? 0.5 : Math.max(0.45, 0.78 - S.round * 0.08); }
           S.targets.forEach((t) => {
             t.t += dt;
             if (t.kind === 'snack') { t.x += t.vx * dt; t.ty = t.y + Math.sin(t.t * 7) * 16; /* 더 빠르고 작고, 위아래로 출렁 */ if (t.x < -70 || t.x > ctx.W + 70) t.alive = false; }
