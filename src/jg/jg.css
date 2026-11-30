@@ -238,3 +238,19 @@ body.jg { background: linear-gradient(180deg, #FFF4E3 0%, #FFE7EC 55%, #E9F1FF 1
 .demo-chk { margin-top: 10px; text-align: center; }
 .demo-chk button { width: 100%; min-height: 44px; border-radius: 12px; border: 2px solid #E0B44A; background: #FFF6DA; font-family: 'Jua', sans-serif; font-size: 16px; color: #7A4A0A; }
 .demo-chk p { margin: 8px 0 0; font-size: 14px; line-height: 1.5; }
+
+/* 📱 게임 속 문제: 보기(①~⑤)가 화면 아래로 잘리지 않게 — 화면 안에 맞추고, 그래도 길면 스크롤 */
+.dq.lesson { top: 6px; bottom: 6px; display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.dq.lesson .dq-card { margin: auto 0; padding: 10px 10px 8px; }
+.dq.lesson .dq-t { font-size: 18px; line-height: 1.25; }
+.dq.lesson .dq-t small { font-size: 12px; }
+.dq.lesson .dq-s { margin: 6px 0 2px; font-size: 16px; line-height: 1.45; }
+.dq.lesson .dq-o.col { gap: 5px; }
+.dq.lesson .dq-o.col button { min-height: 38px; padding: 5px 10px; font-size: 14.5px; line-height: 1.35; }
+.mg-freeze.lesson { justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 8px 10px; gap: 6px; }
+.mg-freeze.lesson > * { flex-shrink: 0; }
+.mg-freeze.lesson > :first-child { margin-top: auto; }
+.mg-freeze.lesson > :last-child { margin-bottom: auto; }
+.mg-freeze.lesson .card { max-height: none; overflow: visible; padding: 12px; }
+.mg-freeze.lesson .fz-head b { font-size: 22px; }
+.mg-freeze.lesson .kq-o .opt { min-height: 40px; font-size: 14.5px; }

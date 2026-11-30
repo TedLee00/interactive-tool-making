@@ -518,7 +518,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
           const fb = document.createElement('div');
           fb.className = `fz-fb ${ok ? 'ok' : 'no'}`;
           fb.innerHTML = `<b>${ok ? '정답! ⚡ 게이지 +60%!' : i === null ? '⏰ 시간 초과!' : '아쉬워요!'}</b><span class="kq-full">${q.full}</span>${q.tip ? `<small>💡 ${q.tip}</small>` : ''}`;
-          box.appendChild(fb);
+          box.appendChild(fb); setTimeout(() => box.scrollTo({ top: box.scrollHeight, behavior: 'smooth' }), 60); // 해설이 아래로 가려지지 않게
           if (ok) { quizzes.ok++; quizzes.pts = (quizzes.pts || 0) + (q.pts || 0); streak++; gauge = Math.min(1, gauge + 0.6); ME.boost = 1.3; if (!E.comboCallout(streak, `영작 ${streak}연속!`)) E.sfx('ok'); }
           else { streak = 0; gauge = Math.max(0, gauge - 0.35); lsfxNo(); }
           setTimeout(() => { box.remove(); MSG.textContent = ok ? '⚡ 게이지 +60%! 악셀을 꾹!' : '다음 퀴즈 존에서 만회하자!'; mode = 'race'; }, ok ? 1800 : 3800);
