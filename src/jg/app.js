@@ -263,8 +263,8 @@ function question() {
   const base = WORD_PTS[it.k][it.f][lv];
   const head = `<div class="qtag"><span class="l l${w.l}">Lesson ${w.l}</span><span>${it.k === 'def' ? '📖 영영풀이' : '✏️ 문장 넣기'}</span><span class="${it.f}">${it.f === 'mc' ? '객관식' : '⌨️ 직접 쓰기'}</span><span class="lv lv${lv + 1}">${WLAB[lv]}</span><span class="pt">${base}점</span><em>${S.i + 1}번</em></div>`;
   const prompt = it.k === 'def'
-    ? `<p class="ask">다음 영영풀이에 알맞은 ${w.p === 'phr' ? '표현' : '단어'}는?</p><div class="def"><small>${POS[w.p]}</small>${esc(w.def)}</div>`
-    : `<p class="ask">빈칸에 알맞은 ${w.p === 'phr' ? '표현' : '단어'}는?</p><div class="sen">${blankHTML(w.ex)}</div>`;
+    ? `<p class="ask">다음 영영풀이에 알맞은 ${w.p === 'phr' ? '표현은' : '단어는'}?</p><div class="def"><small>${POS[w.p]}</small>${esc(w.def)}</div>`
+    : `<p class="ask">빈칸에 알맞은 ${w.p === 'phr' ? '표현은' : '단어는'}?</p><div class="sen">${blankHTML(w.ex)}</div>`;
   let body;
   let opts = null;
   if (it.f === 'mc') {
