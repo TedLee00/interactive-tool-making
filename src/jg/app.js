@@ -26,7 +26,7 @@ const data = C.data; const ID = C.id;
 const DEMO = new URLSearchParams(location.search).get('try') === C.demo;
 const KEY = DEMO ? `${ID}.demo.v2` : `${ID}.save.v2`;
 const KART_Q = C.kartQ || 5; // 카트 한 판의 본문 영작 퀴즈 존 수
-const MUSIC = 'jgBox'; // 🎀 부드럽고 귀여운 오르골 곡
+const MUSIC = 'jgHop'; // 🌞 가볍고 경쾌한 우쿨렐레 · 글로켄 곡
 const WORD_SEC = 30; const GAME_Q_SEC = 60; const PASS_CUT = 90;
 const W = data.words;
 const N_ITEMS = W.length * 2;
