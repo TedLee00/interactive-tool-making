@@ -10,9 +10,9 @@
  *  - 명예의전당    : 게임별 1~10위 (점수가 기록될 때마다 새로 정리) · 원정대 총점은 난이도(하/중/상)별로 따로
  */
 const SHEET = '품사원정대_점수';
-const GAME_NAME = { shoot: '품사 사격장', run: '청크런', kart: '청크 카트', crane: '청크 크레인', drum: '품사 드럼', 'board-low': '원정대 총점 (하)', 'board-mid': '원정대 총점 (중)', 'board-high': '원정대 총점 (상)', 'jg78-total': '정관중 L7·8 총점', 'jg78-drum': '정관중 L7·8 드럼 합계', 'jg78-kart': '정관중 L7·8 카트 합계', 'jg78-shoot': '정관중 L7·8 대화문 합계', 'sj78-total': '신정·서생중2 L7·8 총점', 'sj78-drum': '신정·서생중2 드럼 합계', 'sj78-kart': '신정·서생중2 카트 합계', 'sj78-shoot': '신정·서생중2 대화문 합계' };
+const GAME_NAME = { shoot: '품사 사격장', run: '청크런', kart: '청크 카트', crane: '청크 크레인', drum: '품사 드럼', 'board-low': '원정대 총점 (하)', 'board-mid': '원정대 총점 (중)', 'board-high': '원정대 총점 (상)', 'jg78-total': '정관중 L7·8 총점', 'jg78-drum': '정관중 L7·8 드럼 합계', 'jg78-kart': '정관중 L7·8 카트 합계', 'jg78-shoot': '정관중 L7·8 대화문 합계', 'sj78-total': '신정·서생중2 L7·8 총점', 'sj78-drum': '신정·서생중2 드럼 합계', 'sj78-kart': '신정·서생중2 카트 합계', 'sj78-shoot': '신정·서생중2 대화문 합계', 'jg2l78-total': '정관중2 L7·8 총점', 'jg2l78-drum': '정관중2 L7·8 드럼 합계', 'jg2l78-kart': '정관중2 L7·8 카트 합계', 'jg2l78-shoot': '정관중2 L7·8 대화문 합계' };
 // 📚 학습 앱별 성적표 탭 (앱이 보내는 tab 이름 중 이것만 받음)
-const LESSON_TABS = ['정관중L78', '신정서생중2_L78'];
+const LESSON_TABS = ['정관중L78', '신정서생중2_L78', '정관중2_L78'];
 const lessonTab_ = (t) => (LESSON_TABS.indexOf(String(t)) >= 0 ? String(t) : LESSON_TABS[0]);
 const SNACK_NAME = { choco: '초코파이', cake: '오예스', cookie: '오예스 쿠키앤크림' };
 
