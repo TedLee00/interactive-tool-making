@@ -130,7 +130,7 @@ function makeChart() {
     if (WORDBANK && WORDBANK[n.pos]?.length) {
       if (!bags[n.pos]?.length) bags[n.pos] = shuffle(WORDBANK[n.pos].slice());
       const it = bags[n.pos].pop(); const ko = Math.random() < 0.5;
-      n.word = ko ? it.ko : it.en; n.alt = ko ? it.en : it.ko; return;
+      n.word = ko ? it.ko : it.en; n.alt = it.alt || (ko ? it.en : it.ko); return; // alt: 치면 바뀌는 말 (품사 레슨: 품사 이름)
     }
     if (n.pos === '접속사') { n.word = pick(CONJ); return; }
     if (!bags[n.pos]?.length) bags[n.pos] = shuffle(data.pos[n.pos].slice());
@@ -196,8 +196,8 @@ function encoreAsk(score) {
   });
 }
 /** 📚 레슨 모드 (정관중 L7·8 앱): 곡을 30% 길게 · 문법 퀴즈 4번(각 1분, 푸는 동안 연주 멈춤) · 정답이면 드럼 솔로 + 환호 */
-export function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], quizSec = 60, prizeNote = '', words = null, gramLabel = 'to부정사 · 비인칭 it · 수여동사 · 시간 접속사' } = {}) {
-  return playDrumSong({ song, ext: { round, rounds, quizzes, quizSec, prizeNote, words, gramLabel } });
+export function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], quizSec = 60, prizeNote = '', words = null, gramLabel = 'to부정사 · 비인칭 it · 수여동사 · 시간 접속사', title = '', noteHow = '', quizLabel = '' } = {}) {
+  return playDrumSong({ song, ext: { round, rounds, quizzes, quizSec, prizeNote, words, gramLabel, title, noteHow, quizLabel } });
 }
 function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
   let SONG = SONGS[song] || SONGS[1];
@@ -215,12 +215,12 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
     id: 'drum',
     rankId: ext ? false : undefined,
     rewardHTML: ext ? (r) => `<span class="co">📚 문법 <b>${r.qOk}/${r.qN}</b> 정답</span>` : undefined,
-    title: ext ? `🥁 문법 드럼 ${ext.round}/${ext.rounds}` : isKpop ? '🎧 앵앵콜 K-POP' : isRock ? '🤘 앙코르 록' : isEncore ? '🎤 앙코르 드럼' : '🥁 품사 드럼',
-    subtitle: ext ? `${SONG.title.replace(/^\S+\s/, '')} · 연주하다가 문법 퀴즈 5번!` : isKpop ? '난이도 ★★★★★ · K-POP — 연주 4구간' : isRock ? '난이도 ★★★★ · 신나는 록 — 연주 4구간' : isEncore ? '난이도 ★★★★ · 통통 튀는 펑키 — 연주 4구간' : `${SONG.title} · 단어가 북에 닿을 때 쿵! 짝!`,
+    title: ext ? `${ext.title || '🥁 문법 드럼'} ${ext.round}/${ext.rounds}` : isKpop ? '🎧 앵앵콜 K-POP' : isRock ? '🤘 앙코르 록' : isEncore ? '🎤 앙코르 드럼' : '🥁 품사 드럼',
+    subtitle: ext ? `${SONG.title.replace(/^\S+\s/, '')} · 연주하다가 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번!` : isKpop ? '난이도 ★★★★★ · K-POP — 연주 4구간' : isRock ? '난이도 ★★★★ · 신나는 록 — 연주 4구간' : isEncore ? '난이도 ★★★★ · 통통 튀는 펑키 — 연주 4구간' : `${SONG.title} · 단어가 북에 닿을 때 쿵! 짝!`,
     howto: ext ? [
       '<span class="hk r">🥁 북에 닿을 때</span> 그 품사 버튼을 <b>쿵!</b>',
-      `<span class="hk y">📚 문법 퀴즈 5번</span> ${ext.gramLabel}`,
-      '<span class="hk c">🔤 학습지 단어 노트</span> 영어 ↔ 한글 — 치면 뜻이 바뀌어요!',
+      `<span class="hk y">📚 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번</span> ${ext.gramLabel}`,
+      ext.noteHow || '<span class="hk c">🔤 학습지 단어 노트</span> 영어 ↔ 한글 — 치면 뜻이 바뀌어요!',
       '<span class="hk p">⏱ 한 문제 1분</span> 푸는 동안 연주는 잠깐 멈춤 · 정답이면 <b>🥁 드럼 솔로 + 환호!</b>',
       ext.prizeNote ? `<span class="hk g">🏆 상품</span> ${ext.prizeNote}` : '',
     ].filter(Boolean) : [
@@ -489,7 +489,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
         if (ext) { // 📚 레슨: 1분 동안 연주를 멈추고 문법 문제
           S.paused = true; S.pauseLast = clock();
           S.quiz = { ...Q, tEnd: clock() + ext.quizSec, hideBy: 0, dur: ext.quizSec, done: false }; S.qN++;
-          qLayer.innerHTML = `<div class="dq-card lesson"><div class="dq-t">📚 문법 QUIZ ${S.qN}/${QUIZ_AT.length} <span class="dq-tag">${Q.tag || ''}</span> <small>연주는 잠깐 멈춤 · 맞히면 🥁 드럼 솔로 + 환호!</small></div>
+          qLayer.innerHTML = `<div class="dq-card lesson"><div class="dq-t">📚 ${ext.quizLabel || '문법'} QUIZ ${S.qN}/${QUIZ_AT.length} <span class="dq-tag">${Q.tag || ''}</span> <small>연주는 잠깐 멈춤 · 맞히면 🥁 드럼 솔로 + 환호!</small></div>
             <div class="dq-s">${Q.sentHTML}</div>
             <div class="dq-q">${Q.ask}</div>
             <div class="dq-o col">${Q.opts.map((o) => `<button data-p="${o.v}">${o.label}</button>`).join('')}</div>
