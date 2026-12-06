@@ -1,0 +1,41 @@
+/* 🔤 품사 · 5품사 청크독해 앱 전용 */
+.qtag .stg0 { background: #7A1F1F; color: #fff; } .qtag .stg1 { background: #1F4E8A; color: #fff; } .qtag .stg2 { background: #1E7A4C; color: #fff; }
+.qcard .sen u { text-decoration: none; border-bottom: 3px solid #E0453A; padding: 0 2px; background: #FFF1D6; border-radius: 4px; }
+.opts.p8 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.opts.p8 .opt { text-align: center; font-size: 16px; padding: 4px; min-height: 52px; }
+.opts.col { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.opts.col .opt { font-size: 16px; line-height: 1.4; }
+.opts.col .opt u { text-decoration: none; border-bottom: 2px solid #E0453A; }
+.grow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
+.grow small { width: 100%; font-weight: 800; color: #8A7A7A; }
+.gsel { flex: 1 1 0; min-width: 64px; min-height: 48px; border-radius: 14px; border: 3px solid #EEE4E0; background: #fff; font-size: 17px; font-weight: 800; color: #2B2350; }
+.gsel.on { border-color: #2E7BC4; background: #EAF3FF; }
+.gsel.right { border-color: #1E9B5B; background: #E3F8EA; } .gsel.wrong { border-color: #E0453A; background: #FFE8E8; }
+.ko-hint { font-size: 14px; color: #5A4F6A; background: #FFF8EC; border-radius: 10px; padding: 8px 10px; }
+.split { display: flex; flex-wrap: wrap; align-items: center; row-gap: 10px; background: #F2F7FF; border-radius: 14px; padding: 14px 8px; font-size: 20px; font-weight: 700; line-height: 1.3; }
+.split .w { padding: 2px 1px; }
+.split .gap { width: 22px; height: 36px; border: 0; background: transparent; position: relative; padding: 0; flex: 0 0 auto; }
+.split .gap::after { content: ''; position: absolute; left: 50%; top: 6px; bottom: 6px; width: 2px; margin-left: -1px; background: #C9D6EA; border-radius: 2px; }
+.split .gap.on::after { width: 5px; margin-left: -2.5px; top: -2px; bottom: -2px; background: #E21E8C; }
+.split .gap.good::after { background: #1E9B5B; width: 5px; margin-left: -2.5px; top: -2px; bottom: -2px; }
+.split .gap.bad::after { background: #E0453A; width: 5px; margin-left: -2.5px; top: -2px; bottom: -2px; }
+.split .gap.miss::after { background: repeating-linear-gradient(#1E9B5B 0 4px, transparent 4px 7px); width: 5px; margin-left: -2.5px; top: -2px; bottom: -2px; }
+.sm { font-size: 13px; margin: 6px 0 10px; }
+.comp { display: grid; gap: 8px; }
+.crow { display: grid; grid-template-columns: minmax(0, 38%) 1fr; gap: 8px; align-items: start; }
+.cko { font-weight: 800; font-size: 15px; padding: 10px 8px; border-radius: 10px; background: #F4EEEC; line-height: 1.3; }
+.cko.ck-n { box-shadow: inset 0 -3px 0 #E0453A; } .cko.ck-v { box-shadow: inset 0 0 0 2px #2E7BC4; } .cko.ck-a { background: #FFEBD2; } .cko.ck-ad { background: #E3F3FF; }
+.crow input { width: 100%; min-height: 44px; border-radius: 12px; border: 3px solid #EEE4E0; padding: 0 10px; font-size: 17px; font-weight: 700; box-sizing: border-box; }
+.crow input.right { border-color: #1E9B5B; background: #F1FBF5; } .crow input.wrong { border-color: #E0453A; background: #FFF4F2; }
+.cans { grid-column: 2; display: block; color: #1E7A4C; font-weight: 800; margin-top: 2px; }
+/* 5품사 청크 기호 */
+.ck { padding: 0 1px; }
+.ck.n { border-bottom: 3px solid #E0453A; }
+.ck.v { border: 2.5px solid #2E7BC4; border-radius: 999px; padding: 0 6px; }
+.ck.a { color: #D9822B; font-weight: 800; }
+.ck.ad { color: #1F8FC4; font-weight: 800; }
+.ck.c { color: #1E9B5B; font-weight: 800; }
+.ck-sl { color: #7A1F1F; font-size: 1.1em; }
+.ck-ans { font-size: 18px; font-weight: 700; line-height: 2; background: #FFFDF6; border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
+.ck-leg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; font-weight: 700; background: #FFFDF6; border-radius: 12px; padding: 8px 10px; margin: 10px 0; }
+.wrongs li .ck { font-size: 14px; }

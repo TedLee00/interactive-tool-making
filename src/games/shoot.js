@@ -1,11 +1,11 @@
 // 품사 사격장 — 지시된 품사가 적힌 과녁만 정확히 탭해서 맞힌다. 라운드마다 12초!
 import { bagPick, openGame, rand, pick, shuffle, clamp, roundRect, loadImage, asset, charSprite } from './engine.js';
-import data from '../../data/minigames.json';
+import BASE_DATA from '../../data/minigames.json';
 import { tedSVG } from './runner-art.js';
 import '../fx/legacy-run.css'; // 달리는 Ted 동작
 
 // 5라운드 × 25초 — 라운드마다 품사가 바뀐다
-const ROUNDS = [
+const BASE_ROUNDS = [
   { target: '명사', pool: 'pos', sec: 25 },
   { target: '동사', pool: 'pos', sec: 25 },
   { target: '형용사', pool: 'pos', sec: 25 },
@@ -28,15 +28,20 @@ function wrapText(g, text, maxW) {
   if (cur) out.push(cur); return out;
 }
 const toks = (en) => en.split(/\s+/).map((w) => w.replace(/[.,!?]+$/g, '')).filter(Boolean);
-export function playShoot({ ext = null } = {}) {
+/** 🎯 품사 레슨 사격장: 라운드마다 지시된 품사(1판) · 5품사 청크(2판)만 쏜다 — list: [{ target, pool: 'pos'|'chunks', sec }], bank: { pos, chunks, ko } */
+export function playShootPos({ list = [], bank = {}, round = 1, rounds = 2, title = '🎯 품사 사격장', need = 5, prizeNote = '' } = {}) {
+  return playShoot({ les: { rnd: list, bank, round, rounds, title, need, prizeNote } });
+}
+export function playShoot({ ext = null, les = null } = {}) {
+  const ROUNDS = les ? les.rnd : BASE_ROUNDS; const data = les ? les.bank : BASE_DATA;
   const ORDER = ext?.mode === 'order';
   const N = ext ? (ORDER ? ext.convos.length : ext.sentences.length) : 0;
   return openGame({
     id: 'shoot',
-    rankId: ext ? false : undefined,
-    rewardHTML: ext ? (r) => `<span class="co">💬 ${ORDER ? '대화' : '문장'} <b>${r.qOk}/${r.qN}</b> 완성</span>` : undefined,
-    title: ext ? `💬 대화문 사격장 ${ext.round}/${ext.rounds}` : '🎯 품사 사격장',
-    subtitle: ext ? (ORDER ? `대화의 첫 마디를 보고 다음 대사를 순서대로 탕! · 대화 ${N}개` : `한글 문장을 보고 영어 단어 과녁을 순서대로 탕! · ${N}문장`) : '지시된 품사 과녁만 탕!',
+    rankId: ext || les ? false : undefined,
+    rewardHTML: les ? (r) => `<span class="co">🎯 라운드 <b>${r.qOk}/${r.qN}</b> 통과</span>` : ext ? (r) => `<span class="co">💬 ${ORDER ? '대화' : '문장'} <b>${r.qOk}/${r.qN}</b> 완성</span>` : undefined,
+    title: ext ? `💬 대화문 사격장 ${ext.round}/${ext.rounds}` : les ? `${les.title} ${les.round}/${les.rounds}` : '🎯 품사 사격장',
+    subtitle: ext ? (ORDER ? `대화의 첫 마디를 보고 다음 대사를 순서대로 탕! · 대화 ${N}개` : `한글 문장을 보고 영어 단어 과녁을 순서대로 탕! · ${N}문장`) : (les && les.round > 1 ? '지시된 청크(구·절) 과녁만 탕!' : '지시된 품사 과녁만 탕!'),
     music: 'mgArena',
     howto: ext ? [
       ORDER ? '<span class="hk y">💬 첫 대사만 보여요</span> 지나가는 대사 카드를 <b>대화 순서대로</b> 쏘기' : '<span class="hk y">💬 위에 한글 문장</span> 영어 단어 과녁을 <b>문장 순서대로</b> 쏘기',
@@ -44,6 +49,12 @@ export function playShoot({ ext = null } = {}) {
       `<span class="hk r">⏱ ${ORDER ? '대화' : '문장'}당 ${ext.sec}초</span> 순서가 틀리면 <b>-100 · -1초</b>`,
       '<span class="hk p">👨‍🏫 Ted 쌤</span> 쏘면 <b>아야! -250</b>',
       ext.prizeNote ? `<span class="hk b">🏆 상품</span> ${ext.prizeNote}` : '',
+    ].filter(Boolean) : les ? [
+      `<span class="hk y">🎯 위에 나온 ${les.rnd.some((R) => R.pool === 'chunks') ? '청크(구·절)' : '품사'}</span> 과녁만 탭! <b>${les.rnd.length}라운드 × ${les.rnd[0]?.sec || 25}초</b>`,
+      `<span class="hk g">✅ 라운드 통과</span> 맞힌 수 − 틀린 수가 <b>${les.need}개 이상</b>`,
+      '<span class="hk r">✘ 틀린 과녁</span> <b>-100점 · -1초</b>',
+      '<span class="hk p">👨‍🏫 Ted 쌤</span> 쏘면 <b>아야! -250</b>',
+      les.prizeNote ? `<span class="hk b">🏆 상품</span> ${les.prizeNote}` : '',
     ].filter(Boolean) : [
       '<span class="hk y">🎯 위에 나온 품사</span> 과녁만 탭! <b>5라운드 × 25초</b>',
       '<span class="hk r">✘ 틀린 과녁</span> <b>-200점 · -1초</b>',
@@ -102,10 +113,11 @@ export function playShoot({ ext = null } = {}) {
       }
       function nextRound() {
         if (ext) return nextSentence();
+        if (les && S.round >= 0 && (S.roundHits || 0) - (S.roundWrong || 0) >= les.need) S.qOk = (S.qOk || 0) + 1; // 🎯 레슨: 라운드 통과
         S.round++;
         if (S.round >= ROUNDS.length) return finish();
         const R = ROUNDS[S.round];
-        S.left = R.sec; S.targets = []; S.spawnT = 0; S.roundHits = 0; S.pause = PAUSE;
+        S.left = R.sec; S.targets = []; S.spawnT = 0; S.roundHits = 0; S.roundWrong = 0; S.pause = PAUSE;
         banner.innerHTML = `<small>R${S.round + 1}/${ROUNDS.length}</small><b>「<span class="tg">${R.target}</span>」만!</b>`; // 맨 위 작은 띠 (크게는 가운데 경고판이 한 번 보여 줌)
         banner.classList.remove('pop'); void banner.offsetWidth; banner.classList.add('pop');
         // 화면 가운데: 주의 표지판처럼 크게 깜빡! (그동안 게임은 잠깐 멈춤)
@@ -231,7 +243,7 @@ export function playShoot({ ext = null } = {}) {
           ctx.sfx('ok');
           ctx.comboCallout(S.combo, `${S.combo} 콤보!`);
         } else {
-          S.wrong++; S.combo = 0; S.left = Math.max(0, S.left - 1);
+          S.wrong++; S.roundWrong = (S.roundWrong || 0) + 1; S.combo = 0; S.left = Math.max(0, S.left - 1);
           S.score -= 200; // 오답은 확실하게 감점 — 0점 아래로도 내려감 (정확하게 쏜 학생이 이득)
           ctx.shake(8); ctx.sfx('no');
           pop(hit, false, '-200 · -1초');
@@ -252,6 +264,13 @@ export function playShoot({ ext = null } = {}) {
           ctx.end({ score: Math.max(0, S.score), cleared: S.qOk >= Math.ceil(n / 2), coins: 0, snack: null, qOk: S.qOk, qN: n, qPts: S.qPts || 0,
             headline: S.qOk === n ? (ORDER ? '💬 대화 순서 완벽!' : '💬 대화문 명사수!') : S.qOk >= Math.ceil(n / 2) ? '💬 대화문 사격 성공!' : '조금만 더 정확하게!', legendAt: 4000,
             lines: [`명중 <b>${S.hits}</b> · 잘못 쏜 과녁 ${S.wrong}`, `최고 콤보 <b>${S.best}</b>`] });
+          return;
+        }
+        if (les) {
+          const n = ROUNDS.length; const ok = S.qOk || 0;
+          ctx.end({ score: Math.max(0, S.score), cleared: ok >= Math.ceil(n / 2), coins: 0, snack: null, qOk: ok, qN: n,
+            headline: ok === n ? '🎯 품사 명사수!' : ok >= Math.ceil(n / 2) ? '🎯 사격 성공!' : '조금만 더 정확하게!', legendAt: 4000,
+            lines: [`라운드 통과 <b>${ok}/${n}</b> · 명중 <b>${S.hits}</b> · 잘못 쏜 과녁 ${S.wrong}`, `최고 콤보 <b>${S.best}</b>`] });
           return;
         }
         // 과자 과녁을 맞혔으면 그 과자, 아니면 55발 이상 명중 시 오예스
@@ -346,7 +365,7 @@ export function playShoot({ ext = null } = {}) {
           if (S.left <= 0) { ctx.floatText('TIME!', ctx.W / 2, ctx.H * 0.45, '#D9822B', 30); nextRound(); return; }
           // 🍫 과자 과녁: 가끔 아주 빠르게 지나간다 (정답이면 과자 획득, 오답이면 크게 감점)
           S.snackT -= dt;
-          if (!ext && S.snackT <= 0) {
+          if (!ext && !les && S.snackT <= 0) {
             S.snackT = rand(11, 16); // 과자 과녁은 가끔만 (예전 6~9초마다)
             const R = ROUNDS[S.round]; const Wd = words(R);
             const good = Math.random() < 0.5;
