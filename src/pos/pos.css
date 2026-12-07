@@ -6,9 +6,9 @@
 .opts.col { display: grid; grid-template-columns: 1fr; gap: 8px; }
 .opts.col .opt { font-size: 16px; line-height: 1.4; }
 .opts.col .opt u { text-decoration: none; border-bottom: 2px solid #E0453A; }
-.grow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 10px 0; }
-.grow small { width: 100%; font-weight: 800; color: #8A7A7A; }
-.gsel { flex: 1 1 0; min-width: 64px; min-height: 48px; border-radius: 14px; border: 3px solid #EEE4E0; background: #fff; font-size: 17px; font-weight: 800; color: #2B2350; }
+.grow { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 6px; align-items: stretch; margin: 10px 0; }
+.grow small { grid-column: 1 / -1; font-weight: 800; color: #8A7A7A; }
+.gsel { min-width: 0; min-height: 48px; padding: 0 2px; border-radius: 14px; border: 3px solid #EEE4E0; background: #fff; font-size: 16px; white-space: nowrap; letter-spacing: -0.5px; font-weight: 800; color: #2B2350; }
 .gsel.on { border-color: #2E7BC4; background: #EAF3FF; }
 .gsel.right { border-color: #1E9B5B; background: #E3F8EA; } .gsel.wrong { border-color: #E0453A; background: #FFE8E8; }
 .ko-hint { font-size: 14px; color: #5A4F6A; background: #FFF8EC; border-radius: 10px; padding: 8px 10px; }
@@ -27,7 +27,13 @@
 .cko.ck-n { box-shadow: inset 0 -3px 0 #E0453A; } .cko.ck-v { box-shadow: inset 0 0 0 2px #2E7BC4; } .cko.ck-a { background: #FFEBD2; } .cko.ck-ad { background: #E3F3FF; }
 .crow input { width: 100%; min-height: 44px; border-radius: 12px; border: 3px solid #EEE4E0; padding: 0 10px; font-size: 17px; font-weight: 700; box-sizing: border-box; }
 .crow input.right { border-color: #1E9B5B; background: #F1FBF5; } .crow input.wrong { border-color: #E0453A; background: #FFF4F2; }
-.cans { grid-column: 2; display: block; color: #1E7A4C; font-weight: 800; margin-top: 2px; }
+.cin { min-width: 0; }
+.chint { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.chint b { background: #FFE58A; color: #5A4200; border-radius: 6px; padding: 1px 6px; font-size: 13px; font-weight: 800; }
+.chint i { width: 22px; height: 18px; border: 2px dashed #CFC4C0; border-radius: 5px; }
+.muted b.hl { background: #FFE58A; color: #5A4200; border-radius: 5px; padding: 0 4px; }
+#gok, #sok, #cok { display: block; margin: 14px auto 0; min-width: 140px; }
+.cans { display: block; color: #1E7A4C; font-weight: 800; margin-top: 2px; }
 /* 5품사 청크 기호 */
 .ck { padding: 0 1px; }
 .ck.n { border-bottom: 3px solid #E0453A; }
