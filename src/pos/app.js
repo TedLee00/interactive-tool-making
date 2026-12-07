@@ -37,22 +37,22 @@ const PRIZE = {
   games: '🥁 <b>드럼 합계</b> · 🏎️ <b>카트 합계</b> 각각 <b>1~5위</b> 초코파이 · 오예스!',
   perfect: `💯 <b>${N_ITEMS}문제를 하나도 안 틀리면</b> 초코파이 + 오예스 + 오예스 쿠키앤크림 <b>3종 세트!</b>`,
 };
-// 🎮 게임: 1단계 끝 · 2단계 끝 = 드럼 → 카트 → 사격 / 3단계 끝 = 드럼 → 카트 (드럼 · 카트 3판 · 사격 2판)
+// 🎮 게임 7판 (드럼 3 · 카트 2 · 사격 2) — 7~8문제마다 하나씩 고르게
+//  8번 뒤 🥁1 · 1단계 끝 🎯1(품사) · 23번 뒤 🏎️1 · 2단계 끝 🎯2(5품사 청크) · 38번 뒤 🥁2 · 3단계 끝 🏎️2 · 50번 뒤 🥁3(록)
 const GAMES = [
-  { at: STAGE_AT[1], kind: 'drum', round: 1, song: 1 },
-  { at: STAGE_AT[1], kind: 'kart', round: 1 },
+  { at: 8, kind: 'drum', round: 1, song: 1 },
   { at: STAGE_AT[1], kind: 'shoot', round: 1 },
-  { at: STAGE_AT[2], kind: 'drum', round: 2, song: 2 },
-  { at: STAGE_AT[2], kind: 'kart', round: 2 },
+  { at: STAGE_AT[1] + 8, kind: 'kart', round: 1 },
   { at: STAGE_AT[2], kind: 'shoot', round: 2 },
-  { at: STAGE_AT[3], kind: 'drum', round: 3, song: 'rock' },
-  { at: STAGE_AT[3], kind: 'kart', round: 3 },
+  { at: STAGE_AT[2] + 8, kind: 'drum', round: 2, song: 2 },
+  { at: STAGE_AT[3], kind: 'kart', round: 2 },
+  { at: STAGE_AT[3] + 5, kind: 'drum', round: 3, song: 'rock' },
 ];
-const KHOW = ['<b>뼈대(S V O/C) 찾기</b> · <b>청크 나누기</b>', '<b>품사 + 성분</b> · <b>고난도 청크 나누기</b>', '<b>품사 + 성분</b> · <b>청크 나누기 종합</b>'];
+const KHOW = ['<b>뼈대(S V O/C) 찾기</b> · <b>청크 나누기</b>', '<b>품사 + 성분</b> · <b>고난도 청크 나누기</b>'];
 const GICON = { drum: '🥁', kart: '🏎️', shoot: '🎯' };
 const GNAME = { drum: '품사 드럼', kart: '청크 카트', shoot: '품사 사격장' };
-const GROUNDS = { drum: 3, kart: 3, shoot: 2 };
-const N_DRUMQ = 15; const N_KART = data.kart.reduce((a, k) => a + k.length, 0); const N_LANE = 12; const N_SHOOT = data.shootRounds[0].length + data.shootRounds[1].length;
+const GROUNDS = { drum: 3, kart: 2, shoot: 2 };
+const N_DRUMQ = 15; const N_KART = data.kart.reduce((a, k) => a + k.length, 0); const N_LANE = 8; const N_SHOOT = data.shootRounds[0].length + data.shootRounds[1].length;
 const N_ALL = N_ITEMS + N_DRUMQ + N_KART + N_LANE + N_SHOOT;
 
 const app = document.getElementById('app');
@@ -91,7 +91,7 @@ function newRun(name, char) {
   const dq = shuffle(data.drumQ.map((q, i) => ({ i, d: q.d }))).sort((a, b) => a.d - b.d).map((x) => x.i);
   const drum = [0, 1, 2].map((r) => shuffle(dq.slice(r * 5, r * 5 + 5)));
   const lanes = shuffle(data.lanes.map((_, i) => i)).slice(0, N_LANE);
-  S = { v: 2, name, char, items, i: 0, score: 0, ok: 0, stOk: STAGES.map(() => 0), streak: 0, best: 0, wrongs: [], drum, lanes: [0, 1, 2].map((r) => lanes.slice(r * 4, r * 4 + 4)), games: [], seen: [], startedAt: Date.now(), finished: false };
+  S = { v: 2, name, char, items, i: 0, score: 0, ok: 0, stOk: STAGES.map(() => 0), streak: 0, best: 0, wrongs: [], drum, lanes: [0, 1].map((r) => lanes.slice(r * 4, r * 4 + 4)), games: [], seen: [], startedAt: Date.now(), finished: false };
   save();
 }
 
@@ -115,7 +115,7 @@ function title() {
       <p class="sub">${C.hero.sub}</p>
       <div class="hero-plan">
         ${STAGES.map((st) => `<div><i>${st.icon}</i><b>${esc(st.name)}</b><small>${st.items.length}문제 · ${esc(st.sub)}</small></div>`).join('')}
-        <div><i>🎮</i><b>게임 ${GAMES.length}판</b><small>🥁 품사 드럼 × 3 · 🏎️ 청크 카트 × 3 · 🎯 품사 사격장 × 2</small></div>
+        <div><i>🎮</i><b>게임 ${GAMES.length}판</b><small>🥁 품사 드럼 × 3 · 🏎️ 청크 카트 × 2 · 🎯 품사 사격장 × 2 — 7~8문제마다 한 판</small></div>
       </div>
     </div>
     <div class="prize card"><h3>🎁 상품 안내</h3><ul><li>${PRIZE.total}</li><li>${PRIZE.games}</li><li>${PRIZE.perfect}</li></ul></div>
@@ -194,13 +194,14 @@ function profile() {
 function guide() {
   app.innerHTML = `<div class="card guide"><h2>📋 이렇게 진행돼요</h2>
     <ol class="steps">
-      <li><b>🔤 1단계 · 8품사 15문제</b> — 밑줄 친 단어의 품사를 8개 버튼 중에서! <small>자리가 품사를 정한다 · however / despite / although 함정 주의</small></li>
-      <li><b>🎮 게임 3판</b> — 🥁 품사 드럼(노트를 치면 <em>품사 이름</em>으로 바뀜 · 중간 퀴즈 = <em>청크의 문장 성분</em>) → 🏎️ 청크 카트(뼈대 · 청크 나누기 · 품사 레인) → 🎯 품사 사격장(지시된 <em>품사</em>만 탕!)</li>
-      <li><b>🧩 2단계 · 5품사 15문제</b> — 밑줄 친 덩어리의 <em>품사(명·동·형·부·접)</em> + <em>단위(단어·구·절)</em></li>
-      <li><b>🎮 게임 3판</b> — 🥁 드럼 2곡 · 🏎️ 카트 2판(품사 + 성분 · 고난도 청크 나누기) · 🎯 사격장 2판(<em>5품사 청크</em>만 탕!)</li>
-      <li><b>✂️ 3단계 · 5품사 청크 나누기 15문제</b> — 문장을 <em>직접 청크로 나누기</em></li>
-      <li><b>🎮 게임 2판</b> — 🥁 드럼 3곡(록) · 🏎️ 카트 3판(성분 · 청크 나누기 종합)</li>
-      <li><b>✍️ 4단계 · 청크 영작 10문제</b> — 한글 청크를 보고 영어 청크 쓰기 · <em>어려운 단어만 원형 힌트</em> → 알맞은 형태로</li>
+      <li><b>🔤 1단계 · 8품사 15문제</b> — 밑줄 친 단어의 품사를 8개 버튼 중에서! <small>자리가 품사를 정한다 · however / despite / although 함정 주의</small><br>
+        <small>8번 뒤 🥁 <b>품사 드럼 1</b> (노트를 치면 <em>품사 이름</em>으로 · 중간 퀴즈 = <em>청크의 문장 성분</em>) · 끝나면 🎯 <b>품사 사격장 1</b> (지시된 <em>품사</em>만 탕!)</small></li>
+      <li><b>🧩 2단계 · 5품사 15문제</b> — 밑줄 친 덩어리의 <em>품사(명·동·형·부·접)</em> + <em>단위(단어·구·절)</em><br>
+        <small>8번째 뒤 🏎️ <b>청크 카트 1</b> (뼈대 · 청크 나누기 · 품사 레인) · 끝나면 🎯 <b>사격장 2</b> (<em>5품사 청크</em>만 탕!)</small></li>
+      <li><b>✂️ 3단계 · 청크 나누기 15문제</b> — 문장을 <em>직접 5품사 청크로 나누기</em><br>
+        <small>8번째 뒤 🥁 <b>드럼 2</b> · 끝나면 🏎️ <b>카트 2</b> (품사 + 성분 · 고난도 청크 나누기)</small></li>
+      <li><b>✍️ 4단계 · 청크 영작 10문제</b> — 한글 청크를 보고 영어 청크 쓰기 · <em>어려운 단어만 원형 힌트</em> → 알맞은 형태로<br>
+        <small>5번째 뒤 🥁 <b>드럼 3</b> (록)</small></li>
       <li><b>🏆 마지막</b> — 게임 퀴즈까지 합친 정답률 <em>${PASS_CUT}% 이상이면 PASS!</em> · 총점 · 드럼 · 카트 · 사격 순위</li>
     </ol>
     <div class="score-rule"><b>배점</b> (★ 기본 / ★★ 중 / 🔥 고난도)<br>
@@ -239,7 +240,7 @@ function stageIntro(st) {
 
 function topHTML() {
   const pct = (S.i / N_ITEMS) * 100;
-  const marks = GAMES.map((g, k) => `<i class="gm ${S.games[k] ? 'done' : ''}" style="left:${(g.at / N_ITEMS) * 100 + (k % 3) * 3 - 3}%">${GICON[g.kind]}</i>`).join('');
+  const marks = GAMES.map((g, k) => `<i class="gm ${S.games[k] ? 'done' : ''}" style="left:${(g.at / N_ITEMS) * 100}%">${GICON[g.kind]}</i>`).join('');
   const st = stageOf(Math.min(S.i, N_ITEMS - 1));
   return `<div class="jg-top card">
     <div class="who"><img src="${charURL(S.char)}" alt=""><b>${esc(S.name)}</b><span class="sc">⭐ ${S.score.toLocaleString()}</span>${S.streak >= 2 ? `<span class="st">🔥 ${S.streak}연속</span>` : ''}</div>
@@ -391,7 +392,7 @@ async function playGame(k) {
       return { src: `${q.src} · 400점`, pts: 400, ko: q.ko, html: q.html, ask: q.ask, blanks: 0, opts: order.map((j) => q.o[j]), ans: order.indexOf(q.a), full: q.full, tip: q.tip };
     });
     const lanes = S.lanes[g.round - 1].map((i) => { const L = data.lanes[i]; return { ...L, labels: shuffle(L.labels.slice()) }; });
-    r = await playKartLesson({ charId: S.char, name: S.name, round: g.round, rounds: 3, quizzes, lanes, quizSec: GAME_Q_SEC, prizeNote: '카트 합계 1~5위 초코파이 · 오예스!', title: '🏎️ 청크 카트', qName: '청크',
+    r = await playKartLesson({ charId: S.char, name: S.name, round: g.round, rounds: 2, quizzes, lanes, quizSec: GAME_Q_SEC, prizeNote: '카트 합계 1~5위 초코파이 · 오예스!', title: '🏎️ 청크 카트', qName: '청크',
       quizHow: KHOW[g.round - 1], laneHow: '품사' });
   } else {
     r = await playShootPos({ list: data.shootRounds[g.round - 1], bank: data.shootBank, round: g.round, rounds: 2, title: g.round === 1 ? '🎯 품사 사격장' : '🎯 5품사 청크 사격장', need: 5 });
@@ -412,7 +413,7 @@ async function playGame(k) {
   reportStep(k);
   const head = { drum: `문장 성분 ${qOk}/${r.qN}`, kart: `청크 퀴즈 ${qOk}/${r.qN} · 레인 ${laneOk}/${r.laneN || 4}`, shoot: `라운드 통과 ${qOk}/${r.qN}` }[g.kind];
   const sub = { drum: `드럼 점수 ${raw.toLocaleString()}`, kart: `${r.place || '-'}등 골인 · 카트 점수 ${raw.toLocaleString()}`, shoot: `사격 점수 ${raw.toLocaleString()}` }[g.kind];
-  const nextLabel = GAMES[k + 1] && GAMES[k + 1].at === g.at ? `${GICON[GAMES[k + 1].kind]} 다음 게임 ▶` : S.i >= N_ITEMS ? '🏆 결과 보기 ▶' : `${STAGES[stageOf(S.i)].icon} ${stageOf(S.i) + 1}단계로 ▶`;
+  const nextLabel = GAMES[k + 1] && GAMES[k + 1].at === g.at ? `${GICON[GAMES[k + 1].kind]} 다음 게임 ▶` : S.i >= N_ITEMS ? '🏆 결과 보기 ▶' : STAGE_AT.includes(S.i) ? `${STAGES[stageOf(S.i)].icon} ${stageOf(S.i) + 1}단계로 ▶` : `${STAGES[stageOf(S.i)].icon} ${S.i + 1}번 문제로 ▶`;
   app.innerHTML = `${topHTML()}<div class="card gate done"><div class="g-ico">${GICON[g.kind]}</div>
     <h2>${head}${g.kind === 'shoot' ? '' : ' 정답!'}</h2><p>${sub}</p>
     <div class="gain">총점 <b>+${pts.toLocaleString()}</b></div>
