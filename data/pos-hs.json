@@ -632,9 +632,9 @@
    ]
   },
   {
-   "name": "3단계 · 5품사 청크독해",
+   "name": "3단계 · 청크 나누기",
    "icon": "✂️",
-   "sub": "청크 직접 나누기 10 · 청크 영작 5",
+   "sub": "문장을 직접 5품사 청크로 나누기 (명 · 동 · 형 · 부 · 접)",
    "items": [
     {
      "t": "split",
@@ -935,6 +935,168 @@
      "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
     },
     {
+     "t": "split",
+     "d": 3,
+     "ch": [
+      [
+       "n",
+       "Many teenagers"
+      ],
+      [
+       "v",
+       "spend"
+      ],
+      [
+       "n",
+       "too much time"
+      ],
+      [
+       "ad",
+       "on their smartphones"
+      ],
+      [
+       "ad",
+       "before going to bed."
+      ]
+     ],
+     "sl": [
+      0
+     ],
+     "ko": "많은 십대들은 / 보낸다 / 너무 많은 시간을 / 스마트폰에 / 잠자리에 들기 전에",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    },
+    {
+     "t": "split",
+     "d": 3,
+     "ch": [
+      [
+       "ad",
+       "If you want to succeed,"
+      ],
+      [
+       "n",
+       "you"
+      ],
+      [
+       "v",
+       "should set"
+      ],
+      [
+       "n",
+       "clear goals"
+      ],
+      [
+       "ad",
+       "for yourself."
+      ]
+     ],
+     "sl": [
+      1
+     ],
+     "ko": "만약 네가 성공하고 싶다면 / 너는 / 세워야 한다 / 분명한 목표를 / 스스로를 위해",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    },
+    {
+     "t": "split",
+     "d": 2,
+     "ch": [
+      [
+       "n",
+       "The girl"
+      ],
+      [
+       "a",
+       "with long hair"
+      ],
+      [
+       "v",
+       "looked"
+      ],
+      [
+       "a",
+       "very happy"
+      ],
+      [
+       "ad",
+       "at the party."
+      ]
+     ],
+     "sl": [
+      1
+     ],
+     "ko": "그 소녀는 (긴 머리의) / 보였다 / 매우 행복한 (상태로) / 파티에서",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    },
+    {
+     "t": "split",
+     "d": 3,
+     "ch": [
+      [
+       "n",
+       "What surprised me most"
+      ],
+      [
+       "v",
+       "was"
+      ],
+      [
+       "n",
+       "his calm attitude"
+      ],
+      [
+       "ad",
+       "during the crisis."
+      ]
+     ],
+     "sl": [
+      0
+     ],
+     "ko": "나를 가장 놀라게 한 것은 / 이었다 / 그의 침착한 태도 / 위기 동안",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    },
+    {
+     "t": "split",
+     "d": 3,
+     "ch": [
+      [
+       "ad",
+       "After the earthquake,"
+      ],
+      [
+       "n",
+       "people"
+      ],
+      [
+       "a",
+       "in the town"
+      ],
+      [
+       "v",
+       "helped"
+      ],
+      [
+       "n",
+       "each other"
+      ],
+      [
+       "ad",
+       "without hesitation."
+      ]
+     ],
+     "sl": [
+      2
+     ],
+     "ko": "지진 후에 / 사람들은 (그 마을의) / 도왔다 / 서로를 / 주저 없이",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    }
+   ]
+  },
+  {
+   "name": "4단계 · 청크 영작",
+   "icon": "✍️",
+   "sub": "한글 청크 → 영어 청크 (어려운 단어만 힌트)",
+   "items": [
+    {
      "t": "compose",
      "d": 2,
      "ch": [
@@ -967,7 +1129,33 @@
       "좁은 길을 따라"
      ],
      "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 (첫 글자 힌트)"
+     "hint": [
+      [
+       null,
+       "tired",
+       null,
+       "soldier"
+      ],
+      [
+       null,
+       null,
+       "village"
+      ],
+      [
+       null
+      ],
+      [
+       null,
+       "slow"
+      ],
+      [
+       null,
+       null,
+       "narrow",
+       null
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
     },
     {
      "t": "compose",
@@ -997,7 +1185,127 @@
       "학습에서"
      ],
      "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 (첫 글자 힌트)"
+     "hint": [
+      [
+       null
+      ],
+      [
+       null
+      ],
+      [
+       null,
+       "important",
+       "role"
+      ],
+      [
+       null,
+       "learn"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
+    },
+    {
+     "t": "compose",
+     "d": 2,
+     "ch": [
+      [
+       "ad",
+       "When I was young,"
+      ],
+      [
+       "n",
+       "my grandmother"
+      ],
+      [
+       "v",
+       "told"
+      ],
+      [
+       "n",
+       "me"
+      ],
+      [
+       "n",
+       "interesting stories"
+      ]
+     ],
+     "ko": [
+      "내가 어렸을 때",
+      "할머니는",
+      "들려주셨다",
+      "나에게",
+      "재미있는 이야기들을"
+     ],
+     "end": ".",
+     "hint": [
+      [
+       null,
+       null,
+       null,
+       null
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null
+      ],
+      [
+       null
+      ],
+      [
+       "interesting",
+       "story"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
+    },
+    {
+     "t": "compose",
+     "d": 2,
+     "ch": [
+      [
+       "n",
+       "Regular exercise"
+      ],
+      [
+       "v",
+       "can reduce"
+      ],
+      [
+       "n",
+       "stress"
+      ],
+      [
+       "ad",
+       "effectively"
+      ]
+     ],
+     "ko": [
+      "규칙적인 운동은",
+      "줄일 수 있다",
+      "스트레스를",
+      "효과적으로"
+     ],
+     "end": ".",
+     "hint": [
+      [
+       "regular",
+       "exercise"
+      ],
+      [
+       null,
+       "reduce"
+      ],
+      [
+       "stress"
+      ],
+      [
+       "effective"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
     },
     {
      "t": "compose",
@@ -1027,7 +1335,27 @@
       "분명한 패턴을"
      ],
      "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 (첫 글자 힌트)"
+     "hint": [
+      [
+       null,
+       "data"
+      ],
+      [
+       "collect",
+       null,
+       null,
+       "survey"
+      ],
+      [
+       null
+      ],
+      [
+       null,
+       null,
+       "pattern"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
     },
     {
      "t": "compose",
@@ -1062,7 +1390,32 @@
       "쉬운 언어로"
      ],
      "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 (첫 글자 힌트)"
+     "hint": [
+      [
+       null,
+       null
+      ],
+      [
+       "write",
+       null,
+       null,
+       "famous",
+       "scientist"
+      ],
+      [
+       "explain"
+      ],
+      [
+       "complex",
+       null
+      ],
+      [
+       null,
+       null,
+       "language"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
     },
     {
      "t": "compose",
@@ -1092,7 +1445,188 @@
       "(의학의 역사를 바꾼)"
      ],
      "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 (첫 글자 힌트)"
+     "hint": [
+      [
+       null,
+       "scientist"
+      ],
+      [
+       null
+      ],
+      [
+       null,
+       "important",
+       "discovery"
+      ],
+      [
+       null,
+       "change",
+       null,
+       "history",
+       null,
+       "medicine"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
+    },
+    {
+     "t": "compose",
+     "d": 3,
+     "ch": [
+      [
+       "n",
+       "The students"
+      ],
+      [
+       "a",
+       "who volunteered at the shelter"
+      ],
+      [
+       "v",
+       "learned"
+      ],
+      [
+       "n",
+       "the value"
+      ],
+      [
+       "a",
+       "of sharing"
+      ]
+     ],
+     "ko": [
+      "학생들은",
+      "(보호소에서 자원봉사한)",
+      "배웠다",
+      "가치를",
+      "(나눔의)"
+     ],
+     "end": ".",
+     "hint": [
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       "volunteer",
+       null,
+       null,
+       "shelter"
+      ],
+      [
+       null
+      ],
+      [
+       null,
+       "value"
+      ],
+      [
+       null,
+       "share"
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
+    },
+    {
+     "t": "compose",
+     "d": 3,
+     "ch": [
+      [
+       "ad",
+       "Although he failed many times,"
+      ],
+      [
+       "n",
+       "he"
+      ],
+      [
+       "v",
+       "never gave up"
+      ],
+      [
+       "n",
+       "his dream"
+      ]
+     ],
+     "ko": [
+      "비록 그는 여러 번 실패했지만",
+      "그는",
+      "결코 포기하지 않았다",
+      "그의 꿈을"
+     ],
+     "end": ".",
+     "hint": [
+      [
+       null,
+       null,
+       "fail",
+       null,
+       null
+      ],
+      [
+       null
+      ],
+      [
+       null,
+       "give",
+       null
+      ],
+      [
+       null,
+       null
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
+    },
+    {
+     "t": "compose",
+     "d": 3,
+     "ch": [
+      [
+       "n",
+       "Smartphones"
+      ],
+      [
+       "v",
+       "have changed"
+      ],
+      [
+       "n",
+       "the way"
+      ],
+      [
+       "a",
+       "we communicate with others"
+      ]
+     ],
+     "ko": [
+      "스마트폰은",
+      "바꾸어 왔다",
+      "방식을",
+      "(우리가 다른 사람들과 소통하는)"
+     ],
+     "end": ".",
+     "hint": [
+      [
+       "smartphone"
+      ],
+      [
+       null,
+       "change"
+      ],
+      [
+       null,
+       null
+      ],
+      [
+       null,
+       "communicate",
+       null,
+       null
+      ]
+     ],
+     "q": "한글 청크를 보고 영어 청크를 쓰세요"
     }
    ]
   }

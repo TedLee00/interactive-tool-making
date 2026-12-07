@@ -145,11 +145,15 @@ const L78_HEADER = ['기록 시각', '이름', '총점', '단어 정답', '단�
 const L78_STEP_HEADER = ['기록 시각', '이름', '단계', '푼 단어 수', '단어 문항', '단어 정답', '단어 정답률(%)', '단어 점수', '게임 점수(원점수)', '게임 → 총점에 더한 점수', '게임 속 문제 정답', '누적 총점', '걸린 시간(분)'];
 // 🔤 품사 · 5품사 청크독해 앱(언어의 이해 고)은 같은 칸 순서에 이름만 바꾼 머리글
 const POS_TABS = ['언어의이해고_품사'];
-const POS_HEADER = ['기록 시각', '이름', '총점', '문제 정답', '문항 수', '정답률(%)', '1단계 · 2단계 정답', '3단계 정답(청크·영작)', '성분 퀴즈(드럼)', '카트 퀴즈 · 레인 · 사격', '드럼 합계', '카트 합계', '최고 연속 정답', 'PASS · 틀린 문제', '걸린 시간(분)'];
+const POS_HEADER = ['기록 시각', '이름', '총점', '문제 정답', '문항 수', '정답률(%)', '1단계 · 2단계 정답', '3단계 · 4단계 정답(청크 나누기 · 영작)', '성분 퀴즈(드럼)', '카트 퀴즈 · 레인 · 사격', '드럼 합계', '카트 합계', '최고 연속 정답', 'PASS · 틀린 문제', '걸린 시간(분)'];
 const POS_STEP_HEADER = ['기록 시각', '이름', '단계', '푼 문제 수', '문항 수', '문제 정답', '정답률(%)', '문제 점수', '게임 점수(원점수)', '게임 → 총점에 더한 점수', '게임 속 문제 정답', '누적 총점', '걸린 시간(분)'];
 const headOf_ = (t, step) => (POS_TABS.indexOf(t) >= 0 ? (step ? POS_STEP_HEADER : POS_HEADER) : (step ? L78_STEP_HEADER : L78_HEADER));
 function setupL78() {
-  LESSON_TABS.forEach(function (t) { tab_(t, headOf_(t, false), '#7A1F1F'); tab_(t + '_단계', headOf_(t, true), '#B8862E'); });
+  LESSON_TABS.forEach(function (t) {
+    [[t, headOf_(t, false), '#7A1F1F'], [t + '_단계', headOf_(t, true), '#B8862E']].forEach(function (x) {
+      tab_(x[0], x[1], x[2]).getRange(1, 1, 1, x[1].length).setValues([x[1]]); // 이미 있는 탭도 머리글을 최신으로
+    });
+  });
   updateHall_();
 }
 function reportLesson(r) {
