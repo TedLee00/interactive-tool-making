@@ -242,7 +242,11 @@ export async function play({ root, profile }) {
         if (d >= min) continue;
         const m = canMerge(a.p, b.p);
         if (m.ok) { merge(a, b); mergeDone = true; break; }
-        if ((a.fresh > 0 || b.fresh > 0) && m.why !== 'other' && !(a.told && b.told)) { wrong(a.p, b.p, m.why); a.told = b.told = true; }
+        if ((a.fresh > 0 || b.fresh > 0) && !(a.told && b.told)) { // 새로 떨어진 조각의 첫 충돌만 판정
+          a.told = b.told = true;
+          if (m.why === 'edge') wrong(a.p, b.p, m.why); // 청크 경계를 넘는 합치기 = 배울 점 → 토스트 · 오답노트
+          else { fx('bounce'); st.pop((a.x + b.x) / 2, (a.y + b.y) / 2 - 10, '✕', '#E5484D'); } // 이웃이 아님: 가볍게 튕김만
+        }
         if (a.fresh > 0) a.fresh = 0; if (b.fresh > 0) b.fresh = 0;
         const nx = dx / d; const ny = dy / d; const ov = (min - d) / 2;
         a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;

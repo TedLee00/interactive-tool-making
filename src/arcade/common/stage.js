@@ -11,7 +11,7 @@ import { levelName, gameInfo } from './result.js';
 /* ---------------- 효과음 (직접 합성) ---------------- */
 export function fx(kind) {
   if (isMuted()) return;
-  if (['ok', 'no', 'tap', 'hop', 'tick', 'timeup', 'perfect', 'whoosh', 'reveal'].includes(kind)) { sfx(kind); return; }
+  if (['ok', 'no', 'tap', 'hop', 'tick', 'timeup', 'perfect', 'whoosh', 'reveal', 'bounce'].includes(kind)) { sfx(kind); return; }
   if (!ac()) return;
   const t = AC.currentTime; const D = MASTER;
   if (kind === 'jump') osc(D, t, 'square', 300, 0.004, 0.14, 0.05, 760);
