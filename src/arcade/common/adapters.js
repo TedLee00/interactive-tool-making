@@ -26,7 +26,9 @@ function bridgeItem(it, kind) {
   }
   if (kind === 'q01' || kind === 'q02') {
     if (!POS5.includes(it.answer) || (kind === 'q02' && it.answer === '접속사')) return null; // 대명사 · 전치사 · 감탄사는 징검다리에서 안 씀
-    return { text: it.word, hint: '', pos: it.answer, x: it.explain || '' };
+    // 예문(context)이 있으면 꼭 함께: 같은 단어도 자리에 따라 품사가 바뀌므로 (run: 동사/명사)
+    const ctx = String(it.context || '').replace(/\*\*(.+?)\*\*/g, '<u>$1</u>');
+    return { text: it.word, s: underlined(ctx) ? ctx : undefined, hint: '', pos: it.answer, x: it.explain || '' };
   }
   if (kind === 'word') return POS5.includes(it.pos) ? { text: it.en, hint: it.ko || '', pos: it.pos, x: '' } : null;
   if (kind === 'pick') {
@@ -167,10 +169,13 @@ function imposterItem(it, kind) {
 
 /* ---------------- 게임 목록 (데이터 파일 · 항목 칸 이름 · 바꾸는 함수 · 설정 칸) ---------------- */
 const num = (min, max) => (v) => (typeof v === 'number' && v >= min && v <= max ? null : `${min}~${max} 사이 숫자`);
+/** 난이도별 [처음 초, 마지막 초] — { "1": [6, 3], "2": [5, 2.5], "3": [8, 4.5] } */
+const secPairs = (v) => (v && typeof v === 'object' && Object.entries(v).every(([k, p]) => ['1', '2', '3'].includes(k) && Array.isArray(p) && p.length === 2 && p.every((n) => typeof n === 'number' && n >= 1 && n <= 30))
+  ? null : '{ "1": [처음 초, 마지막 초], "2": […], "3": […] } 모양 (1~30초)');
 const posList = (v) => (Array.isArray(v) && v.length && v.every((p) => POS5.includes(p)) ? null : '품사 이름 목록 (예: ["명사","동사"])');
 
 export const GAMES = {
-  bridge: { lists: { words: bridgeItem }, settings: { rows: num(6, 99), changeEvery: num(1, 20), hearts: num(1, 9), missions: posList, missionsHigh: posList } },
+  bridge: { lists: { words: bridgeItem }, settings: { rows: num(6, 99), changeEvery: num(1, 20), hearts: num(1, 9), rowSeconds: secPairs, missions: posList, missionsHigh: posList } },
   merge: { lists: { sentences: mergeItem }, settings: { seconds: num(30, 600), maxWords: num(2, 12) } },
   tower: { lists: { monsters: towerItem }, settings: { waves: num(1, 30), castleHearts: num(1, 50), towers: posList } },
   kitchen: { lists: { orders: orderItem }, settings: { seconds: num(30, 600) } },

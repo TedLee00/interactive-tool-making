@@ -105,7 +105,7 @@ N:The pretty girl | A:in the red clothes | V:was smiling | D:at me
 | `icon` | 초등 모드 그림 (이모지 한 글자) |
 | `s` | (고등 모드) 문장. 돌에 나올 단어를 `<u>hard</u>`처럼 밑줄 |
 
-설정: `missions`(미션으로 나올 품사), `missionsHigh`(고등 모드 미션), `rows`(돌 줄 수), `changeEvery`(몇 칸마다 미션 바꾸기), `hearts`(목숨).
+설정: `missions`(미션으로 나올 품사), `missionsHigh`(고등 모드 미션), `rows`(돌 줄 수), `changeEvery`(몇 칸마다 미션 바꾸기), `hearts`(목숨), `rowSeconds`(난이도별 한 줄 제한시간 `[처음 초, 마지막 초]` — 예: `"1": [6, 3]`은 초등에서 6초로 시작해 끝에는 3초).
 
 ### 🍉 청크 머지 `merge.json` → `sentences`
 ```json

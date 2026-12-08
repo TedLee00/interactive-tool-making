@@ -6,7 +6,7 @@
 
 | 게임 | 상태 | 코드 | 데이터 |
 |---|---|---|---|
-| 🌉 품사 징검다리 | 준비 중 | `src/arcade/bridge/` | `data/arcade/bridge.json` |
+| 🌉 품사 징검다리 | ✅ 플레이 가능 (arcade.html#bridge) | `src/arcade/bridge/` | `data/arcade/bridge.json` |
 | 🍉 청크 머지 | 준비 중 | `src/arcade/merge/` | `data/arcade/merge.json` |
 | 🎲 품사 타워 디펜스 | 준비 중 | `src/arcade/tower/` | `data/arcade/tower.json` |
 | 🍳 청크 키친 | 준비 중 | `src/arcade/kitchen/` | `data/arcade/kitchen.json` |

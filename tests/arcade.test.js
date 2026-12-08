@@ -98,3 +98,24 @@ describe('형식 오류를 위치와 함께 알려 줌', () => {
   it('키친 en 빠짐', () => { expect(probs('kitchen', { orders: [{ ko: '나는 잔다.' }] })).toMatch(/orders 1번째.*en/); });
   it('없는 은행 연결', () => { expect(probs('deck', { spells: [], from: [{ bank: 'question/11' }] })).toMatch(/from 1번째/); });
 });
+
+describe('① 징검다리 규칙', () => {
+  const words = loadGameData('bridge', data('arcade/bridge.json'), getBank).lists.words;
+  it('예문이 있는 문제(questions/01)는 문장과 밑줄을 함께 가져온다 — run(명사)/run(동사) 구별', () => {
+    const runs = words.filter((w) => w.text === 'run' && w.src.startsWith('questions/01'));
+    expect(runs.length).toBeGreaterThan(1);
+    runs.forEach((w) => expect(w.s).toMatch(/<u>run<\/u>/));
+    expect(new Set(runs.map((w) => w.pos)).size).toBeGreaterThan(1);
+  });
+  it('난이도마다 미션 품사별 단어가 충분하다', () => {
+    const j = data('arcade/bridge.json');
+    [[1, j.missions], [2, j.missions], [3, j.missionsHigh]].forEach(([lv, ms]) => {
+      const near = { 1: [1, 2], 2: [2, 1, 3], 3: [3, 2] }[lv];
+      ms.forEach((m) => expect(words.filter((w) => w.pos === m && near.includes(w.d)).length, `${lv} ${m}`).toBeGreaterThanOrEqual(2));
+    });
+  });
+  it('rowSeconds 형식 검사', () => {
+    const bad = loadGameData('bridge', { ...data('arcade/bridge.json'), rowSeconds: { 1: [6] } }, getBank).problems;
+    expect(bad.join()).toMatch(/rowSeconds/);
+  });
+});
