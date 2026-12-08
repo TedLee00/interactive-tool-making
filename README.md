@@ -1,6 +1,27 @@
 # 품사 원정대 (Chunk Quest)
 「영어의 이해」 특강 내용으로 만드는 1인용 3D 보드게임. 기획서: `GAME_SPEC.md`
 
+## 🕹️ 품사 아케이드 (`arcade.html`) — 기획서: `ARCADE_SPEC.md` · 계획: `docs/arcade-plan.md`
+문법을 정확히 알수록 게임을 잘하게 되는 게임 6종. 허브에서 이름 · 캐릭터 · 난이도(초등/중등/고등)를 한 번 정하면 모든 게임에 적용된다.
+
+| 게임 | 상태 | 코드 | 데이터 |
+|---|---|---|---|
+| 🌉 품사 징검다리 | 준비 중 | `src/arcade/bridge/` | `data/arcade/bridge.json` |
+| 🍉 청크 머지 | 준비 중 | `src/arcade/merge/` | `data/arcade/merge.json` |
+| 🎲 품사 타워 디펜스 | 준비 중 | `src/arcade/tower/` | `data/arcade/tower.json` |
+| 🍳 청크 키친 | 준비 중 | `src/arcade/kitchen/` | `data/arcade/kitchen.json` |
+| 🕵️ 청크 임포스터 | 준비 중 | `src/arcade/imposter/` | `data/arcade/imposter.json` |
+| 🃏 청크 배틀 덱 | 준비 중 | `src/arcade/deck/` | `data/arcade/deck.json` |
+
+- **문제 바꾸는 법: `docs/arcade-data-guide.md`** — 문제 · 문장 · 단어 · 대사는 전부 `data/arcade/*.json`. 코드에는 없다. `"from"`으로 기존 문제 은행(`data/questions/`, `pos-hs.json`, `minigames.json`)을 그대로 끌어다 쓸 수 있다.
+- 허브 설정(카드 · 난이도 · 등급 · Ted 한마디): `data/arcade/arcade.json` · 품사 정령 5종(네미 ○ · 버비 □ · 아디 ( ) · 휘리 < > · 커니 △): `data/arcade/spirits.json`
+- 그림: `public/assets/arcade/` (정령 `spirits/` · 게임 아이콘 `icons/`) — 같은 파일 이름으로 바꾸면 교체
+- 공통 코드: `src/arcade/common/` (데이터 읽기 · 형식 검사 · 결과 화면 · 오답노트 · 토스트 · 정령 · 음악 · 시트 기록)
+- 시트: 게임이 끝날 때마다 `아케이드기록` 탭에 한 줄 (`apps-script/README.md`의 「한 번 다시 배포하기」)
+- 시안 미리보기: `arcade.html#preview-result` (결과 화면 · 기록 안 함)
+- 스크린샷 점검(개발용): `npx vite --port 5173` 실행 후 `node scripts/shots.mjs 폴더`
+- 5품사 색은 교재 원본으로 통일: 명사 빨강 · 동사 파랑 · 형용사 주황 · **부사 보라** · 접속사 초록 (`src/quiz/constants.js`)
+
 ## 미니게임 · 연출 (4·5단계 일부 앞당김)
 - `src/games/` — 청크런 · 청크 크레인 · 청크 카트 · 품사 사격장 (Canvas 2D 공통 엔진)
 - `src/fx/` — 기존 앱 효과 엔진 이식(BGM 합성 · 댄스 쇼 · "마!" · 과자 그림) + 콜아웃(이지/야르/레전드)

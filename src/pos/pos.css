@@ -24,7 +24,7 @@
 .comp { display: grid; gap: 8px; }
 .crow { display: grid; grid-template-columns: minmax(0, 38%) 1fr; gap: 8px; align-items: start; }
 .cko { font-weight: 800; font-size: 15px; padding: 10px 8px; border-radius: 10px; background: #F4EEEC; line-height: 1.3; }
-.cko.ck-n { box-shadow: inset 0 -3px 0 #E0453A; } .cko.ck-v { box-shadow: inset 0 0 0 2px #2E7BC4; } .cko.ck-a { background: #FFEBD2; } .cko.ck-ad { background: #E3F3FF; }
+.cko.ck-n { box-shadow: inset 0 -3px 0 #E0453A; } .cko.ck-v { box-shadow: inset 0 0 0 2px #2E7BC4; } .cko.ck-a { background: #FFEBD2; } .cko.ck-ad { background: #EFE7FA; }
 .crow input { width: 100%; min-height: 44px; border-radius: 12px; border: 3px solid #EEE4E0; padding: 0 10px; font-size: 17px; font-weight: 700; box-sizing: border-box; }
 .crow input.right { border-color: #1E9B5B; background: #F1FBF5; } .crow input.wrong { border-color: #E0453A; background: #FFF4F2; }
 .cans { grid-column: 2; display: block; color: #1E7A4C; font-weight: 800; margin-top: 2px; }
@@ -33,7 +33,7 @@
 .ck.n { border-bottom: 3px solid #E0453A; }
 .ck.v { border: 2.5px solid #2E7BC4; border-radius: 999px; padding: 0 6px; }
 .ck.a { color: #D9822B; font-weight: 800; }
-.ck.ad { color: #1F8FC4; font-weight: 800; }
+.ck.ad { color: #6A3FA0; font-weight: 800; } /* 부사 = 보라 (교재 원본 · 아케이드와 통일) */
 .ck.c { color: #1E9B5B; font-weight: 800; }
 .ck-sl { color: #7A1F1F; font-size: 1.1em; }
 .ck-ans { font-size: 18px; font-weight: 700; line-height: 2; background: #FFFDF6; border-radius: 12px; padding: 8px 10px; margin: 8px 0; }

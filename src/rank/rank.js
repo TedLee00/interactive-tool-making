@@ -6,7 +6,7 @@ import config from '../../data/config.json';
 import './rank.css';
 
 const KEY = 'cq.board.v1';
-const GAME_NAME = { crane: '🧸 청크 크레인', shoot: '🎯 품사 사격장', run: '🏃 청크런', kart: '🏎️ 청크 카트', drum: '🥁 품사 드럼', board: '🏰 품사 원정대 총점', 'board-low': '🏰 원정대 총점 · 🌱 난이도 하', 'board-mid': '🏰 원정대 총점 · 🙂 난이도 중', 'board-high': '🏰 원정대 총점 · 🔥 난이도 상', 'jg78-total': '📚 정관중 L7·8 · 총점', 'jg78-drum': '🥁 정관중 L7·8 · 드럼 3곡 합계', 'jg78-kart': '🏎️ 정관중 L7·8 · 카트 3판 합계', 'jg78-shoot': '💬 정관중 L7·8 · 대화문 사격장 합계', 'sj78-total': '📚 신정·서생중2 L7·8 · 총점', 'sj78-drum': '🥁 신정·서생중2 L7·8 · 드럼 3곡 합계', 'sj78-kart': '🏎️ 신정·서생중2 L7·8 · 카트 3판 합계', 'sj78-shoot': '💬 신정·서생중2 L7·8 · 대화문 사격장 합계', 'jg2l78-total': '📚 정관중2 L7·8 · 총점', 'jg2l78-drum': '🥁 정관중2 L7·8 · 드럼 3곡 합계', 'jg2l78-kart': '🏎️ 정관중2 L7·8 · 카트 3판 합계', 'jg2l78-shoot': '💬 정관중2 L7·8 · 대화문 사격장 합계', 'poshs-total': '🔤 언어의 이해 고 · 품사 총점', 'poshs-drum': '🥁 언어의 이해 고 · 품사 드럼 합계', 'poshs-kart': '🏎️ 언어의 이해 고 · 청크 카트 합계', 'poshs-shoot': '🎯 언어의 이해 고 · 품사 사격장 합계' };
+const GAME_NAME = { crane: '🧸 청크 크레인', shoot: '🎯 품사 사격장', run: '🏃 청크런', kart: '🏎️ 청크 카트', drum: '🥁 품사 드럼', board: '🏰 품사 원정대 총점', 'board-low': '🏰 원정대 총점 · 🌱 난이도 하', 'board-mid': '🏰 원정대 총점 · 🙂 난이도 중', 'board-high': '🏰 원정대 총점 · 🔥 난이도 상', 'jg78-total': '📚 정관중 L7·8 · 총점', 'jg78-drum': '🥁 정관중 L7·8 · 드럼 3곡 합계', 'jg78-kart': '🏎️ 정관중 L7·8 · 카트 3판 합계', 'jg78-shoot': '💬 정관중 L7·8 · 대화문 사격장 합계', 'sj78-total': '📚 신정·서생중2 L7·8 · 총점', 'sj78-drum': '🥁 신정·서생중2 L7·8 · 드럼 3곡 합계', 'sj78-kart': '🏎️ 신정·서생중2 L7·8 · 카트 3판 합계', 'sj78-shoot': '💬 신정·서생중2 L7·8 · 대화문 사격장 합계', 'jg2l78-total': '📚 정관중2 L7·8 · 총점', 'jg2l78-drum': '🥁 정관중2 L7·8 · 드럼 3곡 합계', 'jg2l78-kart': '🏎️ 정관중2 L7·8 · 카트 3판 합계', 'jg2l78-shoot': '💬 정관중2 L7·8 · 대화문 사격장 합계', 'poshs-total': '🔤 언어의 이해 고 · 품사 총점', 'poshs-drum': '🥁 언어의 이해 고 · 품사 드럼 합계', 'poshs-kart': '🏎️ 언어의 이해 고 · 청크 카트 합계', 'poshs-shoot': '🎯 언어의 이해 고 · 품사 사격장 합계', 'arc-bridge-1': '🌉 품사 징검다리 · 초등', 'arc-bridge-2': '🌉 품사 징검다리 · 중등', 'arc-bridge-3': '🌉 품사 징검다리 · 고등', 'arc-merge-1': '🍉 청크 머지 · 초등', 'arc-merge-2': '🍉 청크 머지 · 중등', 'arc-merge-3': '🍉 청크 머지 · 고등', 'arc-tower-1': '🎲 품사 타워 디펜스 · 초등', 'arc-tower-2': '🎲 품사 타워 디펜스 · 중등', 'arc-tower-3': '🎲 품사 타워 디펜스 · 고등', 'arc-kitchen-1': '🍳 청크 키친 · 초등', 'arc-kitchen-2': '🍳 청크 키친 · 중등', 'arc-kitchen-3': '🍳 청크 키친 · 고등', 'arc-imposter-1': '🕵️ 청크 임포스터 · 초등', 'arc-imposter-2': '🕵️ 청크 임포스터 · 중등', 'arc-imposter-3': '🕵️ 청크 임포스터 · 고등', 'arc-deck-1': '🃏 청크 배틀 덱 · 초등', 'arc-deck-2': '🃏 청크 배틀 덱 · 중등', 'arc-deck-3': '🃏 청크 배틀 덱 · 고등' };
 let current = '';
 
 export function setPlayer(name) { current = (name || '').trim(); }
@@ -64,14 +64,14 @@ export async function flushPending() {
   if (flushing || !config.rankApi) return; flushing = true;
   try {
     // 하나씩 보내고 성공하면 지움. 네트워크 실패면 다음 기회에.
-    // 시트에 없는 기능이면 버리되, 학습 앱 성적표는 Apps Script를 새 버전으로 배포하면 받을 수 있으니 2주 동안 보관
+    // 시트에 없는 기능이면 버리되, 학습 앱 성적표 · 아케이드 기록은 Apps Script를 새 버전으로 배포하면 받을 수 있으니 2주 동안 보관
     const held = [];
     let q = loadPending();
     while (q.length) {
       const it = q[0];
       try { await callApi(it.fn, it.args); } catch (e) {
         if (!/unknown fn/.test(String(e && e.message))) break;
-        if (/^reportLesson/.test(it.fn) && Date.now() - (it.at || 0) < 14 * 864e5) held.push(it);
+        if (/^report(Lesson|Arcade)/.test(it.fn) && Date.now() - (it.at || 0) < 14 * 864e5) held.push(it);
       }
       q = loadPending(); q.shift(); savePending(q);
     }

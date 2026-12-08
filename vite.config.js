@@ -13,6 +13,7 @@ export default defineConfig({
         sj78: resolve(__dirname, 'sj2-l78.html'),
         jg2l78: resolve(__dirname, 'jg2-l78.html'),
         poshs: resolve(__dirname, 'pos-hs.html'),
+        arcade: resolve(__dirname, 'arcade.html'),
       },
     },
   },

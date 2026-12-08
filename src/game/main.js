@@ -344,6 +344,7 @@ function title() {
       ${can ? `<button class="primary big" id="cont">이어하기 · ${esc(sv.name)} (${sv.pos}/${board.cells.length - 1}칸)</button>` : ''}
       <button class="${can ? 'ghost big' : 'primary big'}" id="new">${can ? '처음부터 새로 하기' : '시작하기 ▶'}</button>
       <button class="ghost big study-btn" id="study">📚 출발 전 개념 학습</button>
+      <a class="big arcade-btn" href="./arcade.html">🕹️ 품사 아케이드<small>게임 6종 · 문법을 알수록 강해진다!</small></a>
       ${passed.length ? '<button class="big challenge-btn" id="chal">🎮 미니게임 도전<small>PASS 원정대원 보너스 · 내 이름으로 순위 도전!</small></button>' : ''}
       ${teacher ? '<div class="title-links"><a href="./quiz-lab.html">🧪 연습장</a><a href="./review.html">📋 문제 검수</a></div>' : ''}
     </div></div>`);

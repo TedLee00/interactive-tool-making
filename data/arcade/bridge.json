@@ -1,0 +1,36 @@
+{
+  "_설명": "품사 징검다리 — 돌에 쓸 단어. words 한 칸: en(영어 단어) 또는 ko(한글 단어), pos(정답 품사: 명사·동사·형용사·부사·접속사), ko(초등 모드 한글 뜻), icon(초등 모드 그림: 이모지 한 글자), x(틀렸을 때 해설), d(난이도 1 초등·2 중등·3 고등). 고등 모드용으로 s(문장, 밑줄 단어는 <u>단어</u>)를 쓰면 돌에는 밑줄 단어가, 위에는 문장이 나와요. from = 기존 문제 은행 연결. 설정: missions(초등·중등 미션 품사), missionsHigh(고등 미션 품사), rows(건널 돌 줄 수), changeEvery(몇 칸마다 미션을 바꿀지), hearts(목숨).",
+  "_예시": [
+    { "en": "happy", "ko": "행복한", "pos": "형용사", "icon": "😊", "d": 1 },
+    { "s": "It was a <u>hard</u> question.", "pos": "형용사", "d": 3, "x": "명사 question을 꾸밈 → ( 형용사 )" }
+  ],
+  "missions": ["명사", "동사", "형용사", "부사"],
+  "missionsHigh": ["명사", "동사", "형용사", "부사", "접속사"],
+  "rows": 30,
+  "changeEvery": 3,
+  "hearts": 3,
+  "words": [
+    { "en": "apple", "ko": "사과", "pos": "명사", "icon": "🍎", "d": 1 },
+    { "en": "school", "ko": "학교", "pos": "명사", "icon": "🏫", "d": 1 },
+    { "en": "dog", "ko": "개", "pos": "명사", "icon": "🐶", "d": 1 },
+    { "en": "run", "ko": "달리다", "pos": "동사", "icon": "🏃", "d": 1 },
+    { "en": "eat", "ko": "먹다", "pos": "동사", "icon": "🍚", "d": 1 },
+    { "en": "sleep", "ko": "자다", "pos": "동사", "icon": "😴", "d": 1 },
+    { "en": "happy", "ko": "행복한", "pos": "형용사", "icon": "😊", "d": 1 },
+    { "en": "tall", "ko": "키 큰", "pos": "형용사", "icon": "🦒", "d": 1 },
+    { "en": "cold", "ko": "차가운", "pos": "형용사", "icon": "🧊", "d": 1 },
+    { "en": "quickly", "ko": "빨리", "pos": "부사", "icon": "⚡", "d": 1 },
+    { "en": "slowly", "ko": "천천히", "pos": "부사", "icon": "🐢", "d": 1 },
+    { "en": "always", "ko": "항상", "pos": "부사", "icon": "🔁", "d": 1 },
+    { "s": "She works <u>hard</u> every day.", "pos": "부사", "d": 3, "x": "동사 works를 꾸밈 → < 부사 >" },
+    { "s": "It was a <u>hard</u> question.", "pos": "형용사", "d": 3, "x": "명사 question을 꾸밈 → ( 형용사 )" },
+    { "s": "Turn off the <u>light</u>, please.", "pos": "명사", "d": 3, "x": "the 뒤, 끄는 대상 → ○ 명사" },
+    { "s": "This box is <u>light</u>.", "pos": "형용사", "d": 3, "x": "box = light, 보어 자리 → ( 형용사 )" }
+  ],
+  "from": [
+    { "bank": "minigames", "pos": true },
+    { "bank": "questions/01" },
+    { "bank": "pos-hs", "drumWords": true },
+    { "bank": "pos-hs", "stage": 1, "t": "pick" }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "_설명": "청크 머지 — 떨어뜨릴 문장. sentences 한 칸: s(청크 표기, 예: \"N:the pretty girl | A:in the red clothes | V:smiled | D:at me\"), 청크 이름 뒤에 '절'을 붙이면 절(예: D절:when I came home), ko(한글 뜻 — 위쪽 문장 카드에 보임), lang(en 영어 · ko 한글 블록, 비우면 자동), groups(더 크게 합칠 청크: [시작 번호, 끝 번호, \"이름\"], 번호는 0부터), d(난이도). 블록은 '같은 문장 안에서 바로 이웃한 조각'끼리만 합쳐져요. 설정: seconds(한 판 시간), maxWords(청크가 이보다 길면 미리 두 조각으로 묶어 떨어뜨림).",
+  "_예시": [
+    { "d": 1, "ko": "빨간 옷을 입은 예쁜 소녀가 나를 보고 웃었다.", "s": "N:the pretty girl | A:in the red clothes | V:smiled | D:at me", "groups": [[0, 1, "명사구"]] },
+    { "d": 1, "lang": "ko", "s": "A:예쁜 | N:소녀가 | V:웃었다" }
+  ],
+  "seconds": 180,
+  "maxWords": 5,
+  "sentences": [
+    { "d": 1, "ko": "빨간 옷을 입은 예쁜 소녀가 나를 보고 웃었다.", "s": "N:the pretty girl | A:in the red clothes | V:smiled | D:at me", "groups": [[0, 1, "명사구"]] },
+    { "d": 1, "ko": "귀여운 강아지가 소파 위에서 조용히 잔다.", "s": "N:the cute puppy | V:sleeps | D:quietly | D:on the sofa" },
+    { "d": 2, "ko": "나는 집에 왔을 때 무척 배고팠다.", "s": "N:I | V:was | A:very hungry | D절:when I came home" },
+    { "d": 2, "ko": "내 남동생은 저녁 식사 후에 모바일 게임을 한다.", "s": "N:my little brother | V:plays | N:mobile games | D:after dinner" },
+    { "d": 1, "lang": "ko", "s": "A:예쁜 | N:소녀가 | V:웃었다" },
+    { "d": 1, "lang": "ko", "s": "N:나는 | D:점심시간에 | N:축구를 | V:했다" }
+  ],
+  "from": [
+    { "bank": "questions/09", "limit": 30 },
+    { "bank": "questions/08", "limit": 20 },
+    { "bank": "pos-hs", "stage": 3, "t": "split" }
+  ]
+}

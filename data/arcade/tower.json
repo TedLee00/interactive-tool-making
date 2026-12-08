@@ -1,0 +1,28 @@
+{
+  "_설명": "품사 타워 디펜스 — 단어 몬스터. monsters 한 칸: s(문장, 몬스터 단어는 <u>단어</u>), pos(정답 품사: 명사·동사·형용사·부사·접속사 — 대명사는 명사로, 전치사·감탄사는 쓰지 않아요), x(해설), d(난이도), morph(변신: 같은 단어의 다른 문장 목록, 모양은 s · pos · x 같음). 문장 없이 단어만 쓰려면 s 대신 word. 기존 문제 은행에서 같은 밑줄 단어가 여러 번 나오면 자동으로 변신 몬스터가 돼요. 설정: towers(쓸 타워 품사), waves(웨이브 수, 마지막은 보스), castleHearts(성의 생명).",
+  "_예시": [
+    { "d": 2, "s": "She works <u>hard</u> every day.", "pos": "부사", "x": "동사 works를 꾸밈 → < 부사 >",
+      "morph": [ { "s": "It was a <u>hard</u> question.", "pos": "형용사", "x": "명사 question을 꾸밈 → ( 형용사 )" } ] }
+  ],
+  "towers": ["명사", "동사", "형용사", "부사", "접속사"],
+  "waves": 10,
+  "castleHearts": 10,
+  "monsters": [
+    { "d": 2, "s": "She works <u>hard</u> every day.", "pos": "부사", "x": "동사 works를 꾸밈 → < 부사 >",
+      "morph": [ { "s": "It was a <u>hard</u> question.", "pos": "형용사", "x": "명사 question을 꾸밈 → ( 형용사 )" } ] },
+    { "d": 2, "s": "The <u>light</u> is too bright.", "pos": "명사", "x": "The 뒤, 주어 자리 → ○ 명사",
+      "morph": [ { "s": "This box is <u>light</u>.", "pos": "형용사", "x": "box = light, 보어 자리 → ( 형용사 )" } ] },
+    { "d": 1, "s": "I <u>run</u> every morning.", "pos": "동사", "x": "주어 I 뒤, 한다 → □ 동사",
+      "morph": [ { "s": "He hit a home <u>run</u>.", "pos": "명사", "x": "a home 뒤, 무엇을? → ○ 명사" } ] },
+    { "d": 1, "s": "It is a <u>fast</u> car.", "pos": "형용사", "x": "명사 car를 꾸밈 → ( 형용사 )",
+      "morph": [ { "s": "He runs <u>fast</u>.", "pos": "부사", "x": "동사 runs를 꾸밈 → < 부사 >" } ] },
+    { "d": 1, "s": "I drink <u>water</u>.", "pos": "명사", "x": "무엇을? → ○ 명사",
+      "morph": [ { "s": "I <u>water</u> the plants.", "pos": "동사", "x": "주어 I 뒤, 물을 준다 → □ 동사" } ] },
+    { "d": 3, "s": "I went home <u>after</u> I finished my work.", "pos": "접속사", "x": "뒤에 주어 + 동사 → △ 접속사" }
+  ],
+  "from": [
+    { "bank": "pos-hs", "stage": 1, "t": "pick" },
+    { "bank": "questions/07" },
+    { "bank": "questions/01", "d": [1] }
+  ]
+}
