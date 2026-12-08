@@ -15,6 +15,7 @@ import { toast } from './common/toast.js';
 const GAMES = {
   bridge: () => import('./bridge/index.js'),
   merge: () => import('./merge/index.js'),
+  tower: () => import('./tower/index.js'),
 };
 const ready = (id) => !!GAMES[id];
 

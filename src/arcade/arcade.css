@@ -302,3 +302,36 @@ body.arc button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-c
 .mg-shake { position: absolute; right: 8px; top: 100px; pointer-events: auto; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 2px solid #B8406E; background: #fff; color: #B8406E; font-family: var(--cute); font-size: 15px; }
 
 body.arc-toast-top .arc-toasts { bottom: auto; top: calc(env(safe-area-inset-top) + 64px); }
+
+/* ================= ③ 타워 ================= */
+.th-tower .as-hud { background: #241654; border-bottom-color: #B9A2FF; }
+.th-tower .as-in { justify-content: space-between; font-family: var(--cute); font-size: 16px; gap: 6px; }
+.tw-wave, .tw-heart, .tw-dust { white-space: nowrap; }
+.tw-dust { color: #FFE08A; }
+.tw-spd { min-height: 36px; padding: 0 10px; border-radius: 10px; border: 2px solid #B9A2FF; background: rgba(255, 255, 255, .1); color: #fff; font-family: var(--cute); font-size: 14px; white-space: nowrap; }
+.tw-ribbon { position: absolute; left: 8px; right: 8px; top: 6px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 14px; background: #FFF8EC; border: 3px solid #C9A84C; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.tw-ribbon b { flex: 0 1 auto; max-width: 38%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--cute); font-weight: 400; font-size: 18px; color: #3A2780; background: #FFE08A; border-radius: 8px; padding: 0 8px; }
+.tw-ribbon span { min-width: 0; font-size: 14.5px; line-height: 1.3; color: #1C2433; word-break: keep-all; }
+.tw-ribbon span u { text-decoration: none; background: #FFE58A; box-shadow: inset 0 -3px 0 #3A2780; font-weight: 900; padding: 0 2px; }
+.tw-ribbon em { flex: 0 0 auto; margin-left: auto; font-style: normal; font-size: 12px; color: #fff; background: #5E3C8F; border-radius: 6px; padding: 2px 6px; }
+.tw-ribbon .tw-rhint { color: #7A7488; font-size: 13px; }
+.tw-ribbon.morph { animation: bgBump .5s; border-color: #FFE08A; }
+.tw-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 144px; box-sizing: border-box; padding: 8px 8px calc(env(safe-area-inset-bottom) + 8px); background: linear-gradient(180deg, rgba(27, 18, 64, .0), rgba(27, 18, 64, .96) 18%); pointer-events: auto; display: flex; flex-direction: column; gap: 6px; justify-content: flex-end; }
+.tw-row { display: flex; align-items: center; gap: 8px; }
+.tw-roll { flex: 0 0 auto; min-height: 50px; padding: 0 14px; border-radius: 14px; border: 3px solid #0D2144; background: linear-gradient(180deg, #FFE08A, #E8B94A); color: #3A2600; font-family: var(--cute); font-size: 19px; box-shadow: 0 4px 0 #8A6A1C; }
+.tw-roll small { font-size: 13px; }
+.tw-roll:disabled { filter: grayscale(.8); opacity: .6; }
+.tw-row p { margin: 0; flex: 1; min-width: 0; color: #fff; font-size: 13.5px; line-height: 1.3; word-break: keep-all; }
+.tw-row p b { color: #FFE08A; }
+.tw-pos { display: flex; gap: 5px; }
+.tw-pos button { flex: 1 1 0; min-width: 0; min-height: 52px; border-radius: 12px; border: 3px solid var(--c); background: var(--p); color: var(--c); font-family: var(--cute); font-size: 13px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; padding: 2px; }
+.tw-pos button b { font-weight: 400; font-size: 19px; }
+.tw-pos button.on { background: var(--c); color: #fff; transform: translateY(-3px); box-shadow: 0 0 0 3px #FFE08A; }
+.tw-pos.wait button { opacity: .55; }
+.tw-quiz { position: absolute; left: 10px; right: 10px; bottom: 152px; background: #FFF8EC; border: 3px solid #C9A84C; border-radius: 18px; padding: 10px 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); pointer-events: auto; }
+.tw-quiz[hidden] { display: none; }
+.tw-quiz p { margin: 0 0 4px; font-size: 15px; line-height: 1.35; word-break: keep-all; }
+.tw-quiz p u { text-decoration: none; background: #FFE58A; font-weight: 900; }
+.tw-quiz h4 { margin: 0 0 8px; font-family: var(--cute); font-weight: 400; font-size: 18px; color: #3A2780; }
+.tw-quiz div { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.tw-quiz button { min-height: 46px; border-radius: 12px; border: 3px solid var(--c); background: var(--p); color: var(--c); font-family: var(--cute); font-size: 17px; }
