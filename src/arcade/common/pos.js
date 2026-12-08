@@ -29,3 +29,11 @@ export function posTag(name) {
   if (p.code === 'D') return `< ${name} >`;
   return `${p.sym} ${name}`;
 }
+
+/** 청크 알약 (DOM): 품사 색 테두리 + 기호. c = {pos:'N', text, unit?} */
+export function chipHTML(c, { cls = '', label = false, mark = true } = {}) {
+  const p = PS[c.pos] || PS.N;
+  const esc = String(c.text).replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  const body = mark ? marked(p.code, esc).replace(/^</, '&lt;').replace(/>$/, '&gt;') : esc;
+  return `<span class="ck-chip ck-${p.code} ${cls}">${body}${label ? `<small>${label}</small>` : ''}</span>`;
+}

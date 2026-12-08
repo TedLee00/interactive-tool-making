@@ -14,6 +14,7 @@ import { toast } from './common/toast.js';
 /** 만들어진 게임 (게임마다 따로 내려받는다) — 게임이 완성될 때마다 여기에 한 줄씩 */
 const GAMES = {
   bridge: () => import('./bridge/index.js'),
+  merge: () => import('./merge/index.js'),
 };
 const ready = (id) => !!GAMES[id];
 

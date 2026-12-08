@@ -90,7 +90,8 @@ function towerItem(it, kind) {
   }
   if (kind === 'q01' || kind === 'q02') {
     const pos = towerPos(it.answer);
-    return pos ? { word: it.word, forms: [{ s: '', pos, x: it.explain || '' }], hint: '' } : null;
+    const ctx = String(it.context || '').replace(/\*\*(.+?)\*\*/g, '<u>$1</u>'); // 예문이 있으면 함께 (자리가 품사를 정한다)
+    return pos ? { word: it.word, forms: [{ s: underlined(ctx) ? ctx : '', pos, x: it.explain || '' }], hint: '' } : null;
   }
   if (kind === 'q06') {
     const pos = towerPos(it.answer);

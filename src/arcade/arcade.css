@@ -276,3 +276,29 @@ body.arc button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-c
 .bg-timer i.hurry { background: #E5484D; animation: bgHurry .3s ease-in-out infinite alternate; }
 @keyframes bgHurry { to { opacity: .5; } }
 @media (prefers-reduced-motion: reduce) { .bg-mission.bump, .bg-dots i.now, .bg-timer i.hurry, .arc-count b, .as-flash.on { animation: none; } }
+
+/* ---------- 청크 알약 (공통) ---------- */
+.ck-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 12px; border: 3px solid var(--c); background: var(--p); color: #1C2433; font-family: var(--cute); font-size: 17px; line-height: 1.2; word-break: keep-all; }
+.ck-chip small { font-family: 'Noto Sans KR', sans-serif; font-size: 11px; color: var(--c); font-weight: 700; }
+.ck-N { --c: #C8372D; --p: #FFE6E2; } .ck-V { --c: #1F5FB8; --p: #E3EEFF; } .ck-A { --c: #E4801A; --p: #FFF0DC; } .ck-D { --c: #6A3FA0; --p: #F0E8FB; } .ck-C { --c: #2E8B57; --p: #E2F7EA; }
+.ck-strip { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ck-strip .ck-chip { font-size: 14px; padding: 2px 7px; border-width: 2px; }
+
+/* ================= ② 머지 ================= */
+.th-merge .as-hud { background: #B8406E; border-bottom-color: #FFD3E4; }
+.mg-time { position: relative; flex: 1 1 auto; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, .2); border: 2px solid rgba(255, 255, 255, .45); overflow: hidden; }
+.mg-time i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #FFE08A, #FFF6D8); transition: width .3s linear; }
+.mg-time span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--cute); font-size: 14px; color: #6B1F3C; }
+.mg-cards { position: absolute; left: 6px; right: 6px; top: 6px; height: 92px; display: flex; gap: 5px; }
+.mg-card { flex: 1 1 0; min-width: 0; background: #fff; border: 2px solid #F59BBE; border-radius: 12px; padding: 4px 6px; display: flex; flex-direction: column; gap: 2px; overflow: hidden; box-shadow: 0 3px 0 rgba(184, 64, 110, .25); }
+.mg-card p { flex: 0 0 auto; margin: 0; font-size: 11px; line-height: 1.25; color: #B8406E; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mg-card div { font-size: 12px; line-height: 1.35; color: #8A7F86; word-break: keep-all; overflow: hidden; }
+.mg-card i { font-style: normal; }
+.mg-card i.on { color: #1C2433; font-weight: 700; background: var(--p); box-shadow: inset 0 -3px 0 var(--c); border-radius: 3px; }
+.mg-card.fin { border-color: #C9A84C; background: #FFF8DC; animation: bgBump .5s; }
+.mg-next { position: absolute; left: 8px; top: 102px; display: flex; align-items: center; gap: 6px; max-width: 60%; background: rgba(255, 255, 255, .85); border-radius: 999px; padding: 3px 10px; border: 2px solid #F59BBE; }
+.mg-next small { font-size: 12px; color: #B8406E; font-weight: 700; flex: 0 0 auto; }
+.mg-next b { font-family: var(--cute); font-weight: 400; font-size: 15px; color: #1C2433; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mg-shake { position: absolute; right: 8px; top: 100px; pointer-events: auto; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 2px solid #B8406E; background: #fff; color: #B8406E; font-family: var(--cute); font-size: 15px; }
+
+body.arc-toast-top .arc-toasts { bottom: auto; top: calc(env(safe-area-inset-top) + 64px); }
