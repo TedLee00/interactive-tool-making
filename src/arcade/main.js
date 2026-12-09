@@ -17,6 +17,7 @@ const GAMES = {
   merge: () => import('./merge/index.js'),
   tower: () => import('./tower/index.js'),
   kitchen: () => import('./kitchen/index.js'),
+  imposter: () => import('./imposter/index.js'),
 };
 const ready = (id) => !!GAMES[id];
 
