@@ -18,6 +18,7 @@ const GAMES = {
   tower: () => import('./tower/index.js'),
   kitchen: () => import('./kitchen/index.js'),
   imposter: () => import('./imposter/index.js'),
+  deck: () => import('./deck/index.js'),
 };
 const ready = (id) => !!GAMES[id];
 
