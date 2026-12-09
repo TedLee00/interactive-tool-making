@@ -6,7 +6,7 @@
     { "id": "bridge", "icon": "bridge", "name": "품사 징검다리", "desc": "미션 품사의 돌만 밟고 강을 건너요", "grade": "초등 입문", "color": "#2BB5C9", "open": true },
     { "id": "merge", "icon": "merge", "name": "청크 머지", "desc": "이웃한 단어끼리 합쳐 구 · 절 · 문장으로!", "grade": "초등 고학년~중1", "color": "#FF7FB0", "open": true },
     { "id": "tower", "icon": "tower", "name": "품사 타워 디펜스", "desc": "자리를 보고 품사 타워를 소환해 성을 지켜요", "grade": "초등~중등", "color": "#6B4FD8", "open": true },
-    { "id": "kitchen", "icon": "kitchen", "name": "청크 키친", "desc": "한글 주문서대로 영어 청크 버거를 쌓아요", "grade": "중학생 · 2인 협동", "color": "#F0643C", "open": false },
+    { "id": "kitchen", "icon": "kitchen", "name": "청크 키친", "desc": "한글 주문서대로 영어 청크 버거를 쌓아요", "grade": "중학생 · 2인 협동", "color": "#F0643C", "open": true },
     { "id": "imposter", "icon": "imposter", "name": "청크 임포스터", "desc": "잘못 분석된 승무원을 찾아 우주로!", "grade": "교실 단체용", "color": "#1FB5A8", "open": false },
     { "id": "deck", "icon": "deck", "name": "청크 배틀 덱", "desc": "청크 카드를 순서대로 내서 문장 몬스터 공격", "grade": "중학생 메인", "color": "#9A5BD6", "open": false }
   ],
