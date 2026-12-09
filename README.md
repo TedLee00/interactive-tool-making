@@ -9,8 +9,8 @@
 | 🌉 품사 징검다리 | ✅ 플레이 가능 (arcade.html#bridge) | `src/arcade/bridge/` | `data/arcade/bridge.json` |
 | 🍉 청크 머지 | ✅ 플레이 가능 | `src/arcade/merge/` | `data/arcade/merge.json` |
 | 🎲 품사 타워 디펜스 | ✅ 플레이 가능 | `src/arcade/tower/` | `data/arcade/tower.json` |
-| 🍳 청크 키친 | ✅ 플레이 가능 | `src/arcade/kitchen/` | `data/arcade/kitchen.json` |
-| 🕵️ 청크 임포스터 | ✅ 플레이 가능 | `src/arcade/imposter/` | `data/arcade/imposter.json` |
+| 🍳 청크 키친 | ✅ 플레이 가능 (혼자 · 👫 2인 협동) | `src/arcade/kitchen/` | `data/arcade/kitchen.json` |
+| 🕵️ 청크 임포스터 | ✅ 플레이 가능 (혼자 · 👥 조 대항 돌려 하기) | `src/arcade/imposter/` | `data/arcade/imposter.json` |
 | 🃏 청크 배틀 덱 | ✅ 플레이 가능 | `src/arcade/deck/` | `data/arcade/deck.json` |
 
 - **문제 바꾸는 법: `docs/arcade-data-guide.md`** — 문제 · 문장 · 단어 · 대사는 전부 `data/arcade/*.json`. 코드에는 없다. `"from"`으로 기존 문제 은행(`data/questions/`, `pos-hs.json`, `minigames.json`)을 그대로 끌어다 쓸 수 있다.

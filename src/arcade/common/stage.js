@@ -41,14 +41,48 @@ export function showIntro(root, o) {
       <div class="ai-guide"><div class="ai-sp"></div><p>${safeHTML(o.say || '')}</p></div>
       <ol class="ai-rules">${o.rules.map((r) => `<li>${safeHTML(r)}</li>`).join('')}</ol>
       ${o.extra ? `<p class="ai-extra">${safeHTML(o.extra)}</p>` : ''}
+      ${o.modes ? `<div class="ai-modes">${o.modes.map((m, i) => `<button class="ai-mode ${i ? '' : 'on'}" data-m="${safeHTML(m.id)}"><b>${safeHTML(m.label)}</b><small>${safeHTML(m.desc || '')}</small></button>`).join('')}</div>` : ''}
       <button class="arc-btn gold ai-go">시작! ▶</button>
       <button class="ai-back">← 허브로</button></div>`;
     root.appendChild(el);
     const sp = spiritEl(o.spirit, { size: 84 });
     el.querySelector('.ai-sp').appendChild(sp);
     setTimeout(() => setMood(sp, 'joy', 900), 300);
-    el.querySelector('.ai-go').onclick = () => { fx('tap'); el.remove(); resolve(true); };
+    // modes가 있으면 고른 모드 id(문자열)로, 없으면 true로 끝난다
+    let mode = o.modes?.[0]?.id;
+    el.querySelectorAll('.ai-mode').forEach((b) => { b.onclick = () => { fx('tap'); mode = b.dataset.m; el.querySelectorAll('.ai-mode').forEach((x) => x.classList.toggle('on', x === b)); }; });
+    el.querySelector('.ai-go').onclick = () => { fx('tap'); el.remove(); resolve(o.modes ? mode : true); };
     el.querySelector('.ai-back').onclick = () => { fx('tap'); el.remove(); resolve(false); };
+  });
+}
+/**
+ * 이름 입력 시트 (협동 · 조 대항) → 이름 배열, 취소하면 null
+ * @param {{title:string, say?:string, labels:string[], values?:string[], min?:number, max?:number, add?:string}} o
+ *  add = 칸 더하기 버튼 글자 (있으면 max까지 늘릴 수 있음)
+ */
+export function askNames(o) {
+  return new Promise((resolve) => {
+    const ov = document.createElement('div');
+    ov.className = 'arc-sheet-ov';
+    const max = o.max || o.labels.length;
+    let n = o.labels.length;
+    const row = (i) => `<label><b>${safeHTML(o.labels[i] || `${i + 1}`)}</b><input maxlength="12" value="${safeHTML(o.values?.[i] || '')}" placeholder="${safeHTML(o.labels[i] || '')} 이름"></label>`;
+    ov.innerHTML = `<div class="arc-sheet"><h3>${safeHTML(o.title)}</h3>${o.say ? `<p class="as-say">${safeHTML(o.say)}</p>` : ''}
+      <div class="arc-names">${o.labels.map((_, i) => row(i)).join('')}</div>
+      ${o.add ? `<button class="arc-btn ghost an-add">${safeHTML(o.add)}</button>` : ''}
+      <button class="arc-btn gold an-go">좋아요! ▶</button><button class="ai-back an-x">← 뒤로</button></div>`;
+    document.body.appendChild(ov);
+    const box = ov.querySelector('.arc-names');
+    const addB = ov.querySelector('.an-add');
+    const sync = () => { if (addB) addB.style.display = n >= max ? 'none' : ''; };
+    sync();
+    if (addB) addB.onclick = () => { fx('tap'); if (n >= max) return; box.insertAdjacentHTML('beforeend', row(n)); n += 1; sync(); };
+    ov.querySelector('.an-x').onclick = () => { fx('tap'); ov.remove(); resolve(null); };
+    ov.querySelector('.an-go').onclick = () => {
+      const names = [...box.querySelectorAll('input')].map((x, i) => x.value.trim() || x.placeholder.replace(/ 이름$/, '') || `${i + 1}`);
+      if (new Set(names).size !== names.length) { box.querySelectorAll('input').forEach((x) => { x.style.borderColor = '#E04848'; }); return; }
+      fx('tap'); ov.remove(); resolve(names.slice(0, Math.max(o.min || 1, names.length)));
+    };
   });
 }
 export function countdown(root) {

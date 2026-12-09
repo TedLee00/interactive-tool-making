@@ -23,7 +23,7 @@ export const rankId = (game, lv) => `arc-${game}-${lv}`;
  *  game · level(1~3) · score · correct · total · bestCombo · seconds
  *  ratio? (등급 기준 0~1, 없으면 정답률) · cleared? · headline? · lines?[] (게임별 추가 줄)
  *  wrongs: [{ q:'문제(HTML <b><u> 허용)', mine:'내 답', answer:'정답', x:'해설', options?:[…] }]
- *  noRank? (연습 · 미리보기면 기록 안 함)
+ *  noRank? (연습 · 미리보기면 기록 안 함) · name? (기록 이름, 협동이면 「A & B」) · board? (순위표 id를 따로 쓸 때)
  * @returns {Promise<'again'|'hub'>}
  */
 export function showResult(r) {
@@ -33,7 +33,7 @@ export function showResult(r) {
     const ratio = r.ratio ?? acc;
     const grade = gradeOf(ratio);
     const prev = getBest(r.game, r.level);
-    const isNew = !r.noRank && setBest(r.game, r.level, r.score);
+    const isNew = !r.noRank && !r.board && setBest(r.game, r.level, r.score);
     const info = gameInfo(r.game);
     const wrongs = r.wrongs || [];
     const ov = document.createElement('div');
@@ -86,9 +86,9 @@ export function showResult(r) {
     if (isNew || ratio >= 0.9) setTimeout(() => callout(ratio >= 0.9 ? 'legend' : 'wow', isNew ? '최고 기록!' : grade.name), 700);
 
     if (!r.noRank) {
-      const id = rankId(r.game, r.level);
-      submitScore(id, r.score).then((R) => { const el = ov.querySelector('#arRank'); if (el) el.innerHTML = rankTableHTML(id, R); }).catch(() => { const el = ov.querySelector('#arRank'); if (el) el.innerHTML = ''; });
-      reportArcade({ name: getPlayer(), gameName: info.name, levelName: levelName(r.level), score: r.score, correct: r.correct, total, bestCombo: r.bestCombo, seconds: r.seconds, wrongs });
+      const id = r.board || rankId(r.game, r.level);
+      submitScore(id, r.score, ...(r.name ? [r.name] : [])).then((R) => { const el = ov.querySelector('#arRank'); if (el) el.innerHTML = rankTableHTML(id, R, ...(r.name ? [r.name] : [])); }).catch(() => { const el = ov.querySelector('#arRank'); if (el) el.innerHTML = ''; });
+      reportArcade({ name: r.name || getPlayer(), gameName: info.name + (r.board ? ' (협동)' : ''), levelName: levelName(r.level), score: r.score, correct: r.correct, total, bestCombo: r.bestCombo, seconds: r.seconds, wrongs });
     }
 
     const close = (v) => { ov.classList.remove('in'); setTimeout(() => ov.remove(), 250); resolve(v); };
