@@ -5,7 +5,7 @@
       "morph": [ { "s": "It was a <u>hard</u> question.", "pos": "형용사", "x": "명사 question을 꾸밈 → ( 형용사 )" } ] }
   ],
   "towers": ["명사", "동사", "형용사", "부사", "접속사"],
-  "waves": 10,
+  "waves": 8,
   "castleHearts": 10,
   "monsters": [
     { "d": 2, "s": "She works <u>hard</u> every day.", "pos": "부사", "x": "동사 works를 꾸밈 → < 부사 >",

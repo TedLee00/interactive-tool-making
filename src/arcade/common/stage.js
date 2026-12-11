@@ -39,7 +39,7 @@ export function showIntro(root, o) {
     el.innerHTML = `<div class="ai-card" style="--c:${safeHTML(info.color || '#C9A84C')}">
       <div class="ai-head"><img src="${import.meta.env.BASE_URL}assets/arcade/icons/${safeHTML(info.icon || o.game)}.svg" alt=""><div><small>${safeHTML(levelName(o.level))} 모드</small><h2>${safeHTML(info.name)}</h2></div></div>
       <div class="ai-guide"><div class="ai-sp"></div><p>${safeHTML(o.say || '')}</p></div>
-      <ol class="ai-rules">${o.rules.map((r) => `<li>${safeHTML(r)}</li>`).join('')}</ol>
+      <ol class="ai-rules">${o.rules.map((r) => `<li>${o.rulesHTML ? r : safeHTML(r)}</li>`).join('')}</ol>
       ${o.extra ? `<p class="ai-extra">${safeHTML(o.extra)}</p>` : ''}
       ${o.modes ? `<div class="ai-modes">${o.modes.map((m, i) => `<button class="ai-mode ${i ? '' : 'on'}" data-m="${safeHTML(m.id)}"><b>${safeHTML(m.label)}</b><small>${safeHTML(m.desc || '')}</small></button>`).join('')}</div>` : ''}
       <button class="arc-btn gold ai-go">시작! ▶</button>
