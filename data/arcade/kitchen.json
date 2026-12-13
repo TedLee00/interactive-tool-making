@@ -1,0 +1,17 @@
+{
+  "_설명": "청크 키친 — 손님 주문. orders 한 칸: ko(한글 주문 문장), en(영어 청크를 영어 순서대로, 예: \"N:I | V:eat | N:breakfast\"), alts(정답 순서가 여러 개일 때 다른 순서를 같은 표기로), trap(일부러 섞는 틀린 재료, 예: [\"D:pretty\"]), x(해설), d(난이도). 선반에는 이 주문의 청크 + 다른 주문의 청크 + trap 이 섞여 나와요. 설정: seconds(하루 영업 시간).",
+  "_예시": [
+    { "d": 2, "ko": "빨간 옷을 입은 예쁜 소녀가 학교 정문 앞에서 나를 보고 웃고 있었다.", "en": "N:The pretty girl | A:in the red clothes | V:was smiling | D:at me | D:in front of the school gate", "trap": ["D:pretty", "V:smiles"], "x": "주어 → 동사 → <누구에게> → <어디서>" }
+  ],
+  "seconds": 180,
+  "orders": [
+    { "d": 2, "ko": "빨간 옷을 입은 예쁜 소녀가 학교 정문 앞에서 나를 보고 웃고 있었다.", "en": "N:The pretty girl | A:in the red clothes | V:was smiling | D:at me | D:in front of the school gate", "trap": ["D:pretty", "V:smiles"], "x": "주어 → 동사 → <누구에게> → <어디서>" },
+    { "d": 1, "ko": "나는 매일 아침 우유를 마신다.", "en": "N:I | V:drink | N:milk | D:every morning", "x": "주어 → 동사 → 목적어 → <언제>" },
+    { "d": 1, "ko": "우리 고양이는 소파 위에서 잔다.", "en": "N:My cat | V:sleeps | D:on the sofa", "x": "주어 → 동사 → <어디서>" }
+  ],
+  "from": [
+    { "bank": "questions/11" },
+    { "bank": "questions/12" },
+    { "bank": "pos-hs", "t": "compose" }
+  ]
+}

@@ -8,9 +8,10 @@
  *  - 과자획득      : 미니게임에서 과자를 받을 때마다 한 줄 (과자 · 게임 · 쿠폰 번호)
  *  - 품사원정대_점수 : 미니게임 · 완주 점수가 한 판마다 한 줄 (명예의 전당 순위 계산용)
  *  - 명예의전당    : 게임별 1~10위 (점수가 기록될 때마다 새로 정리) · 원정대 총점은 난이도(하/중/상)별로 따로
+ *  - 아케이드기록  : 품사 아케이드(arcade.html) 게임을 한 판 끝낼 때마다 한 줄 (게임 · 난이도 · 점수 · 정답률 · 최고 콤보 · 틀린 문제)
  */
 const SHEET = '품사원정대_점수';
-const GAME_NAME = { shoot: '품사 사격장', run: '청크런', kart: '청크 카트', crane: '청크 크레인', drum: '품사 드럼', 'board-low': '원정대 총점 (하)', 'board-mid': '원정대 총점 (중)', 'board-high': '원정대 총점 (상)', 'jg78-total': '정관중 L7·8 총점', 'jg78-drum': '정관중 L7·8 드럼 합계', 'jg78-kart': '정관중 L7·8 카트 합계', 'jg78-shoot': '정관중 L7·8 대화문 합계', 'sj78-total': '신정·서생중2 L7·8 총점', 'sj78-drum': '신정·서생중2 드럼 합계', 'sj78-kart': '신정·서생중2 카트 합계', 'sj78-shoot': '신정·서생중2 대화문 합계', 'jg2l78-total': '정관중2 L7·8 총점', 'jg2l78-drum': '정관중2 L7·8 드럼 합계', 'jg2l78-kart': '정관중2 L7·8 카트 합계', 'jg2l78-shoot': '정관중2 L7·8 대화문 합계', 'poshs-total': '언어의 이해 고 품사 총점', 'poshs-drum': '언어의 이해 고 품사 드럼 합계', 'poshs-kart': '언어의 이해 고 청크 카트 합계', 'poshs-shoot': '언어의 이해 고 품사 사격 합계' };
+const GAME_NAME = { shoot: '품사 사격장', run: '청크런', kart: '청크 카트', crane: '청크 크레인', drum: '품사 드럼', 'board-low': '원정대 총점 (하)', 'board-mid': '원정대 총점 (중)', 'board-high': '원정대 총점 (상)', 'jg78-total': '정관중 L7·8 총점', 'jg78-drum': '정관중 L7·8 드럼 합계', 'jg78-kart': '정관중 L7·8 카트 합계', 'jg78-shoot': '정관중 L7·8 대화문 합계', 'sj78-total': '신정·서생중2 L7·8 총점', 'sj78-drum': '신정·서생중2 드럼 합계', 'sj78-kart': '신정·서생중2 카트 합계', 'sj78-shoot': '신정·서생중2 대화문 합계', 'jg2l78-total': '정관중2 L7·8 총점', 'jg2l78-drum': '정관중2 L7·8 드럼 합계', 'jg2l78-kart': '정관중2 L7·8 카트 합계', 'jg2l78-shoot': '정관중2 L7·8 대화문 합계', 'poshs-total': '언어의 이해 고 품사 총점', 'poshs-drum': '언어의 이해 고 품사 드럼 합계', 'poshs-kart': '언어의 이해 고 청크 카트 합계', 'poshs-shoot': '언어의 이해 고 품사 사격 합계', 'poshs-tower': '언어의 이해 고 품사 타워 디펜스', 'arc-bridge-1': '아케이드 징검다리 (초등)', 'arc-bridge-2': '아케이드 징검다리 (중등)', 'arc-bridge-3': '아케이드 징검다리 (고등)', 'arc-merge-1': '아케이드 청크 머지 (초등)', 'arc-merge-2': '아케이드 청크 머지 (중등)', 'arc-merge-3': '아케이드 청크 머지 (고등)', 'arc-tower-1': '아케이드 타워 디펜스 (초등)', 'arc-tower-2': '아케이드 타워 디펜스 (중등)', 'arc-tower-3': '아케이드 타워 디펜스 (고등)', 'arc-kitchen-1': '아케이드 청크 키친 (초등)', 'arc-kitchen-2': '아케이드 청크 키친 (중등)', 'arc-kitchen-3': '아케이드 청크 키친 (고등)', 'arc-imposter-1': '아케이드 임포스터 (초등)', 'arc-imposter-2': '아케이드 임포스터 (중등)', 'arc-imposter-3': '아케이드 임포스터 (고등)', 'arc-deck-1': '아케이드 배틀 덱 (초등)', 'arc-deck-2': '아케이드 배틀 덱 (중등)', 'arc-deck-3': '아케이드 배틀 덱 (고등)' };
 // 📚 학습 앱별 성적표 탭 (앱이 보내는 tab 이름 중 이것만 받음)
 const LESSON_TABS = ['정관중L78', '신정서생중2_L78', '정관중2_L78', '언어의이해고_품사'];
 const lessonTab_ = (t) => (LESSON_TABS.indexOf(String(t)) >= 0 ? String(t) : LESSON_TABS[0]);
@@ -20,7 +21,7 @@ function doPost(e) {
   const out = (o) => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
   try {
     const req = JSON.parse(e.postData.contents || '{}');
-    const fns = { submitScore: submitScore, getRanking: getRanking, reportQuiz: reportQuiz, reportRun: reportRun, reportSnack: reportSnack, reportLesson: reportLesson, reportLessonStep: reportLessonStep };
+    const fns = { submitScore: submitScore, getRanking: getRanking, reportQuiz: reportQuiz, reportRun: reportRun, reportSnack: reportSnack, reportLesson: reportLesson, reportLessonStep: reportLessonStep, reportArcade: reportArcade };
     if (!fns[req.fn]) return out({ ok: false, error: 'unknown fn' });
     return out({ ok: true, result: fns[req.fn].apply(null, req.args || []) });
   } catch (err) { return out({ ok: false, error: String(err) }); }
@@ -145,11 +146,15 @@ const L78_HEADER = ['기록 시각', '이름', '총점', '단어 정답', '단�
 const L78_STEP_HEADER = ['기록 시각', '이름', '단계', '푼 단어 수', '단어 문항', '단어 정답', '단어 정답률(%)', '단어 점수', '게임 점수(원점수)', '게임 → 총점에 더한 점수', '게임 속 문제 정답', '누적 총점', '걸린 시간(분)'];
 // 🔤 품사 · 5품사 청크독해 앱(언어의 이해 고)은 같은 칸 순서에 이름만 바꾼 머리글
 const POS_TABS = ['언어의이해고_품사'];
-const POS_HEADER = ['기록 시각', '이름', '총점', '문제 정답', '문항 수', '정답률(%)', '1단계 · 2단계 정답', '3단계 정답(청크·영작)', '성분 퀴즈(드럼)', '카트 퀴즈 · 레인 · 사격', '드럼 합계', '카트 합계', '최고 연속 정답', 'PASS · 틀린 문제', '걸린 시간(분)'];
+const POS_HEADER = ['기록 시각', '이름', '총점', '문제 정답', '문항 수', '정답률(%)', '1단계(품사) · 2단계(5품사 청크) 정답', '3단계(구 · 절) · 4단계(관사) · 5단계(동사) · 6단계(성분) · 7단계(5형식) 정답', '드럼 퀴즈', '카트 퀴즈 · 레인 · 사격 · 타워', '드럼 합계', '카트 합계', '최고 연속 정답', 'PASS · 틀린 문제', '걸린 시간(분)'];
 const POS_STEP_HEADER = ['기록 시각', '이름', '단계', '푼 문제 수', '문항 수', '문제 정답', '정답률(%)', '문제 점수', '게임 점수(원점수)', '게임 → 총점에 더한 점수', '게임 속 문제 정답', '누적 총점', '걸린 시간(분)'];
 const headOf_ = (t, step) => (POS_TABS.indexOf(t) >= 0 ? (step ? POS_STEP_HEADER : POS_HEADER) : (step ? L78_STEP_HEADER : L78_HEADER));
 function setupL78() {
-  LESSON_TABS.forEach(function (t) { tab_(t, headOf_(t, false), '#7A1F1F'); tab_(t + '_단계', headOf_(t, true), '#B8862E'); });
+  LESSON_TABS.forEach(function (t) {
+    [[t, headOf_(t, false), '#7A1F1F'], [t + '_단계', headOf_(t, true), '#B8862E']].forEach(function (x) {
+      tab_(x[0], x[1], x[2]).getRange(1, 1, 1, x[1].length).setValues([x[1]]); // 이미 있는 탭도 머리글을 최신으로
+    });
+  });
   updateHall_();
 }
 function reportLesson(r) {
@@ -164,5 +169,13 @@ function reportLessonStep(r) {
   const t = lessonTab_(r.tab);
   const sh = tab_(t + '_단계', headOf_(t, true), '#B8862E');
   append_(sh, [new Date(), String(r.name || '').slice(0, 20), r.step, r.wordsDone, r.wordN, r.wordOk, r.wordAcc, r.wordPts, r.gameRaw, r.gamePts, r.gameOk, r.total, r.minutes]);
+  return true;
+}
+
+/** 🕹️ 품사 아케이드: 게임을 한 판 끝낼 때마다 한 줄 (탭: 아케이드기록) */
+function reportArcade(r) {
+  const sh = tab_('아케이드기록', ['기록 시각', '이름', '게임', '난이도', '점수', '맞힌 수', '문항 수', '정답률(%)', '최고 콤보', '걸린 시간(초)', '틀린 문제 (질문 → 내 답 / 정답)'], '#0D2144');
+  append_(sh, [new Date(), clean_(r.name, 20), clean_(r.game, 30), clean_(r.level, 10), Number(r.score) || 0, Number(r.correct) || 0, Number(r.total) || 0,
+    r.acc === '' ? '' : Number(r.acc) || 0, Number(r.combo) || 0, r.seconds || '', clean_(r.wrongs, 1500)]);
   return true;
 }
