@@ -43,7 +43,7 @@ export function showIntro(root, o) {
       ${o.extra ? `<p class="ai-extra">${safeHTML(o.extra)}</p>` : ''}
       ${o.modes ? `<div class="ai-modes">${o.modes.map((m, i) => `<button class="ai-mode ${i ? '' : 'on'}" data-m="${safeHTML(m.id)}"><b>${safeHTML(m.label)}</b><small>${safeHTML(m.desc || '')}</small></button>`).join('')}</div>` : ''}
       <button class="arc-btn gold ai-go">시작! ▶</button>
-      <button class="ai-back">← 허브로</button></div>`;
+      <button class="ai-back">${safeHTML(o.back || '← 허브로')}</button></div>`;
     root.appendChild(el);
     const sp = spiritEl(o.spirit, { size: 84 });
     el.querySelector('.ai-sp').appendChild(sp);
@@ -199,7 +199,7 @@ export function createStage(root, o = {}) {
     pauseEl.innerHTML = `<div class="ap-card"><h2>⏸ 잠깐 멈춤</h2>${auto ? '<p>다른 화면에 다녀와서 멈췄어요.</p>' : ''}
       <button class="arc-btn gold" data-a="go">계속하기 ▶</button>
       <button class="arc-btn ghost" data-a="re">처음부터 다시</button>
-      <button class="arc-btn ghost" data-a="quit">허브로 나가기</button></div>`;
+      <button class="arc-btn ghost" data-a="quit">${safeHTML(o.quitLabel || '허브로 나가기')}</button></div>`;
     wrap.appendChild(pauseEl);
     pauseEl.onclick = (e) => {
       const a = e.target.closest('button')?.dataset.a;

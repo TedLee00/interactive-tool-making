@@ -42,7 +42,7 @@ describe('품사 이름', () => {
 
 describe('기존 문제 은행 연결', () => {
   it('pos-hs 단계·유형 거르기', () => {
-    const l = fromBank({ bank: 'pos-hs', stage: 3, t: 'compose' }, getBank);
+    const l = fromBank({ bank: 'pos-hs', stage: 5, t: 'compose' }, getBank);
     expect(l.length).toBeGreaterThan(0);
     expect(l.every((x) => x.kind === 'compose')).toBe(true);
   });

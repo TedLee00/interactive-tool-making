@@ -3,6 +3,7 @@
 // 몬스터는 5품사가 골고루 나온다
 // 내용: data/arcade/tower.json (+ from) · waves · castleHearts · towers(쓸 품사)
 import { loadGame } from '../common/data.js';
+import { loadGameData } from '../common/adapters.js';
 import { createStage, showIntro, countdown, fx, vibrate, roundRect } from '../common/stage.js';
 import { byName, posTag } from '../common/pos.js';
 import { forLevel, safeHTML } from '../common/bank.js';
@@ -12,16 +13,22 @@ import { comboCallout } from '../../fx/fx.js';
 const ID = 'tower';
 const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const plain = (s) => String(s || '').replace(/<[^>]+>/g, '');
-const WHY = { 명사: '이름 · 주어 · 목적어 자리 → ○ 명사', 동사: '주어 뒤 "~하다" → □ 동사', 형용사: '명사를 꾸미거나 보어 자리 → ( 형용사 )', 부사: '동사 · 형용사 · 문장을 꾸밈 → < 부사 >', 접속사: '말과 말을 이어 줌 → △ 접속사' };
+const WHY0 = { 명사: '이름 · 주어 · 목적어 자리 → ○ 명사', 동사: '주어 뒤 "~하다" → □ 동사', 형용사: '명사를 꾸미거나 보어 자리 → ( 형용사 )', 부사: '동사 · 형용사 · 문장을 꾸밈 → < 부사 >', 접속사: '말과 말을 이어 줌 → △ 접속사' };
 /** 길 (재생 영역 안 비율 좌표) — 위에서 시작해 지그재그로 성(아래)까지 */
 const PATH = [[0.84, -0.04], [0.84, 0.17], [0.16, 0.17], [0.16, 0.44], [0.84, 0.44], [0.84, 0.71], [0.5, 0.71], [0.5, 1.02]];
 const SLOTS = [[0.3, 0.06], [0.56, 0.06], [0.38, 0.305], [0.62, 0.305], [0.9, 0.305], [0.1, 0.575], [0.36, 0.575], [0.62, 0.575], [0.2, 0.86], [0.78, 0.86]];
 const DMG = [0, 9, 15, 23, 33, 46];
 const SKIN = ['#8B7BC8', '#6FB4E8', '#E88BB4', '#7CCB9A', '#E8A86F'];
 
-export async function play({ root, profile }) {
+/**
+ * lesson(학습 앱에서 부를 때만): { data: tower.json 모양 자료, marks?: {N,V,A,D,C 기호}, why?: {품사: 해설} }
+ *  → 아케이드 결과 화면 · 순위 대신 { score, correct, total, kills, hearts, win } 을 돌려준다 (그만두면 { quit: true })
+ */
+export async function play({ root, profile, lesson = null }) {
   const lv = profile.level || 2;
-  const { lists, settings } = await loadGame(ID);
+  const { lists, settings } = lesson ? loadGameData(ID, lesson.data, () => null) : await loadGame(ID);
+  const WHY = lesson?.why || WHY0;
+  const MARK = lesson?.marks || { N: '○', V: '□', A: '( )', D: '&lt; &gt;', C: '△' };
   const WAVES = settings.waves || 8; // 약 3분
   const maxHearts = settings.castleHearts || 10;
   let towers = (settings.towers || ['명사', '동사', '형용사', '부사', '접속사']).slice();
@@ -43,7 +50,7 @@ export async function play({ root, profile }) {
   const LOCK = 5; // 틀리면 5초 동안 아무것도 못 함
 
   const go = await showIntro(root, {
-    game: ID, level: lv, spirit: 'buby',
+    game: ID, level: lv, spirit: 'buby', back: lesson ? '← 학습으로 돌아가기' : undefined,
     say: '청크가 문장 속에서 하는 일을 보고 품사를 맞혀야 타워를 세울 수 있어!',
     rulesHTML: true,
     rules: [
@@ -55,18 +62,18 @@ export async function play({ root, profile }) {
     ],
     extra: `약 3분 · 웨이브 ${WAVES}개 · 성 하트 ${maxHearts}개 · 마지막은 거대 보스! 같은 단어라도 문장 속 자리에 따라 품사가 달라져요 (hard · light · turn…)`,
   });
-  if (!go) return 'hub';
+  if (!go) return lesson ? { quit: true } : 'hub';
 
   const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   const face = (n) => Array.from({ length: 9 }, (_, i) => `<i class="${PIPS[n].includes(i) ? 'on' : ''}"></i>`).join('');
   const st = createStage(root, {
-    theme: ID, track: 'arcHub',
+    theme: ID, track: 'arcHub', quitLabel: lesson ? '학습으로 돌아가기' : undefined,
     hud: '<span class="tw-wave" id="twW"></span><span class="tw-heart" id="twH"></span><span class="tw-dust" id="twD"></span><button class="tw-spd" id="twX">▶ 1배</button>',
   });
   st.noPause = true;
   st.layer.innerHTML = `<div class="tw-ribbon" id="twR"></div>
     <div class="tw-bar"><div class="tw-row"><button class="tw-roll" id="twRoll"></button><p id="twMsg">🎲 굴려서 첫 타워를 만들어요!</p></div>
-    <div class="tw-pos" id="twP">${towers.map((p) => `<button data-p="${p}" class="ck-${byName[p].code}"><span class="f"><b>${{ N: '○', V: '□', A: '( )', D: '&lt; &gt;', C: '△' }[byName[p].code]}</b>${p}</span><span class="k">🔒<i></i></span></button>`).join('')}</div></div>
+    <div class="tw-pos" id="twP">${towers.map((p) => `<button data-p="${p}" class="ck-${byName[p].code}"><span class="f"><b>${MARK[byName[p].code]}</b>${p}</span><span class="k">🔒<i></i></span></button>`).join('')}</div></div>
     <div class="tw-zoom" id="twZ" hidden></div>
     <div class="tw-why" id="twWhy" hidden></div>
     <div class="tw-throw" id="twT" hidden><div class="tw-table"></div><div class="tw-shadow" id="twSh"></div>
@@ -383,7 +390,7 @@ export async function play({ root, profile }) {
   $('twX').onclick = () => { S.speed = S.speed === 1 ? 2 : 1; $('twX').textContent = S.speed === 1 ? '▶ 1배' : '▶▶ 2배'; fx('tap'); };
 
   let finish; const done = new Promise((r) => { finish = r; });
-  st.onQuit = () => { st.destroy(); finish('hub'); };
+  st.onQuit = () => { st.destroy(); finish(lesson ? { quit: true } : 'hub'); };
   st.onRestart = () => { st.destroy(); finish('again'); };
   const t0 = { v: 0 };
   const end = async (win) => {
@@ -392,6 +399,7 @@ export async function play({ root, profile }) {
     if (win) { S.score += 500 + S.hearts * 100; fx('win'); st.pop(st.W / 2, st.H * 0.4, '🏰 성을 지켰다!', '#FFE08A', true); for (let k = 0; k < 6; k++) setTimeout(() => st.burst(st.W * Math.random(), st.H * 0.3 * Math.random() + 60, { n: 24, colors: ['#FFE08A', '#fff', '#B9A2FF'], speed: 260, grav: 120 }), k * 200); }
     else { fx('timeup'); st.pop(st.W / 2, st.H * 0.4, '성이 무너졌어요…', '#FF9E9E', true); }
     await new Promise((r) => setTimeout(r, 1800));
+    if (lesson) { st.destroy(); finish({ score: S.score, correct: S.correct, total: S.total, kills: S.kills, hearts: Math.max(0, S.hearts), win }); return; }
     const acc = S.total ? S.correct / S.total : 0;
     const res = await showResult({
       game: ID, level: lv, score: S.score, correct: S.correct, total: S.total, bestCombo: S.best, seconds: Math.round(st.t - t0.v),
@@ -524,7 +532,7 @@ export async function play({ root, profile }) {
     // 꽃밭
     [-56, -36, 32, 52].forEach((ox, i) => { g.fillStyle = '#2F6B4C'; g.beginPath(); g.ellipse(X(ox), Y(-1), 9 * k, 5 * k, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = ['#FF9EC4', '#FFE08A', '#B9A2FF', '#FF9EC4'][i]; g.beginPath(); g.arc(X(ox - 3), Y(-4), 2.2 * k, 0, Math.PI * 2); g.arc(X(ox + 4), Y(-3), 2.2 * k, 0, Math.PI * 2); g.fill(); });
   };
-  const symOf = (pos) => ({ N: '○', V: '□', A: '( )', D: '< >', C: '△' })[byName[pos].code];
+  const symOf = (pos) => MARK[byName[pos].code].replace(/&lt;/g, '<').replace(/&gt;/g, '>');
   const draw = (g, dt, t) => {
     const { W, H } = st;
     // 땅 (밤의 풀밭)

@@ -45,3 +45,31 @@
 .ck-ans { font-size: 18px; font-weight: 700; line-height: 2; background: #FFFDF6; border-radius: 12px; padding: 8px 10px; margin: 8px 0; }
 .ck-leg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; font-weight: 700; background: #FFFDF6; border-radius: 12px; padding: 8px 10px; margin: 10px 0; }
 .wrongs li .ck { font-size: 14px; }
+
+/* ⚡ 연속 풀기 (한 화면에 여러 줄) */
+.multi { display: grid; gap: 10px; margin: 8px 0; }
+.mrow { background: #FFFDF8; border: 2px solid #F1E7E2; border-radius: 14px; padding: 8px 10px; }
+.mw { font-size: 17px; font-weight: 700; line-height: 1.45; margin-bottom: 6px; }
+.mw u { text-decoration: none; border-bottom: 3px solid #E0453A; }
+.mw small { color: #8A7A7A; font-weight: 600; font-size: 13px; margin-left: 4px; }
+.multi.short .mrow { display: grid; grid-template-columns: minmax(0, 40%) 1fr; gap: 8px; align-items: center; }
+.multi.short .mw { margin: 0; font-size: 16px; }
+.multi.short .mw small { display: block; margin: 0; }
+.mopts { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 5px; }
+.multi.short .mopts { grid-template-columns: repeat(min(var(--n, 4), 4), minmax(0, 1fr)); }
+.msel { min-width: 0; min-height: 40px; padding: 0 2px; border-radius: 11px; border: 2.5px solid #EEE4E0; background: #fff; font-size: 15px; font-weight: 800; color: #2B2350; white-space: nowrap; }
+.msel.on { border-color: #2E7BC4; background: #EAF3FF; }
+.msel.right { border-color: #1E9B5B; background: #E3F8EA; } .msel.wrong { border-color: #E0453A; background: #FFE8E8; }
+#mok { display: block; margin: 14px auto 0; min-width: 140px; }
+.qtag .pt-part { background: #FFF4D6; color: #7A5A00; }
+/* 🎮 게임만 · 📝 퀴즈만 체험 */
+.mode-home h3 { margin: 0 0 4px; }
+.mh-list { display: grid; gap: 8px; margin: 12px 0; }
+.mh-b { display: grid; grid-template-columns: 44px 1fr; grid-template-rows: auto auto; column-gap: 8px; text-align: left; padding: 10px 12px; border-radius: 14px; border: 2.5px solid #EEE4E0; background: #fff; }
+.mh-b i { grid-row: 1 / 3; font-style: normal; font-size: 28px; align-self: center; text-align: center; }
+.mh-b b { font-size: 17px; color: #2B2350; } .mh-b small { color: #8A7A7A; font-weight: 600; }
+.mh-b.done { border-color: #1E9B5B; background: #F1FBF5; }
+.demo-links { font-weight: 700; } .demo-links a { color: #2E7BC4; }
+
+/* 타워 디펜스(아케이드) 중에는 학습 앱 상단 바를 숨겨 게임 HUD가 가려지지 않게 */
+body.arc .topbar { display: none; }
