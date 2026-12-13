@@ -1,0 +1,29 @@
+{
+  "_설명": "청크 배틀 덱 — spells(적의 주문 = 한글 문장 + 영어 청크 순서, 모양은 청크 키친 orders 와 같아요: ko, en, alts, x, d), enemies(적: id, name 이름, hp 체력, art 그림 파일(public/assets/arcade/ 안), skill 특기: shuffleHand 손패 섞기 · bindMods 꾸밈 카드 묶기 · stealVerb 동사 카드 훔치기, boss 보스면 true, minChunks 보스 주문의 최소 청크 수), events(OX 퀴즈: q 문제, a 정답 true=O false=X, x 해설). 설정: floors(층 수).",
+  "_예시": [
+    { "d": 2, "ko": "나는 매일 아침 7시에 아침을 먹는다.", "en": "N:I | V:eat | N:breakfast | D:at 7 | D:every morning", "alts": ["N:I | V:eat | N:breakfast | D:every morning | D:at 7"], "x": "주어 → 동사 → 목적어 → <언제>" }
+  ],
+  "floors": 3,
+  "spells": [
+    { "d": 2, "ko": "나는 매일 아침 7시에 아침을 먹는다.", "en": "N:I | V:eat | N:breakfast | D:at 7 | D:every morning", "alts": ["N:I | V:eat | N:breakfast | D:every morning | D:at 7"], "x": "주어 → 동사 → 목적어 → <언제>" },
+    { "d": 1, "ko": "내 친구는 도서관에서 책을 읽는다.", "en": "N:My friend | V:reads | N:a book | D:in the library", "x": "주어 → 동사 → 목적어 → <어디서>" }
+  ],
+  "enemies": [
+    { "id": "jumble", "name": "엉망진창 문장 괴물", "hp": 30, "art": "deck/jumble.svg", "skill": "shuffleHand" },
+    { "id": "vine", "name": "수식어 덩굴 괴물", "hp": 36, "art": "deck/vine.svg", "skill": "bindMods" },
+    { "id": "thief", "name": "뼈대 도둑", "hp": 34, "art": "deck/thief.svg", "skill": "stealVerb" },
+    { "id": "boss1", "name": "긴 문장 보스", "hp": 90, "art": "deck/boss1.svg", "boss": true, "minChunks": 5 }
+  ],
+  "events": [
+    { "q": "관사 a, an, the는 8품사에서 형용사로 본다.", "a": true, "x": "관사는 형용사! 명사 앞에서 꾸며 주는 가장 작은 꾸밈말" },
+    { "q": "however는 접속사이다.", "a": false, "x": "however = 부사! because = 접속사, because of = 전치사" },
+    { "q": "주어 + 동사가 들어 있는 덩어리는 절이다.", "a": true, "x": "주어 + 동사가 있으면 → 절!" },
+    { "q": "She is happily. 는 바른 문장이다.", "a": false, "x": "보어 자리엔 형용사! She is happy." }
+  ],
+  "from": [
+    { "bank": "questions/11" },
+    { "bank": "questions/12" },
+    { "bank": "pos-hs", "t": "compose" },
+    { "bank": "pos-hs", "t": "split" }
+  ]
+}

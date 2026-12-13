@@ -1,0 +1,16 @@
+{
+  "_설명": "청크 임포스터 — 라운드. rounds 한 칸: en(바른 청크 분석), ko(한글 뜻, 단서), end(문장 끝 부호), error(어디를 틀리게 보여 줄지 — 임포스터), x(해설), d(난이도). error 모양: 품사 오류 {\"kind\":\"label\",\"chunk\":청크 번호(0부터),\"shown\":\"틀린 품사 N·V·A·D·C\"} / 경계 오류 {\"kind\":\"split\",\"chunk\":청크 번호,\"after\":몇 번째 단어 뒤에서 잘못 자를지,\"shown\":[\"앞 조각 품사\",\"뒤 조각 품사\"]}. 임포스터를 2명으로 하려면 error 를 [ {…}, {…} ] 목록으로 써요. 설정: roundsPerGame(한 판 라운드 수).",
+  "_예시": [
+    { "d": 1, "ko": "파란 모자를 쓴 소년은 내 친구이다.", "en": "N:The boy | A:in the blue cap | V:is | N:my friend", "end": ".", "error": { "kind": "label", "chunk": 1, "shown": "D" }, "x": "명사 boy를 꾸미니까 ( 형용사구 )" }
+  ],
+  "roundsPerGame": 8,
+  "rounds": [
+    { "d": 1, "ko": "파란 모자를 쓴 소년은 내 친구이다.", "en": "N:The boy | A:in the blue cap | V:is | N:my friend", "end": ".", "error": { "kind": "label", "chunk": 1, "shown": "D" }, "x": "명사 boy를 꾸미니까 ( 형용사구 )" },
+    { "d": 2, "ko": "새로 온 학생이 수학 시간에 내 옆에 앉는다.", "en": "N:The new student | V:sits | D:next to me | D:in math class", "end": ".", "error": { "kind": "split", "chunk": 0, "after": 2, "shown": ["A", "N"] }, "x": "법칙 ① 명사 앞 형용사는 명사의 일부! → ○ 명사구 한 덩어리" },
+    { "d": 3, "ko": "그 수프는 정말 달콤한 냄새가 나서 나는 한 그릇 더 먹었다.", "en": "N:The soup | V:smelled | A:really sweet | C:so | N:I | V:ate | N:another bowl", "end": ".", "error": [ { "kind": "label", "chunk": 2, "shown": "D" }, { "kind": "label", "chunk": 6, "shown": "A" } ], "x": "법칙 ② 보어 자리 형용사 앞 부사는 형용사의 일부 → (really sweet) / 먹은 것 → ○ another bowl" }
+  ],
+  "from": [
+    { "bank": "questions/10" },
+    { "bank": "pos-hs", "stage": 2, "t": "grid" }
+  ]
+}

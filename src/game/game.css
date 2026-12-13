@@ -219,3 +219,8 @@ img.face { border-radius: 50%; background: radial-gradient(circle at 50% 35%, #F
 .challenge .ch-g:active { transform: scale(.97); }
 .pass-box .unlock { display: block; margin-top: 6px; font-weight: 800; color: #E21E8C; }
 .pass-box .unlock.lock { color: #6B5F8A; }
+
+/* 🕹️ 품사 아케이드로 가는 버튼 */
+.title-screen .arcade-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 56px; border-radius: 18px; text-decoration: none; font-family: 'Jua', sans-serif; font-size: 20px; color: #FFE9A8; background: linear-gradient(180deg, #16305E, #0D2144); border: 3px solid #C9A84C; box-shadow: 0 5px 0 #071328, 0 8px 18px rgba(13, 33, 68, .3); }
+.title-screen .arcade-btn small { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 700; color: #F4E9C8; opacity: .9; }
+.title-screen .arcade-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #071328; }
