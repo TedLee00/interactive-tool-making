@@ -11,6 +11,6 @@
   ],
   "from": [
     { "bank": "questions/10" },
-    { "bank": "pos-hs", "stage": 2, "t": "grid" }
+    { "bank": "pos-hs", "stage": 3, "t": "grid" }
   ]
 }

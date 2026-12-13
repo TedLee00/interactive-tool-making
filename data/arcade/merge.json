@@ -17,6 +17,6 @@
   "from": [
     { "bank": "questions/09", "limit": 30 },
     { "bank": "questions/08", "limit": 20 },
-    { "bank": "pos-hs", "stage": 3, "t": "split" }
+    { "bank": "pos-hs", "stage": 2, "t": "split" }
   ]
 }
