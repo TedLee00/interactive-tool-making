@@ -1,7 +1,7 @@
 // 🔤 영문법 기초 · 언어의 이해 고 — Chapter 1 품사 · Chapter 2 문장 성분 학습 앱 (고등)
 //  문항은 모두 학습지(교사용 정답본) 내용 — 학습지 순서 그대로:
 //  1단계 8품사(1-1 · 연습①) → 2단계 청크와 구 · 절(1-2 · 1-3 · 1-4) → 3단계 5품사 청크독해(1-2 시범 · 연습②)
-//  → 4단계 관사 → 5단계 동사 · 빈 컵 영작 → 6단계 문장 성분 → 7단계 문장의 5형식 (Ch3) → 8단계 고등 직독직해 (Ch4) · 40분 안에 끝나도록 핵심 40문제
+//  → 4단계 관사 → 5단계 동사 · 빈 컵 영작 → 6단계 문장 성분 → 7단계 문장의 5형식 (Ch3) → 8단계 고등 직독직해 (Ch4) · 학습지 핵심 100문제
 //  게임 7판(🥁 드럼 3 · 🎯 사격 2 · 🏎️ 카트 2)이 배운 내용 바로 뒤에
 //  ?mode=game = 게임만 · ?mode=quiz = 퀴즈만 (둘 다 체험용 · 기록 안 함)
 import chars from '../../data/characters.json';
@@ -42,12 +42,12 @@ const PRIZE = {
 };
 // 🎮 게임 7판 — 배운 내용 바로 뒤에 (드럼 3 · 사격 2 · 카트 2)
 const GAMES = MODE === 'quiz' ? [] : [
-  { at: STAGE_AT[0] + 3, kind: 'drum', round: 1, song: 1, about: '8품사 표 · 연습① 단어' }, // 8품사 표 · 연습① 뒤
+  { at: STAGE_AT[0] + 9, kind: 'drum', round: 1, song: 1, about: '8품사 표 · 연습① 단어' }, // 1-1 · 연습① A 뒤
   { at: STAGE_AT[1], kind: 'shoot', round: 1, about: '8품사 단어' }, // 1단계 끝
   { at: STAGE_AT[3], kind: 'shoot', round: 2, about: '5품사 청크 (구 · 절)' }, // 3단계(단어 · 구 · 절) 끝
   { at: STAGE_AT[4], kind: 'drum', round: 2, song: 2, about: '관사 a · an · the · X' }, // 4단계(관사) 끝
-  { at: STAGE_AT[5] + 3, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 2-1 성분 · 부사의 자리 뒤
-  { at: STAGE_AT[6], kind: 'drum', round: 3, song: 'rock', about: '문장 성분 S · V · O · C · M' }, // 6단계(문장 성분) 끝
+  { at: STAGE_AT[5] + 9, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 2-1 · 2-2 성분 찾기 뒤 (Try 앞)
+  { at: STAGE_AT[5] + 14, kind: 'drum', round: 3, song: 'rock', about: '문장 성분 S · V · O · C · M' }, // 연습③ 가운데
   { at: STAGE_AT[8], kind: 'kart', round: 2, about: '연습④ 형식 · 연습⑥ 끊어 읽기' }, // 8단계(고등 직독직해) 뒤 마지막 복습
 ];
 const GICON = { drum: '🥁', kart: '🏎️', shoot: '🎯' };
