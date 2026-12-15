@@ -1,5 +1,5 @@
 {
- "title": "영문법 기초 · 언어의 이해 고 — 품사 · 5품사 청크 · 관사 · 문장 성분 · 5형식",
+ "title": "영문법 기초 · 언어의 이해 고 — 품사 · 5품사 청크 · 관사 · 문장 성분 · 5형식 · 고등 직독직해",
  "stages": [
   {
    "name": "1단계 · 품사 맞추기",
@@ -140,54 +140,6 @@
       }
      ],
      "x": "명사 꼬리 -tion · -ment · -ness · -ity · -ance / 동사 꼬리 -ize · -en · -ify · en- / 형용사 꼬리 -ful · -ous · -ive · -able · -al · -less / 부사 = 형용사 + -ly",
-     "short": false
-    },
-    {
-     "t": "multi",
-     "part": "1-1 꼬리로 품사 알기",
-     "d": 2,
-     "q": "꼬리(접미사)를 보면 품사가 보인다! 품사를 고르세요",
-     "opts": [
-      "명사",
-      "동사",
-      "형용사",
-      "부사"
-     ],
-     "rows": [
-      {
-       "w": "movement",
-       "a": 0
-      },
-      {
-       "w": "widen",
-       "a": 1
-      },
-      {
-       "w": "dangerous",
-       "a": 2
-      },
-      {
-       "w": "kindness",
-       "a": 0
-      },
-      {
-       "w": "simplify",
-       "a": 1
-      },
-      {
-       "w": "active",
-       "a": 2
-      },
-      {
-       "w": "enable",
-       "a": 1
-      },
-      {
-       "w": "ability",
-       "a": 0
-      }
-     ],
-     "x": "-ment · -ness · -ity = 명사 / -en · -ify · en- = 동사 / -ous · -ive = 형용사 — 고등 단어는 길어져도 꼬리가 품사를 알려 준다!",
      "short": false
     },
     {
@@ -335,150 +287,6 @@
      "short": true
     },
     {
-     "t": "multi",
-     "part": "연습① A 단어의 품사",
-     "d": 2,
-     "q": "단어의 품사를 한 글자로! (명 · 대 · 동 · 형 · 부 · 전 · 접 · 감)",
-     "opts": [
-      "명",
-      "대",
-      "동",
-      "형",
-      "부",
-      "전",
-      "접",
-      "감"
-     ],
-     "rows": [
-      {
-       "w": "<b>famous</b> <small>유명한</small>",
-       "a": 3
-      },
-      {
-       "w": "<b>themselves</b> <small>그들 자신</small>",
-       "a": 1
-      },
-      {
-       "w": "<b>knowledge</b> <small>지식</small>",
-       "a": 0
-      },
-      {
-       "w": "<b>oops</b> <small>아이쿠!</small>",
-       "a": 7
-      }
-     ],
-     "x": "함정 주의! however · nevertheless 는 뜻은 접속사 같지만 <b>부사</b> / although · while · unless 는 진짜 접속사 / despite · instead of 는 전치사(뒤에 명사)",
-     "short": true
-    },
-    {
-     "t": "multi",
-     "part": "연습① A 단어의 품사",
-     "d": 2,
-     "q": "단어의 품사를 한 글자로! (명 · 대 · 동 · 형 · 부 · 전 · 접 · 감)",
-     "opts": [
-      "명",
-      "대",
-      "동",
-      "형",
-      "부",
-      "전",
-      "접",
-      "감"
-     ],
-     "rows": [
-      {
-       "w": "<b>unless</b> <small>~하지 않으면</small>",
-       "a": 6
-      },
-      {
-       "w": "<b>someone</b> <small>누군가</small>",
-       "a": 1
-      },
-      {
-       "w": "<b>freedom</b> <small>자유</small>",
-       "a": 0
-      },
-      {
-       "w": "<b>ancient</b> <small>고대의</small>",
-       "a": 3
-      }
-     ],
-     "x": "함정 주의! however · nevertheless 는 뜻은 접속사 같지만 <b>부사</b> / although · while · unless 는 진짜 접속사 / despite · instead of 는 전치사(뒤에 명사)",
-     "short": true
-    },
-    {
-     "t": "multi",
-     "part": "연습① A 단어의 품사",
-     "d": 2,
-     "q": "단어의 품사를 한 글자로! (명 · 대 · 동 · 형 · 부 · 전 · 접 · 감)",
-     "opts": [
-      "명",
-      "대",
-      "동",
-      "형",
-      "부",
-      "전",
-      "접",
-      "감"
-     ],
-     "rows": [
-      {
-       "w": "<b>because</b> <small>~ 때문에</small>",
-       "a": 6
-      },
-      {
-       "w": "<b>between</b> <small>~ 사이에</small>",
-       "a": 5
-      },
-      {
-       "w": "<b>while</b> <small>~하는 동안</small>",
-       "a": 6
-      },
-      {
-       "w": "<b>dangerous</b> <small>위험한</small>",
-       "a": 3
-      }
-     ],
-     "x": "함정 주의! however · nevertheless 는 뜻은 접속사 같지만 <b>부사</b> / although · while · unless 는 진짜 접속사 / despite · instead of 는 전치사(뒤에 명사)",
-     "short": true
-    },
-    {
-     "t": "multi",
-     "part": "연습① A 단어의 품사",
-     "d": 2,
-     "q": "단어의 품사를 한 글자로! (명 · 대 · 동 · 형 · 부 · 전 · 접 · 감)",
-     "opts": [
-      "명",
-      "대",
-      "동",
-      "형",
-      "부",
-      "전",
-      "접",
-      "감"
-     ],
-     "rows": [
-      {
-       "w": "<b>achievement</b> <small>성취</small>",
-       "a": 0
-      },
-      {
-       "w": "<b>available</b> <small>이용 가능한</small>",
-       "a": 3
-      },
-      {
-       "w": "<b>apologize</b> <small>사과하다</small>",
-       "a": 2
-      },
-      {
-       "w": "<b>alas</b> <small>아아! (슬픔)</small>",
-       "a": 7
-      }
-     ],
-     "x": "함정 주의! however · nevertheless 는 뜻은 접속사 같지만 <b>부사</b> / although · while · unless 는 진짜 접속사 / despite · instead of 는 전치사(뒤에 명사)",
-     "short": true
-    },
-    {
      "t": "mc",
      "part": "연습① 함정 주의",
      "d": 3,
@@ -568,44 +376,6 @@
      "t": "pick",
      "part": "연습① C 자리가 품사를 정한다",
      "d": 2,
-     "s": "Please <u>turn</u> off the light.",
-     "o": [
-      "명사",
-      "대명사",
-      "동사",
-      "형용사",
-      "부사",
-      "전치사",
-      "접속사",
-      "감탄사"
-     ],
-     "a": 2,
-     "q": "밑줄 친 단어의 품사는?",
-     "x": "~하세요 (끄다) → <b>동사</b>"
-    },
-    {
-     "t": "pick",
-     "part": "연습① C 자리가 품사를 정한다",
-     "d": 2,
-     "s": "It's your <u>turn</u>.",
-     "o": [
-      "명사",
-      "대명사",
-      "동사",
-      "형용사",
-      "부사",
-      "전치사",
-      "접속사",
-      "감탄사"
-     ],
-     "a": 0,
-     "q": "밑줄 친 단어의 품사는?",
-     "x": "your(소유격) 뒤 → <b>명사</b> (차례)"
-    },
-    {
-     "t": "pick",
-     "part": "연습① C 자리가 품사를 정한다",
-     "d": 2,
      "s": "I need a <u>light</u> jacket.",
      "o": [
       "명사",
@@ -620,44 +390,6 @@
      "a": 3,
      "q": "밑줄 친 단어의 품사는?",
      "x": "a + ___ + 명사 jacket → <b>형용사</b> (가벼운)"
-    },
-    {
-     "t": "pick",
-     "part": "연습① C 자리가 품사를 정한다",
-     "d": 2,
-     "s": "The moon gives us <u>light</u>.",
-     "o": [
-      "명사",
-      "대명사",
-      "동사",
-      "형용사",
-      "부사",
-      "전치사",
-      "접속사",
-      "감탄사"
-     ],
-     "a": 0,
-     "q": "밑줄 친 단어의 품사는?",
-     "x": "주다 — 무엇을? → <b>명사</b> (빛)"
-    },
-    {
-     "t": "pick",
-     "part": "연습① C 자리가 품사를 정한다",
-     "d": 3,
-     "s": "Everyone left <u>except</u> me.",
-     "o": [
-      "명사",
-      "대명사",
-      "동사",
-      "형용사",
-      "부사",
-      "전치사",
-      "접속사",
-      "감탄사"
-     ],
-     "a": 5,
-     "q": "밑줄 친 단어의 품사는?",
-     "x": "뒤에 명사(me) → <b>전치사</b> (~을 제외하고)"
     },
     {
      "t": "pick",
@@ -683,7 +415,7 @@
   {
    "name": "2단계 · 5품사 청크",
    "icon": "✂️",
-   "sub": "1-2 청크 기호 · 시범 · 연습② 고등 문장 10개 직접 나누기",
+   "sub": "1-2 청크 기호 · 시범 · 연습② 고등 문장 직접 나누기",
    "items": [
     {
      "t": "mc",
@@ -756,13 +488,13 @@
      "s": "Your plan / sounds (rather risky).",
      "q": "rather risky 는 어떤 기호?",
      "o": [
+      "○ — 동사",
+      "△ — 접속사",
       "( ) — 보어 자리의 형용사",
       "&lt; &gt; — 부사",
-      "밑줄 — 명사",
-      "○ — 동사",
-      "△ — 접속사"
+      "밑줄 — 명사"
      ],
-     "a": 0,
+     "a": 2,
      "x": "⑤ 보어 자리의 형용사는 ( ) — 주어를 설명하는 말"
     },
     {
@@ -871,38 +603,6 @@
     },
     {
      "t": "split",
-     "part": "연습② 2",
-     "d": 2,
-     "ch": [
-      [
-       "n",
-       "The students"
-      ],
-      [
-       "a",
-       "in the back row"
-      ],
-      [
-       "v",
-       "were talking"
-      ],
-      [
-       "ad",
-       "loudly"
-      ],
-      [
-       "ad",
-       "during the class."
-      ]
-     ],
-     "sl": [
-      1
-     ],
-     "ko": "학생들이 (뒷줄에 앉은) / 떠들고 있었다 / 시끄럽게 / 수업 중에",
-     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
-    },
-    {
-     "t": "split",
      "part": "연습② 3",
      "d": 2,
      "ch": [
@@ -927,83 +627,6 @@
       0
      ],
      "ko": "내 여동생은 / 되었다 / 매우 긴장한 (상태가) / 피아노 연주회 전에",
-     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
-    },
-    {
-     "t": "split",
-     "part": "연습② 4",
-     "d": 3,
-     "ch": [
-      [
-       "ad",
-       "To be honest,"
-      ],
-      [
-       "n",
-       "I"
-      ],
-      [
-       "v",
-       "didn't understand"
-      ],
-      [
-       "n",
-       "the teacher's explanation"
-      ],
-      [
-       "ad",
-       "at all."
-      ]
-     ],
-     "sl": [
-      1
-     ],
-     "ko": "솔직히 말하면 / 나는 / 이해하지 못했다 / 선생님의 설명을 / 전혀",
-     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
-    },
-    {
-     "t": "split",
-     "part": "연습② 5",
-     "d": 3,
-     "ch": [
-      [
-       "n",
-       "I"
-      ],
-      [
-       "v",
-       "wanted"
-      ],
-      [
-       "n",
-       "to go camping,"
-      ],
-      [
-       "c",
-       "but"
-      ],
-      [
-       "n",
-       "it"
-      ],
-      [
-       "v",
-       "rained"
-      ],
-      [
-       "ad",
-       "heavily"
-      ],
-      [
-       "ad",
-       "all weekend."
-      ]
-     ],
-     "sl": [
-      0,
-      4
-     ],
-     "ko": "나는 / 원했다 / 캠핑 가기를 / 하지만 / 비가 왔다 / 많이 / 주말 내내",
      "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
     },
     {
@@ -1040,58 +663,6 @@
     },
     {
      "t": "split",
-     "part": "연습② 7",
-     "d": 3,
-     "ch": [
-      [
-       "n",
-       "Reading English books every day"
-      ],
-      [
-       "v",
-       "is"
-      ],
-      [
-       "n",
-       "the best way"
-      ],
-      [
-       "a",
-       "to improve your vocabulary."
-      ]
-     ],
-     "sl": [
-      0
-     ],
-     "ko": "매일 영어책을 읽는 것은 / 이다 / 가장 좋은 방법 (어휘력을 늘리는)",
-     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
-    },
-    {
-     "t": "split",
-     "part": "연습② 8",
-     "d": 3,
-     "ch": [
-      [
-       "n",
-       "Many scientists"
-      ],
-      [
-       "v",
-       "believe"
-      ],
-      [
-       "n",
-       "that the Earth's climate is changing rapidly."
-      ]
-     ],
-     "sl": [
-      0
-     ],
-     "ko": "많은 과학자들은 / 믿는다 / 지구의 기후가 빠르게 변하고 있다고",
-     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
-    },
-    {
-     "t": "split",
      "part": "연습② 9",
      "d": 3,
      "ch": [
@@ -1121,38 +692,6 @@
      ],
      "ko": "노인은 (벤치에 앉아 있는) / 먹이를 준다 / 비둘기들에게 / 매일 오후",
      "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
-    },
-    {
-     "t": "split",
-     "part": "연습② 10",
-     "d": 3,
-     "ch": [
-      [
-       "ad",
-       "Although the test was quite difficult,"
-      ],
-      [
-       "n",
-       "most of the students"
-      ],
-      [
-       "v",
-       "passed"
-      ],
-      [
-       "n",
-       "it"
-      ],
-      [
-       "ad",
-       "easily."
-      ]
-     ],
-     "sl": [
-      1
-     ],
-     "ko": "비록 시험이 꽤 어려웠지만 / 학생들 대부분은 / 통과했다 / 그것을 / 쉽게",
-     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
     }
    ]
   },
@@ -1168,12 +707,12 @@
      "s": "명사 · 형용사 · 부사는 단어로도, 구로도, 절로도 나타나요",
      "q": "<b>절(clause)</b>에 대한 설명으로 맞는 것은?",
      "o": [
+      "동사도 절이 될 수 있다",
       "주어 + 동사가 있고, 접속사(△)가 이끈다",
       "두 단어 이상 · 주어 + 동사가 없다",
-      "한 단어",
-      "동사도 절이 될 수 있다"
+      "한 단어"
      ],
-     "a": 0,
+     "a": 1,
      "x": "구 = 두 단어 이상 · 주어 + 동사 ✕ / 절 = 주어 + 동사 ○ · 접속사가 이끎 / 동사는 단어와 구까지만 — 절은 없다!"
     },
     {
@@ -1337,93 +876,6 @@
      "t": "grid",
      "part": "1-3 단어 · 구 · 절",
      "d": 2,
-     "s": "Plants <u>grow</u> toward light.",
-     "q": "밑줄 친 덩어리의 품사와 단위는?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위"
-     ],
-     "a": [
-      1,
-      0
-     ],
-     "x": "주어 Plants 뒤 → <b>동사</b>"
-    },
-    {
-     "t": "grid",
-     "part": "1-3 단어 · 구 · 절",
-     "d": 3,
-     "s": "We <u>put off</u> the meeting until Friday.",
-     "q": "밑줄 친 덩어리의 품사와 단위는?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위"
-     ],
-     "a": [
-      1,
-      1
-     ],
-     "x": "put off = 미루다 · 두 단어가 한 동사처럼 → <b>동사구</b> — 동사는 절이 될 수 없다!"
-    },
-    {
-     "t": "grid",
-     "part": "1-3 단어 · 구 · 절",
-     "d": 1,
-     "s": "the <u>broken</u> window",
-     "q": "밑줄 친 덩어리의 품사와 단위는?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위"
-     ],
-     "a": [
-      2,
-      0
-     ],
-     "x": "명사 window 앞 꾸밈 → <b>형용사</b>"
-    },
-    {
-     "t": "grid",
-     "part": "1-3 단어 · 구 · 절",
-     "d": 2,
      "s": "a box <u>full of old letters</u>",
      "q": "밑줄 친 덩어리의 품사와 단위는?",
      "rows": [
@@ -1477,35 +929,6 @@
       2
      ],
      "x": "명사 man을 뒤에서 꾸밈 + 동사 lives → <b>형용사절</b> ( )"
-    },
-    {
-     "t": "grid",
-     "part": "1-3 단어 · 구 · 절",
-     "d": 1,
-     "s": "He moved here <u>recently</u>.",
-     "q": "밑줄 친 덩어리의 품사와 단위는?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위"
-     ],
-     "a": [
-      3,
-      0
-     ],
-     "x": "동사 moved를 꾸밈 → <b>부사</b>"
     },
     {
      "t": "grid",
@@ -1564,35 +987,6 @@
       2
      ],
      "x": "접속사 although + 주어 + 동사 → <b>부사절</b> &lt;△ &gt;"
-    },
-    {
-     "t": "grid",
-     "part": "1-3 Quick Check ②",
-     "d": 2,
-     "s": "<u>Reading comic books</u> is my hobby.",
-     "q": "밑줄 친 덩어리의 품사와 단위는?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위"
-     ],
-     "a": [
-      0,
-      1
-     ],
-     "x": "주어 자리 · 주어 + 동사 없음 → <b>명사구</b>"
     },
     {
      "t": "multi",
@@ -1656,32 +1050,6 @@
     },
     {
      "t": "multi",
-     "part": "1-4 전치사 + 명사",
-     "d": 2,
-     "q": "밑줄 친 전명구는 형용사구? 부사구?",
-     "opts": [
-      "형용사구",
-      "부사구"
-     ],
-     "rows": [
-      {
-       "w": "<u>During the summer vacation</u>, I read five novels.",
-       "a": 1
-      },
-      {
-       "w": "I am really interested <u>in Korean history</u>.",
-       "a": 1
-      },
-      {
-       "w": "Books <u>about space</u> are popular among teenagers.",
-       "a": 0
-      }
-     ],
-     "x": "interested(형용사)를 꾸밈 → 부사구 / Books(명사)를 꾸밈 → 형용사구",
-     "short": false
-    },
-    {
-     "t": "multi",
      "part": "1-4 to부정사 · 동명사 덩어리",
      "d": 3,
      "q": "덩어리가 하는 일은? 명사(~하는 것) · 형용사(~할) · 부사(~하려고, ~해서)",
@@ -1706,33 +1074,6 @@
      ],
      "x": "★ 덩어리가 길어져도 하는 일은 똑같다 — 명사 자리면 명사, 꾸미면 형용사 · 부사!",
      "short": false
-    },
-    {
-     "t": "multi",
-     "part": "1-4 to부정사 · 동명사 덩어리",
-     "d": 3,
-     "q": "덩어리가 하는 일은? 명사 · 형용사 · 부사",
-     "opts": [
-      "명사",
-      "형용사",
-      "부사"
-     ],
-     "rows": [
-      {
-       "w": "<u>Watching old movies</u> is my favorite hobby.",
-       "a": 0
-      },
-      {
-       "w": "She needs someone <u>to talk to</u>.",
-       "a": 1
-      },
-      {
-       "w": "I was surprised <u>to hear the news</u>.",
-       "a": 2
-      }
-     ],
-     "x": "someone을 꾸밈 → 형용사 / 감정(surprised)의 원인 ~해서 → 부사",
-     "short": false
     }
    ]
   },
@@ -1748,12 +1089,12 @@
      "s": "철자 말고 첫 <b>소리</b>가 모음이면 an!",
      "q": "관사가 <b>바른</b> 것은?",
      "o": [
-      "an hour",
-      "an uniform",
       "an European",
-      "an one-way ticket"
+      "an one-way ticket",
+      "an hour",
+      "an uniform"
      ],
-     "a": 0,
+     "a": 2,
      "x": "hour(아워) · honest(아니스트) 는 첫 소리가 모음 → an / uniform(유) · European(유) · one(원) 은 첫 소리가 자음 → a"
     },
     {
@@ -1816,7 +1157,7 @@
        "a": 2
       }
      ],
-     "x": "an + 모음 소리(honor · hour · umbrella) / a + 자음 소리(European) / the = 하나뿐(Earth) · 악기 · only · 서로 아는 것(salt) / X = 본래 목적 · 식사 · by + 교통 · 과목",
+     "x": "an + 모음 소리(honor · hour) / a + 자음 소리(European) / the = 하나뿐(Earth) · 악기 · only · 서로 아는 것(salt) · 앞에서 말한 것(an umbrella → The umbrella) / X = 본래 목적 · 식사 · by + 교통 · 과목",
      "short": true
     },
     {
@@ -1848,7 +1189,7 @@
        "a": 3
       }
      ],
-     "x": "an + 모음 소리(honor · hour · umbrella) / a + 자음 소리(European) / the = 하나뿐(Earth) · 악기 · only · 서로 아는 것(salt) / X = 본래 목적 · 식사 · by + 교통 · 과목",
+     "x": "an + 모음 소리(honor · hour) / a + 자음 소리(European) / the = 하나뿐(Earth) · 악기 · only · 서로 아는 것(salt) · 앞에서 말한 것(an umbrella → The umbrella) / X = 본래 목적 · 식사 · by + 교통 · 과목",
      "short": true
     },
     {
@@ -1876,11 +1217,11 @@
        "a": 2
       },
       {
-       "w": "I bought ___ umbrella.",
-       "a": 1
+       "w": "I bought an umbrella. ___ umbrella was too small.",
+       "a": 2
       }
      ],
-     "x": "an + 모음 소리(honor · hour · umbrella) / a + 자음 소리(European) / the = 하나뿐(Earth) · 악기 · only · 서로 아는 것(salt) / X = 본래 목적 · 식사 · by + 교통 · 과목",
+     "x": "an + 모음 소리(honor · hour) / a + 자음 소리(European) / the = 하나뿐(Earth) · 악기 · only · 서로 아는 것(salt) · 앞에서 말한 것(an umbrella → The umbrella) / X = 본래 목적 · 식사 · by + 교통 · 과목",
      "short": true
     },
     {
@@ -1945,36 +1286,6 @@
     },
     {
      "t": "mc",
-     "part": "Plus 관사 연습 B 5",
-     "d": 2,
-     "s": "The love is more important than money.<br><small>사랑은 돈보다 더 중요하다.</small>",
-     "q": "틀린 곳을 바르게 고친 것은? (틀린 곳은 한 군데)",
-     "o": [
-      "money → the money",
-      "The love → A love",
-      "important → the important",
-      "The love → Love"
-     ],
-     "a": 3,
-     "x": "셀 수 없는 명사(love) → 관사 X"
-    },
-    {
-     "t": "mc",
-     "part": "Plus 관사 연습 B 6",
-     "d": 2,
-     "s": "He is best student in our class.<br><small>그는 우리 반에서 최고의 학생이다.</small>",
-     "q": "틀린 곳을 바르게 고친 것은? (틀린 곳은 한 군데)",
-     "o": [
-      "our class → the class",
-      "student → students",
-      "best → the best",
-      "best → a best"
-     ],
-     "a": 2,
-     "x": "최상급 앞 → the"
-    },
-    {
-     "t": "mc",
      "part": "Plus 관사 연습 B 7",
      "d": 2,
      "s": "A sun rises in the east.<br><small>해는 동쪽에서 뜬다.</small>",
@@ -1987,58 +1298,13 @@
      ],
      "a": 1,
      "x": "하나뿐인 것 → the"
-    },
-    {
-     "t": "mc",
-     "part": "Plus 관사 연습 B 8",
-     "d": 2,
-     "s": "Can you give me an advice?<br><small>나에게 조언 좀 해 줄래?</small>",
-     "q": "틀린 곳을 바르게 고친 것은? (틀린 곳은 한 군데)",
-     "o": [
-      "an advice → advices",
-      "an advice → advice",
-      "an advice → a advice",
-      "me → the me"
-     ],
-     "a": 1,
-     "x": "advice 는 셀 수 없는 명사 → 관사 X"
-    },
-    {
-     "t": "mc",
-     "part": "Plus 관사 연습 B 9",
-     "d": 2,
-     "s": "This is my the favorite song.<br><small>이것은 내가 가장 좋아하는 노래이다.</small>",
-     "q": "틀린 곳을 바르게 고친 것은? (틀린 곳은 한 군데)",
-     "o": [
-      "my the → a my",
-      "song → songs",
-      "This is → This are",
-      "my the → my"
-     ],
-     "a": 3,
-     "x": "소유격 · this · that 과 관사는 함께 못 쓴다"
-    },
-    {
-     "t": "mc",
-     "part": "Plus 관사 연습 B 10",
-     "d": 2,
-     "s": "I have a dinner at 7 every day.<br><small>나는 매일 7시에 저녁을 먹는다.</small>",
-     "q": "틀린 곳을 바르게 고친 것은? (틀린 곳은 한 군데)",
-     "o": [
-      "at 7 → at the 7",
-      "every day → every the day",
-      "a dinner → dinner",
-      "a dinner → the dinner"
-     ],
-     "a": 2,
-     "x": "식사 이름엔 관사 X"
     }
    ]
   },
   {
    "name": "5단계 · 동사와 빈 컵",
    "icon": "🥤",
-   "sub": "1-5 be동사 vs 일반동사 · 빈 컵 · 의문문 · 부정문 영작 8",
+   "sub": "1-5 be동사 vs 일반동사 · 빈 컵 · 의문문 · 부정문 영작",
    "items": [
     {
      "t": "mc",
@@ -2099,53 +1365,6 @@
      ],
      "a": 2,
      "x": "★ 컵 + 동사 전체(can swim · have finished · wasn't sleeping)를 한 동그라미 ○ 로!"
-    },
-    {
-     "t": "compose",
-     "part": "1-5 영작 1",
-     "d": 2,
-     "ch": [
-      [
-       "v",
-       "Were you surprised"
-      ],
-      [
-       "ad",
-       "to hear the news"
-      ],
-      [
-       "ad",
-       "last night?"
-      ]
-     ],
-     "ko": [
-      "너는 놀랐니",
-      "그 소식을 듣고",
-      "어젯밤에"
-     ],
-     "hint": [
-      [
-       null,
-       null,
-       "surprised"
-      ],
-      [
-       null,
-       "hear",
-       "the",
-       "news"
-      ],
-      [
-       null,
-       null
-      ]
-     ],
-     "given": [
-      "surprised",
-      "hear the news"
-     ],
-     "end": "?",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 — 어떤 컵? 의문문 · 부정문!"
     },
     {
      "t": "compose",
@@ -2244,100 +1463,6 @@
     },
     {
      "t": "compose",
-     "part": "1-5 영작 4",
-     "d": 3,
-     "ch": [
-      [
-       "n",
-       "The test"
-      ],
-      [
-       "v",
-       "wasn't"
-      ],
-      [
-       "a",
-       "as difficult"
-      ],
-      [
-       "ad",
-       "as I expected."
-      ]
-     ],
-     "ko": [
-      "그 시험은",
-      "~지 않았다",
-      "만큼 어려운",
-      "내가 예상했던 것"
-     ],
-     "hint": [
-      [
-       null,
-       null
-      ],
-      [
-       null
-      ],
-      [
-       "as",
-       null
-      ],
-      [
-       "as",
-       "I",
-       "expected."
-      ]
-     ],
-     "given": [
-      "as",
-      "I expected"
-     ],
-     "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 — 어떤 컵? 의문문 · 부정문!"
-    },
-    {
-     "t": "compose",
-     "part": "1-5 영작 5",
-     "d": 3,
-     "ch": [
-      [
-       "v",
-       "Do your parents know"
-      ],
-      [
-       "n",
-       "that you play games late at night?"
-      ]
-     ],
-     "ko": [
-      "너의 부모님은 아시니",
-      "네가 밤늦게 게임하는 것을"
-     ],
-     "hint": [
-      [
-       null,
-       null,
-       null,
-       "know"
-      ],
-      [
-       "that",
-       null,
-       null,
-       null,
-       null,
-       null,
-       null
-      ]
-     ],
-     "given": [
-      "know that"
-     ],
-     "end": "?",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 — 어떤 컵? 의문문 · 부정문!"
-    },
-    {
-     "t": "compose",
      "part": "1-5 영작 6",
      "d": 2,
      "ch": [
@@ -2377,43 +1502,6 @@
      "given": [
       "can",
       "by herself"
-     ],
-     "end": "?",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 — 어떤 컵? 의문문 · 부정문!"
-    },
-    {
-     "t": "compose",
-     "part": "1-5 영작 7",
-     "d": 2,
-     "ch": [
-      [
-       "v",
-       "Have you ever seen"
-      ],
-      [
-       "n",
-       "the movie?"
-      ]
-     ],
-     "ko": [
-      "너는 본 적이 있니",
-      "그 영화를"
-     ],
-     "hint": [
-      [
-       "Have",
-       null,
-       "ever",
-       null
-      ],
-      [
-       null,
-       null
-      ]
-     ],
-     "given": [
-      "have",
-      "ever"
      ],
      "end": "?",
      "q": "한글 청크를 보고 영어 청크를 쓰세요 — 어떤 컵? 의문문 · 부정문!"
@@ -2474,7 +1562,7 @@
   {
    "name": "6단계 · 문장 성분",
    "icon": "🪑",
-   "sub": "2-1 S · V · O · C · M · 2-2 보어 vs 목적어 · Try 뼈대 · 연습③ 품사 + 성분",
+   "sub": "2-1 S · V · O · C · M · 부사의 자리 · 2-2 보어 vs 목적어 · Try 뼈대 · 연습③ 품사 + 성분",
    "items": [
     {
      "t": "mc",
@@ -2520,6 +1608,21 @@
      ],
      "a": 2,
      "x": "한 단어 형용사는 명사와 함께 밑줄 / 전명구 · to부정사 · 분사구 · 관계사절 → 뒤에서 ( ) · 빈도부사는 동사 앞 (She always plays) · 부사 덩어리는 문장 뒤(또는 맨 앞)"
+    },
+    {
+     "t": "mc",
+     "part": "2-1 부사의 자리",
+     "d": 2,
+     "s": "She / &lt;always&gt; plays. · She / plays &lt;in the park&gt; &lt;after school&gt;.",
+     "q": "부사의 자리로 알맞은 것은?",
+     "o": [
+      "빈도부사는 문장 맨 뒤, 부사 덩어리는 동사 앞",
+      "부사는 명사 바로 뒤",
+      "빈도부사(always)는 동사 앞, 부사 덩어리는 문장 뒤(또는 맨 앞)",
+      "부사는 언제나 문장 맨 앞"
+     ],
+     "a": 2,
+     "x": "작은 꾸밈말은 앞, 큰 꾸밈말은 뒤 — 부사도 같다! always · usually · often 은 동사 앞, &lt;in the park&gt; &lt;after school&gt; 은 뒤"
     },
     {
      "t": "multi",
@@ -2616,12 +1719,12 @@
      "s": "The milk turned (sour / sourly).",
      "q": "알맞은 것과 이유는?",
      "o": [
+      "sourly — 동사를 꾸미니까",
       "sourly — 보어엔 부사",
       "둘 다 된다",
-      "sour — 보어 자리엔 명사 · 형용사만",
-      "sourly — 동사를 꾸미니까"
+      "sour — 보어 자리엔 명사 · 형용사만"
      ],
-     "a": 2,
+     "a": 3,
      "x": "milk = sour → 보어(C) 자리 → 형용사! 부사는 보어 자리에 못 앉아요"
     },
     {
@@ -2631,28 +1734,13 @@
      "s": "&lt;Late last night&gt;, the manager (of the hotel) / called my father &lt;about the problem&gt;.",
      "q": "성분 찾기 4단계 순서로 알맞은 것은?",
      "o": [
-      "주어 → 동사 → 목적어 → 수식어",
-      "수식어 → 주어 → 동사",
       "목적어 → 동사 → 주어",
-      "동사(V) → 동사 앞 주어(S) → 동사 뒤 O 또는 C → 나머지 M"
+      "동사(V) → 동사 앞 주어(S) → 동사 뒤 O 또는 C → 나머지 M",
+      "주어 → 동사 → 목적어 → 수식어",
+      "수식어 → 주어 → 동사"
      ],
-     "a": 3,
+     "a": 1,
      "x": "V: called → S: the manager → O: my father → 나머지는 M ⇒ 뼈대: manager called father — 5품사 청크독해와 순서가 똑같다!"
-    },
-    {
-     "t": "mc",
-     "part": "2-2 성분 찾기 4단계",
-     "d": 2,
-     "s": "&lt;Late last night&gt;, the manager (of the hotel) / called my father &lt;about the problem&gt;.",
-     "q": "이 문장의 뼈대는?",
-     "o": [
-      "manager called father",
-      "hotel called father",
-      "manager called problem",
-      "night called father"
-     ],
-     "a": 0,
-     "x": "수식어 &lt;Late last night&gt; · (of the hotel) · &lt;about the problem&gt; 를 걷어내면 뼈대가 보인다"
     },
     {
      "t": "multi",
@@ -2756,44 +1844,6 @@
     },
     {
      "t": "grid",
-     "part": "연습③ 2",
-     "d": 1,
-     "s": "Most students in this school <u>walk</u> to school.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      1,
-      0,
-      1
-     ],
-     "x": "~한다 → <b>동사 · V</b>"
-    },
-    {
-     "t": "grid",
      "part": "연습③ 3",
      "d": 2,
      "s": "Most students <u>in this school</u> walk to school.",
@@ -2829,44 +1879,6 @@
       4
      ],
      "x": "명사 students를 뒤에서 꾸밈 → <b>형용사구 · M</b>"
-    },
-    {
-     "t": "grid",
-     "part": "연습③ 4",
-     "d": 2,
-     "s": "Most students in this school walk <u>to school</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      3,
-      1,
-      4
-     ],
-     "x": "동사 walk를 꾸밈 → <b>부사구 · M</b>"
     },
     {
      "t": "grid",
@@ -2946,120 +1958,6 @@
     },
     {
      "t": "grid",
-     "part": "연습③ 7",
-     "d": 2,
-     "s": "I enjoy <u>watching documentaries</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      0,
-      1,
-      2
-     ],
-     "x": "즐긴다 — 무엇을? → <b>명사구 · O</b>"
-    },
-    {
-     "t": "grid",
-     "part": "연습③ 8",
-     "d": 3,
-     "s": "He went to the library <u>to borrow some books</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      3,
-      1,
-      4
-     ],
-     "x": "~하려고(목적) → <b>부사구 · M</b>"
-    },
-    {
-     "t": "grid",
-     "part": "연습③ 9",
-     "d": 3,
-     "s": "I need something <u>to drink</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      2,
-      1,
-      4
-     ],
-     "x": "something을 뒤에서 꾸밈 → <b>형용사구 · M</b>"
-    },
-    {
-     "t": "grid",
      "part": "연습③ 10",
      "d": 3,
      "s": "<u>What he said</u> surprised everyone.",
@@ -3098,82 +1996,6 @@
     },
     {
      "t": "grid",
-     "part": "연습③ 11",
-     "d": 3,
-     "s": "I believe <u>that honesty is the best policy</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      0,
-      2,
-      2
-     ],
-     "x": "믿는다 — 무엇을? → <b>명사절 · O</b>"
-    },
-    {
-     "t": "grid",
-     "part": "연습③ 12",
-     "d": 3,
-     "s": "The problem is <u>that we don't have enough time</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      0,
-      2,
-      3
-     ],
-     "x": "problem = that절 → <b>명사절 · C</b>"
-    },
-    {
-     "t": "grid",
      "part": "연습③ 13",
      "d": 2,
      "s": "She smiled <u>when she saw her old friend</u>.",
@@ -3209,51 +2031,13 @@
       4
      ],
      "x": "접속사 when + 주어 + 동사 → <b>부사절 · M</b>"
-    },
-    {
-     "t": "grid",
-     "part": "연습③ 14",
-     "d": 3,
-     "s": "Please call me <u>as soon as you arrive</u>.",
-     "q": "밑줄 친 부분의 품사 · 단위 · 성분은?",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      3,
-      2,
-      4
-     ],
-     "x": "접속사 as soon as + 주어 + 동사 → <b>부사절 · M</b> — 부사 덩어리는 언제나 M!"
     }
    ]
   },
   {
    "name": "7단계 · 문장의 5형식",
    "icon": "🏛️",
-   "sub": "3-1 다섯 가지 뼈대 · 3-2 형식을 정하는 동사 · 연습④ 몇 형식 · 연습⑤ 바꾸기 · 고르기 · 영작",
+   "sub": "3-1 다섯 가지 뼈대 · 3-2 형식을 정하는 동사 · 연습④ 몇 형식 · 연습⑤ 고르기 · 영작",
    "items": [
     {
      "t": "mc",
@@ -3305,46 +2089,6 @@
       }
      ],
      "x": "1형식 S V / 2형식 S V C (leaves = red) / 3형식 S V O (~을) / 4형식 S V O O (~에게 · ~을) / 5형식 S V O C (everyone = nervous)",
-     "short": false
-    },
-    {
-     "t": "multi",
-     "part": "3-1 품사 → 성분 연결표",
-     "d": 2,
-     "q": "단어든 구든 절이든 같은 자리에 앉을 수 있다! 밑줄 친 덩어리의 자리는?",
-     "opts": [
-      "S",
-      "O",
-      "C",
-      "M"
-     ],
-     "rows": [
-      {
-       "w": "<u>To exercise regularly</u> is good.",
-       "a": 0
-      },
-      {
-       "w": "I know <u>that he is honest</u>.",
-       "a": 1
-      },
-      {
-       "w": "The truth is <u>that I lied</u>.",
-       "a": 2
-      },
-      {
-       "w": "the boy <u>who lives here</u>",
-       "a": 3
-      },
-      {
-       "w": "He ran <u>because he was late</u>.",
-       "a": 3
-      },
-      {
-       "w": "My dream is <u>to be a pilot</u>.",
-       "a": 2
-      }
-     ],
-     "x": "주어 · 목적어 자리 = 명사 무리 / 보어 자리 = 명사 · 형용사 무리 / 수식어 자리 = 형용사 · 부사 무리",
      "short": false
     },
     {
@@ -3418,32 +2162,28 @@
        "a": 0
       },
       {
-       "w": "send",
-       "a": 0
-      },
-      {
-       "w": "teach",
-       "a": 0
-      },
-      {
-       "w": "show",
-       "a": 0
-      },
-      {
        "w": "buy",
        "a": 1
+      },
+      {
+       "w": "tell",
+       "a": 0
       },
       {
        "w": "cook",
        "a": 1
       },
       {
-       "w": "make",
-       "a": 1
+       "w": "lend",
+       "a": 0
       },
       {
        "w": "ask",
        "a": 2
+      },
+      {
+       "w": "write",
+       "a": 0
       }
      ],
      "x": "to = 상대에게 전달되는 느낌 (give · send · show · teach · tell · lend · write) / for = 상대를 위해 해 주는 느낌 (buy · make · cook · get · find) / of = ask",
@@ -3631,45 +2371,6 @@
     },
     {
      "t": "multi",
-     "part": "연습⑤ A 4형식 → 3형식",
-     "d": 2,
-     "q": "3형식으로 바꿔 쓸 때 빈칸의 전치사는? to? for? of? — 동사를 보고 고르자",
-     "opts": [
-      "to",
-      "for",
-      "of"
-     ],
-     "rows": [
-      {
-       "w": "He gave his sister a birthday present.<br><small>→ He gave a birthday present ___ his sister.</small>",
-       "a": 0
-      },
-      {
-       "w": "My mom cooked us a delicious dinner.<br><small>→ My mom cooked a delicious dinner ___ us.</small>",
-       "a": 1
-      },
-      {
-       "w": "Can I ask you a favor?<br><small>→ Can I ask a favor ___ you?</small>",
-       "a": 2
-      },
-      {
-       "w": "The guide showed the tourists the old palace.<br><small>→ The guide showed the old palace ___ the tourists.</small>",
-       "a": 0
-      },
-      {
-       "w": "Dad bought me a new laptop.<br><small>→ Dad bought a new laptop ___ me.</small>",
-       "a": 1
-      },
-      {
-       "w": "Mr. Kim teaches us world history.<br><small>→ Mr. Kim teaches world history ___ us.</small>",
-       "a": 0
-      }
-     ],
-     "x": "give · show · teach → to / cook · buy → for / ask → of",
-     "short": false
-    },
-    {
-     "t": "multi",
      "part": "연습⑤ B 1~5",
      "d": 2,
      "q": "알맞은 말을 고르시오 — 보어 자리엔 형용사! 5형식 보어는 동사가 모양을 정한다",
@@ -3720,60 +2421,6 @@
       }
      ],
      "x": "감각동사 + 형용사 보어 (good · nervous · strange) / looked &lt;carefully&gt; at — 동사를 꾸미면 부사 / keep + 목적어 + 형용사 (clean)",
-     "short": false
-    },
-    {
-     "t": "multi",
-     "part": "연습⑤ B 6~10",
-     "d": 3,
-     "q": "알맞은 말을 고르시오 — 5형식 보어는 동사가 모양을 정한다",
-     "opts": [
-      "",
-      ""
-     ],
-     "rows": [
-      {
-       "w": "My parents want me ( ? ) a doctor.",
-       "o": [
-        "become",
-        "to become"
-       ],
-       "a": 1
-      },
-      {
-       "w": "The sad movie made me ( ? ).",
-       "o": [
-        "cry",
-        "to cry"
-       ],
-       "a": 0
-      },
-      {
-       "w": "I heard someone ( ? ) my name.",
-       "o": [
-        "call",
-        "to call"
-       ],
-       "a": 0
-      },
-      {
-       "w": "The teacher told us ( ? ) quiet.",
-       "o": [
-        "be",
-        "to be"
-       ],
-       "a": 1
-      },
-      {
-       "w": "She let her son ( ? ) games for an hour.",
-       "o": [
-        "play",
-        "to play"
-       ],
-       "a": 0
-      }
-     ],
-     "x": "want · tell → to부정사 / 사역 make · let → 동사원형 / 지각 hear → 동사원형",
      "short": false
     },
     {
@@ -3828,58 +2475,6 @@
     },
     {
      "t": "compose",
-     "part": "연습⑤ C 2 (make, 4형식)",
-     "d": 2,
-     "ch": [
-      [
-       "n",
-       "My grandmother"
-      ],
-      [
-       "v",
-       "made"
-      ],
-      [
-       "n",
-       "me"
-      ],
-      [
-       "n",
-       "a warm sweater."
-      ]
-     ],
-     "ko": [
-      "할머니는",
-      "만들어 주셨다",
-      "나에게",
-      "따뜻한 스웨터를"
-     ],
-     "hint": [
-      [
-       null,
-       null
-      ],
-      [
-       null
-      ],
-      [
-       null
-      ],
-      [
-       null,
-       null,
-       null
-      ]
-     ],
-     "given": [
-      "make",
-      "4형식"
-     ],
-     "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 — 괄호 속 동사와 <b>형식</b>을 꼭 지킬 것!"
-    },
-    {
-     "t": "compose",
      "part": "연습⑤ C 3 (taste, 2형식)",
      "d": 2,
      "ch": [
@@ -3920,58 +2515,229 @@
      ],
      "end": ".",
      "q": "한글 청크를 보고 영어 청크를 쓰세요 — 괄호 속 동사와 <b>형식</b>을 꼭 지킬 것!"
+    }
+   ]
+  },
+  {
+   "name": "8단계 · 고등 직독직해",
+   "icon": "📖",
+   "sub": "4-1 고등 모드 3단계 · 진짜 동사 vs 가짜 동사 · 4-2 긴 주어 4가지 · 연습⑥ 끊어 읽기 · 연습⑦ 지문",
+   "items": [
+    {
+     "t": "mc",
+     "part": "4-1 고등 모드 3단계",
+     "d": 1,
+     "s": "긴 문장도 3단계로 끊는다 — ① ? → ② 그 앞이 주어 / → ③ 뒤꾸밈 ( ) · 부사 &lt; &gt;",
+     "q": "긴 문장에서 <b>가장 먼저</b> 찾아 ○ 치는 것은?",
+     "o": [
+      "주어",
+      "전치사",
+      "접속사",
+      "진짜 동사"
+     ],
+     "a": 3,
+     "x": "동사 ○ 먼저! → 그 앞이 주어 → 주어와 동사 사이에 / → 뒤꾸밈 ( ) · 부사 &lt; &gt; 를 걷어내면 뼈대"
     },
     {
-     "t": "compose",
-     "part": "연습⑤ C 4 (tell, 5형식)",
+     "t": "multi",
+     "part": "4-1 진짜 동사 vs 가짜 동사",
+     "d": 2,
+     "q": "밑줄 친 말은 진짜 동사? 가짜 동사? — to V · V-ing · p.p. 혼자서는 동사 자리에 못 앉는다",
+     "opts": [
+      "진짜 동사",
+      "가짜 동사"
+     ],
+     "rows": [
+      {
+       "w": "The man <u>standing</u> there is my uncle.",
+       "a": 1
+      },
+      {
+       "w": "The man standing there <u>is</u> my uncle.",
+       "a": 0
+      },
+      {
+       "w": "The book <u>written</u> by a famous scientist explains complex ideas.",
+       "a": 1
+      },
+      {
+       "w": "The book written by a famous scientist <u>explains</u> complex ideas.",
+       "a": 0
+      },
+      {
+       "w": "It is important <u>to get</u> enough sleep.",
+       "a": 1
+      }
+     ],
+     "x": "standing · written = 명사를 뒤에서 꾸미는 ( 형용사구 ) / to get = 진주어 → 진짜 동사는 is · explains · is 하나씩!",
+     "short": true
+    },
+    {
+     "t": "multi",
+     "part": "4-2 주어가 길어지는 4가지",
+     "d": 3,
+     "q": "밑줄 친 긴 주어는 어떤 모양? (4-2 시범)",
+     "opts": [
+      "뒤 꾸밈",
+      "동명사 · to V",
+      "명사절",
+      "가주어 It"
+     ],
+     "rows": [
+      {
+       "w": "<u>The number of people who use public transportation</u> / has increased.",
+       "a": 0
+      },
+      {
+       "w": "<u>Learning a foreign language at an early age</u> / helps children.",
+       "a": 1
+      },
+      {
+       "w": "<u>What surprised me most</u> / was his calm attitude.",
+       "a": 2
+      },
+      {
+       "w": "<u>It</u> / is important to get enough sleep before an exam.",
+       "a": 3
+      }
+     ],
+     "x": "① 뒤 꾸밈 (who ~ · of ~) → 진짜 주어 number = 단수 has / ② 동명사 주어 = 단수 helps / ③ What 명사절 / ④ It = 가짜 주어, 진짜 주어는 to get ~",
+     "short": false
+    },
+    {
+     "t": "mc",
+     "part": "4-2 시범 6",
+     "d": 3,
+     "s": "&lt;△Although scientists have studied dreams for decades&gt;, they / still do not fully understand why we dream.",
+     "q": "이 문장의 <b>뼈대(주어 / 진짜 동사)</b>는?",
+     "o": [
+      "we / dream",
+      "decades / understand",
+      "they / do not understand",
+      "scientists / have studied"
+     ],
+     "a": 2,
+     "x": "Although ~ 는 &lt;부사절&gt; — 걷어내고 쉼표 뒤의 주절에서 뼈대를 찾는다 → they / do not understand (why we dream = 목적어 명사절)"
+    },
+    {
+     "t": "split",
+     "part": "연습⑥ 9",
      "d": 3,
      "ch": [
       [
        "n",
-       "The teacher"
+       "Trees"
+      ],
+      [
+       "a",
+       "in the rainforest"
       ],
       [
        "v",
-       "told"
+       "provide"
       ],
       [
        "n",
-       "us"
+       "countless animals"
+      ],
+      [
+       "ad",
+       "with food and shelter."
+      ]
+     ],
+     "sl": [
+      1
+     ],
+     "ko": "나무들은 (열대 우림의) / 제공한다 / 수많은 동물들에게 / 먹이와 쉼터를",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    },
+    {
+     "t": "mc",
+     "part": "연습⑦ 주제",
+     "d": 3,
+     "s": "Sleep plays an important role in learning. While we are sleeping, the brain organizes what we learned during the day. Researchers have found that students who get enough sleep remember more. In other words, staying up all night before a test may actually hurt your score. A good night's sleep is not a waste of time but a smart way to study.",
+     "q": "이 글의 <b>주제</b>로 가장 알맞은 것은?",
+     "o": [
+      "충분한 잠은 학습(기억)에 도움이 된다 — 밤샘보다 숙면이 공부에 유리하다",
+      "시험 전날에는 밤을 새워 복습해야 한다",
+      "뇌는 잠자는 동안 쉬기만 한다",
+      "잠을 많이 자면 시간이 낭비된다"
+     ],
+     "a": 0,
+     "x": "not A but B — 잠은 시간 낭비(A)가 아니라 똑똑한 공부법(B)! 첫 문장 Sleep plays an important role in learning = 주제문"
+    },
+    {
+     "t": "mc",
+     "part": "연습⑥ 3",
+     "d": 2,
+     "s": "Reading books regularly can improve your concentration and memory.",
+     "q": "이 문장의 <b>주어</b>는?",
+     "o": [
+      "your concentration",
+      "Reading books regularly",
+      "books",
+      "Reading"
+     ],
+     "a": 1,
+     "x": "동명사 주어 — Reading books regularly 통째로 주어 / → 진짜 동사 can improve"
+    },
+    {
+     "t": "split",
+     "part": "연습⑥ 4",
+     "d": 3,
+     "ch": [
+      [
+       "n",
+       "The data"
+      ],
+      [
+       "a",
+       "collected from the survey"
+      ],
+      [
+       "v",
+       "showed"
       ],
       [
        "n",
-       "to be quiet."
+       "a clear pattern."
       ]
      ],
-     "ko": [
-      "선생님은",
-      "말씀하셨다",
-      "우리에게",
-      "조용히 하라고"
+     "sl": [
+      1
      ],
-     "hint": [
-      [
-       null,
-       null
-      ],
-      [
-       null
-      ],
-      [
-       null
-      ],
-      [
-       null,
-       null,
-       null
-      ]
+     "ko": "데이터는 (설문 조사에서 수집된) / 보여 주었다 / 분명한 패턴을",
+     "q": "5품사 청크로 나누세요 — 단어 사이를 눌러 칸막이를 넣어요"
+    },
+    {
+     "t": "mc",
+     "part": "연습⑥ 5",
+     "d": 3,
+     "s": "It / is not easy to change a habit (that you have had for years).",
+     "q": "이 문장의 <b>진짜 주어</b>는?",
+     "o": [
+      "It",
+      "a habit",
+      "you",
+      "to change a habit (that you have had for years)"
      ],
-     "given": [
-      "tell",
-      "5형식"
+     "a": 3,
+     "x": "가주어 It — 진짜 주어는 뒤의 to change ~ (몇 년 동안 가져온 습관을 바꾸는 것은 쉽지 않다)"
+    },
+    {
+     "t": "mc",
+     "part": "연습⑥ 8",
+     "d": 3,
+     "s": "The scientist / made an important discovery (that changed the history of medicine).",
+     "q": "( that changed ~ ) 가 꾸미는 말은?",
+     "o": [
+      "discovery",
+      "The scientist",
+      "made",
+      "medicine"
      ],
-     "end": ".",
-     "q": "한글 청크를 보고 영어 청크를 쓰세요 — 괄호 속 동사와 <b>형식</b>을 꼭 지킬 것!"
+     "a": 0,
+     "x": "that절은 바로 앞 명사 discovery 를 뒤에서 꾸미는 ( 형용사절 ) — 의학의 역사를 바꾼 발견"
     }
    ]
   }
@@ -4497,38 +3263,6 @@
     "tip": "동사 opened → 앞 주어 boy → 무엇을? window"
    },
    {
-    "src": "Try 2 뼈대",
-    "ko": "우리 반 학생들은 학교 축제에 정말 신나 보인다.",
-    "html": "The students in my class look really excited about the school festival.",
-    "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
-    "o": [
-     "students look excited (S V C)",
-     "students look festival (S V O)",
-     "class look excited (S V C)",
-     "students look (S V)"
-    ],
-    "a": 0,
-    "full": "students look excited (S V C)",
-    "tip": "look + 형용사 보어 → students = excited"
-   },
-   {
-    "src": "Try 3 뼈대",
-    "ko": "이 마을 사람들 대부분은 그 성에 관한 옛이야기를 안다.",
-    "html": "Most people in this town know the old story about the castle.",
-    "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
-    "o": [
-     "people know story (S V O)",
-     "town know story (S V O)",
-     "people know castle (S V O)",
-     "people know (S V)"
-    ],
-    "a": 0,
-    "full": "people know story (S V O)",
-    "tip": "동사 know → 주어 people → 무엇을? story"
-   },
-   {
     "src": "Try 4 뼈대",
     "ko": "새 식당의 피자는 놀랍도록 맛있었다.",
     "html": "The pizza from the new restaurant tasted surprisingly delicious.",
@@ -4545,22 +3279,6 @@
     "tip": "감각동사 taste + 형용사 보어"
    },
    {
-    "src": "Try 5 뼈대",
-    "ko": "긴 회의 후에, 팀원들은 마침내 중요한 결정을 내렸다.",
-    "html": "After the long meeting, the team members finally made an important decision.",
-    "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
-    "o": [
-     "members made decision (S V O)",
-     "meeting made decision (S V O)",
-     "members finally made (S V M)",
-     "members made important (S V C)"
-    ],
-    "a": 0,
-    "full": "members made decision (S V O)",
-    "tip": "&lt;After the long meeting&gt; · &lt;finally&gt; 는 수식어"
-   },
-   {
     "src": "Try 6 뼈대",
     "ko": "캐나다에서 온 내 사촌은 작년에 인기 유튜버가 되었다.",
     "html": "My cousin from Canada became a popular YouTuber last year.",
@@ -4575,22 +3293,6 @@
     "a": 0,
     "full": "cousin became YouTuber (S V C)",
     "tip": "cousin = YouTuber → 보어(C)"
-   },
-   {
-    "src": "Try 7 뼈대",
-    "ko": "부산의 날씨는 겨울에도 따뜻하게 유지된다.",
-    "html": "The weather in Busan stays warm even in winter.",
-    "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
-    "o": [
-     "weather stays warm (S V C)",
-     "weather stays (S V)",
-     "Busan stays warm (S V C)",
-     "weather stays winter (S V O)"
-    ],
-    "a": 0,
-    "full": "weather stays warm (S V C)",
-    "tip": "stay + 형용사 보어 → weather = warm"
    },
    {
     "src": "Try 8 함정",
@@ -4611,70 +3313,6 @@
   ],
   [
    {
-    "src": "연습④ 1",
-    "ko": "그 사고는 조용한 길에서 늦은 밤에 일어났다.",
-    "html": "The accident happened late at night on a quiet road.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "accident happened (1형식)",
-     "accident happened night (3형식)",
-     "accident happened road (3형식)",
-     "night happened (1형식)"
-    ],
-    "a": 0,
-    "full": "accident happened (1형식)",
-    "tip": "late at night · on a quiet road 는 수식어"
-   },
-   {
-    "src": "연습④ 2",
-    "ko": "그녀의 목소리는 전화로 이상하게 들렸다.",
-    "html": "Her voice sounded strange on the phone.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "voice sounded strange (2형식)",
-     "voice sounded (1형식)",
-     "voice sounded phone (3형식)",
-     "voice sounded strange (5형식)"
-    ],
-    "a": 0,
-    "full": "voice sounded strange (2형식)",
-    "tip": "sound + 형용사 보어"
-   },
-   {
-    "src": "연습④ 3",
-    "ko": "우리 반의 많은 학생들은 자기 전에 스마트폰을 사용한다.",
-    "html": "Many students in my class use their smartphones before bed.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "students use smartphones (3형식)",
-     "class use smartphones (3형식)",
-     "students use bed (3형식)",
-     "students use (1형식)"
-    ],
-    "a": 0,
-    "full": "students use smartphones (3형식)",
-    "tip": "(in my class) · &lt;before bed&gt; 는 수식어"
-   },
-   {
-    "src": "연습④ 4",
-    "ko": "할아버지는 우리에게 전쟁에 관한 재미있는 이야기를 해 주셨다.",
-    "html": "My grandfather told us an interesting story about the war.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "grandfather told us story (4형식)",
-     "grandfather told story (3형식)",
-     "grandfather told us war (4형식)",
-     "grandfather told us (3형식)"
-    ],
-    "a": 0,
-    "full": "grandfather told us story (4형식)",
-    "tip": "tell + 사람 + 물건 → 4형식"
-   },
-   {
     "src": "연습④ 5",
     "ko": "추운 날씨가 하루 종일 거리를 텅 비게 했다.",
     "html": "The cold weather kept the streets empty all day.",
@@ -4689,70 +3327,6 @@
     "a": 0,
     "full": "weather kept streets empty (5형식)",
     "tip": "streets = empty → 5형식"
-   },
-   {
-    "src": "연습④ 6",
-    "ko": "선생님은 나에게 그 시를 소리 내어 읽으라고 하셨다.",
-    "html": "The teacher asked me to read the poem aloud.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "teacher asked me to read (5형식)",
-     "teacher asked me poem (4형식)",
-     "teacher asked me (3형식)",
-     "teacher asked poem (3형식)"
-    ],
-    "a": 0,
-    "full": "teacher asked me to read (5형식)",
-    "tip": "ask + 목적어 + to부정사 → 5형식"
-   },
-   {
-    "src": "연습④ 7",
-    "ko": "경주에는 아름다운 절이 많이 있다.",
-    "html": "There are many beautiful temples in Gyeongju.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "temples are (1형식)",
-     "There are temples (2형식)",
-     "temples are Gyeongju (2형식)",
-     "There are (1형식)"
-    ],
-    "a": 0,
-    "full": "temples are (1형식)",
-    "tip": "There is/are 는 뒤의 명사가 주어!"
-   },
-   {
-    "src": "연습④ 8",
-    "ko": "냉장고 안의 우유가 상했다.",
-    "html": "The milk in the fridge went bad.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "milk went bad (2형식)",
-     "fridge went bad (2형식)",
-     "milk went (1형식)",
-     "milk went bad (5형식)"
-    ],
-    "a": 0,
-    "full": "milk went bad (2형식)",
-    "tip": "go + 형용사 보어 (상태 변화)"
-   },
-   {
-    "src": "연습④ 9",
-    "ko": "사람들은 그 도시를 동양의 베니스라고 부른다.",
-    "html": "People call the city the Venice of the East.",
-    "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
-    "o": [
-     "People call city Venice (5형식)",
-     "People call city Venice (4형식)",
-     "People call city (3형식)",
-     "People call East (3형식)"
-    ],
-    "a": 0,
-    "full": "People call city Venice (5형식)",
-    "tip": "city = Venice → 5형식"
    },
    {
     "src": "연습④ 10 함정",
@@ -4771,36 +3345,52 @@
     "tip": "목적어 뒤 for + 명사는 수식어 → 3형식!"
    },
    {
-    "src": "연습④ 11",
-    "ko": "나는 수학 시험이 놀랍도록 쉽다는 것을 알았다.",
-    "html": "I found the math test surprisingly easy.",
+    "src": "연습⑥ 1",
+    "ko": "새로운 상황에 적응하는 능력은 현대 사회에서 가장 중요한 기술 중 하나이다.",
+    "html": "The ability to adapt to new situations is one of the most important skills in modern society.",
     "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
+    "ask": "진짜 동사 ○ 와 주어 / 는?",
     "o": [
-     "I found test easy (5형식)",
-     "I found test (3형식)",
-     "I found easy (2형식)",
-     "I found test surprisingly (3형식)"
+     "The ability (to adapt to new situations) / is",
+     "The ability / to adapt",
+     "The ability to adapt to new / situations is",
+     "The ability to adapt to new situations is one / of"
     ],
     "a": 0,
-    "full": "I found test easy (5형식)",
-    "tip": "test = easy → 5형식"
+    "full": "The ability (to adapt to new situations) / is",
+    "tip": "to adapt 는 가짜 동사 — ability를 뒤에서 꾸미는 ( 형용사구 ) → 진짜 동사 is"
    },
    {
-    "src": "연습④ 12 함정",
-    "ko": "그녀는 소파 밑에서 잃어버린 열쇠를 찾았다.",
-    "html": "She found her lost key under the sofa.",
+    "src": "연습⑥ 7",
+    "ko": "우리가 성공하느냐 실패하느냐는 대체로 우리의 태도에 달려 있다.",
+    "html": "Whether we succeed or fail depends largely on our attitude.",
     "blanks": 0,
-    "ask": "수식어를 걷어낸 뼈대와 형식은?",
+    "ask": "진짜 동사 ○ 와 주어 / 는?",
     "o": [
-     "She found key (3형식)",
-     "She found key sofa (5형식)",
-     "She found key under (4형식)",
-     "She found (1형식)"
+     "Whether we succeed or fail / depends",
+     "Whether we / succeed",
+     "Whether we succeed / or fail",
+     "Whether we succeed or fail depends largely / on"
     ],
     "a": 0,
-    "full": "She found key (3형식)",
-    "tip": "&lt;under the sofa&gt; 는 수식어 → 3형식"
+    "full": "Whether we succeed or fail / depends",
+    "tip": "Whether ~ fail 명사절 통째로 주어 → 진짜 동사 depends (단수!)"
+   },
+   {
+    "src": "연습⑥ 10",
+    "ko": "하룻밤에 6시간 미만으로 자는 학생들은 종종 수업에 집중하기 어렵다고 느낀다.",
+    "html": "Students who sleep less than six hours a night often find it difficult to focus in class.",
+    "blanks": 0,
+    "ask": "진짜 동사 ○ 와 주어 / 는?",
+    "o": [
+     "Students (who sleep less than six hours a night) / find",
+     "Students / who sleep",
+     "Students who sleep / less than six hours",
+     "Students who sleep less than six hours a night often find it / difficult"
+    ],
+    "a": 0,
+    "full": "Students (who sleep less than six hours a night) / find",
+    "tip": "who ~ night 는 ( 뒤꾸밈 ) · often 은 &lt;부사&gt; → 진짜 동사 find (5형식 find it difficult)"
    }
   ]
  ],
@@ -5034,16 +3624,16 @@
     "(something) to drink"
    ],
    "부사구": [
-    "to catch the first train",
-    "under the doormat",
-    "at math",
-    "in this city",
-    "because of a bad cold",
-    "during the summer vacation",
-    "to buy a new bike",
-    "to hear the news",
-    "across the street",
-    "in front of the station"
+    "(got up early) to catch the first train",
+    "(left the key) under the doormat",
+    "(good) at math",
+    "(has lived) in this city",
+    "(absent) because of a bad cold",
+    "(read novels) during the vacation",
+    "(saved money) to buy a new bike",
+    "(surprised) to hear the news",
+    "(walk) to school",
+    "(jog) along the river"
    ],
    "명사절": [
     "what she said",
@@ -5073,493 +3663,45 @@
    {
     "target": "명사",
     "pool": "pos",
-    "sec": 25
+    "sec": 22
    },
    {
     "target": "동사",
     "pool": "pos",
-    "sec": 25
+    "sec": 22
    },
    {
     "target": "형용사",
     "pool": "pos",
-    "sec": 25
+    "sec": 22
    },
    {
     "target": "부사",
     "pool": "pos",
-    "sec": 25
-   },
-   {
-    "target": "전치사",
-    "pool": "pos",
-    "sec": 25
+    "sec": 22
    }
   ],
   [
    {
-    "target": "명사구",
-    "pool": "chunks",
-    "sec": 25
-   },
-   {
     "target": "형용사구",
     "pool": "chunks",
-    "sec": 25
+    "sec": 22
    },
    {
     "target": "부사구",
     "pool": "chunks",
-    "sec": 25
+    "sec": 22
    },
    {
     "target": "명사절",
     "pool": "chunks",
-    "sec": 25
+    "sec": 22
    },
    {
     "target": "부사절",
     "pool": "chunks",
-    "sec": 25
+    "sec": 22
    }
   ]
- ],
- "tower": {
-  "towers": [
-   "명사",
-   "동사",
-   "형용사",
-   "부사",
-   "접속사"
-  ],
-  "waves": 8,
-  "castleHearts": 10,
-  "monsters": [
-   {
-    "d": 2,
-    "s": "She works <u>hard</u>.",
-    "pos": "부사",
-    "x": "동사 works를 꾸밈 → &lt; 부사 &gt;",
-    "morph": [
-     {
-      "s": "It was a <u>hard</u> question.",
-      "pos": "형용사",
-      "x": "명사 question을 꾸밈 → ( 형용사 )"
-     }
-    ]
-   },
-   {
-    "d": 2,
-    "s": "It's your <u>turn</u>.",
-    "pos": "명사",
-    "x": "your 뒤 → 명사 (차례)",
-    "morph": [
-     {
-      "s": "Please <u>turn</u> off the light.",
-      "pos": "동사",
-      "x": "~하세요 (끄다) → ○ 동사"
-     }
-    ]
-   },
-   {
-    "d": 2,
-    "s": "I need a <u>light</u> jacket.",
-    "pos": "형용사",
-    "x": "명사 jacket을 꾸밈 → ( 형용사 )",
-    "morph": [
-     {
-      "s": "The moon gives us <u>light</u>.",
-      "pos": "명사",
-      "x": "주다 — 무엇을? → 명사"
-     }
-    ]
-   },
-   {
-    "d": 2,
-    "s": "<u>Since</u> it was late, we went home.",
-    "pos": "접속사",
-    "x": "뒤에 주어 + 동사 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "<u>Knowledge</u> is power.",
-    "pos": "명사",
-    "x": "주어 자리 → 명사"
-   },
-   {
-    "d": 2,
-    "s": "Plants <u>grow</u> toward light.",
-    "pos": "동사",
-    "x": "주어 Plants 뒤 → ○ 동사"
-   },
-   {
-    "d": 2,
-    "s": "the <u>broken</u> window",
-    "pos": "형용사",
-    "x": "명사 window 앞 꾸밈 → 형용사"
-   },
-   {
-    "d": 2,
-    "s": "He moved here <u>recently</u>.",
-    "pos": "부사",
-    "x": "동사 moved를 꾸밈 → &lt; 부사 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "She is <u>tired</u>.",
-    "pos": "형용사",
-    "x": "보어 자리 → ( 형용사 ) — 진짜 뜻은 tired 가!"
-   },
-   {
-    "d": 2,
-    "s": "My younger sister became very <u>nervous</u> before her piano recital.",
-    "pos": "형용사",
-    "x": "sister = nervous, 보어 → ( 형용사 )"
-   },
-   {
-    "d": 2,
-    "s": "The students in the back row were talking <u>loudly</u> during the class.",
-    "pos": "부사",
-    "x": "동사 were talking을 꾸밈 → &lt; 부사 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "<u>Although</u> the test was quite difficult, most of the students passed it easily.",
-    "pos": "접속사",
-    "x": "뒤에 주어 + 동사 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "<u>When</u> I opened the box, I found a letter from my grandmother.",
-    "pos": "접속사",
-    "x": "뒤에 주어 + 동사 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "Your plan sounds rather <u>risky</u>.",
-    "pos": "형용사",
-    "x": "보어 자리 → ( 형용사 )"
-   },
-   {
-    "d": 2,
-    "s": "The test was <u>surprisingly</u> difficult.",
-    "pos": "부사",
-    "x": "형용사 difficult를 꾸밈 → 부사"
-   },
-   {
-    "d": 2,
-    "s": "My best friend <u>moved</u> to Busan last month.",
-    "pos": "동사",
-    "x": "주어 뒤 ~했다 → ○ 동사"
-   },
-   {
-    "d": 2,
-    "s": "The milk turned <u>sour</u>.",
-    "pos": "형용사",
-    "x": "milk = sour, 보어 → 형용사 (sourly ✕)"
-   },
-   {
-    "d": 2,
-    "s": "I <u>enjoy</u> playing chess.",
-    "pos": "동사",
-    "x": "주어 I 뒤 → ○ 동사"
-   },
-   {
-    "d": 2,
-    "s": "<u>Music</u> makes me happy every day.",
-    "pos": "명사",
-    "x": "주어 자리 → 명사",
-    "morph": [
-     {
-      "s": "Music makes <u>me</u> happy every day.",
-      "pos": "명사",
-      "x": "대명사 me → 명사로 취급 (목적어)"
-     }
-    ]
-   },
-   {
-    "d": 2,
-    "s": "Please call me <u>as soon as</u> you arrive.",
-    "pos": "접속사",
-    "x": "뒤에 주어 + 동사 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "The tall boy in the blue jacket <u>suddenly</u> opened the classroom window.",
-    "pos": "부사",
-    "x": "동사 opened를 꾸밈 → 부사"
-   },
-   {
-    "d": 2,
-    "s": "The pizza from the new restaurant tasted surprisingly <u>delicious</u>.",
-    "pos": "형용사",
-    "x": "감각동사 taste + 형용사 보어"
-   },
-   {
-    "d": 2,
-    "word": "however",
-    "pos": "부사",
-    "x": "뜻은 접속사 같지만 부사 — 혼자서 두 문장을 이을 수 없다"
-   },
-   {
-    "d": 2,
-    "s": "We went hiking <u>although</u> it was raining.",
-    "pos": "접속사",
-    "x": "뒤에 주어 + 동사 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "My cousin from Canada became a popular <u>YouTuber</u> last year.",
-    "pos": "명사",
-    "x": "cousin = YouTuber, 보어 자리 명사"
-   },
-   {
-    "d": 2,
-    "s": "After the long meeting, the team members finally made an important <u>decision</u>.",
-    "pos": "명사",
-    "x": "만들었다 — 무엇을? → 명사"
-   },
-   {
-    "d": 2,
-    "s": "She <u>smiled</u> when she saw her old friend.",
-    "pos": "동사",
-    "x": "주어 She 뒤 → ○ 동사"
-   },
-   {
-    "d": 2,
-    "s": "The weather in Busan stays <u>warm</u> even in winter.",
-    "pos": "형용사",
-    "x": "weather = warm, 보어 → 형용사"
-   },
-   {
-    "d": 2,
-    "s": "A man with a big dog was standing <u>quietly</u> at the corner of the street.",
-    "pos": "부사",
-    "x": "동사 was standing을 꾸밈 → 부사"
-   },
-   {
-    "d": 2,
-    "s": "I can't <u>believe</u> what she said.",
-    "pos": "동사",
-    "x": "조동사 can't 뒤 → ○ 동사"
-   }
-  ]
- },
- "tower2": {
-  "towers": [
-   "명사",
-   "동사",
-   "형용사",
-   "부사",
-   "접속사"
-  ],
-  "waves": 8,
-  "castleHearts": 10,
-  "monsters": [
-   {
-    "d": 2,
-    "s": "My dream is <u>to become a vet</u>.",
-    "pos": "명사",
-    "x": "dream = ~하는 것 → 명사구 (C)"
-   },
-   {
-    "d": 2,
-    "s": "I need something <u>to drink</u>.",
-    "pos": "형용사",
-    "x": "something을 뒤에서 꾸밈 → ( 형용사구 )"
-   },
-   {
-    "d": 2,
-    "s": "He went to the library <u>to borrow some books</u>.",
-    "pos": "부사",
-    "x": "~하려고(목적) → &lt; 부사구 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "<u>What he said</u> surprised everyone.",
-    "pos": "명사",
-    "x": "동사 앞 주어 자리 → 명사절"
-   },
-   {
-    "d": 2,
-    "s": "I believe <u>that honesty is the best policy</u>.",
-    "pos": "명사",
-    "x": "믿는다 — 무엇을? → 명사절 (O)"
-   },
-   {
-    "d": 2,
-    "s": "She smiled <u>when she saw her old friend</u>.",
-    "pos": "부사",
-    "x": "접속사 + 주어 + 동사 → &lt; 부사절 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "The soup tasted <u>a little salty</u>.",
-    "pos": "형용사",
-    "x": "soup = salty → 보어 ( 형용사구 )"
-   },
-   {
-    "d": 2,
-    "s": "Most students <u>in this school</u> walk to school.",
-    "pos": "형용사",
-    "x": "students를 뒤에서 꾸밈 → ( 형용사구 )"
-   },
-   {
-    "d": 2,
-    "s": "I enjoy <u>watching documentaries</u>.",
-    "pos": "명사",
-    "x": "즐긴다 — 무엇을? → 명사구 (O)"
-   },
-   {
-    "d": 2,
-    "s": "Her voice sounded <u>strange</u> on the phone.",
-    "pos": "형용사",
-    "x": "감각동사 + 형용사 보어 (strangely ✕)"
-   },
-   {
-    "d": 2,
-    "s": "She looked <u>nervous</u>.",
-    "pos": "형용사",
-    "x": "looked + 보어 → 2형식 ( 형용사 )"
-   },
-   {
-    "d": 2,
-    "s": "He made me <u>happy</u>.",
-    "pos": "형용사",
-    "x": "me = happy → 5형식 보어 ( 형용사 )"
-   },
-   {
-    "d": 2,
-    "s": "The cold weather kept the streets <u>empty</u> all day.",
-    "pos": "형용사",
-    "x": "streets = empty → 5형식 보어"
-   },
-   {
-    "d": 2,
-    "s": "People call the city <u>the Venice of the East</u>.",
-    "pos": "명사",
-    "x": "city = the Venice → 명사 보어"
-   },
-   {
-    "d": 2,
-    "s": "My uncle made a wooden chair <u>for my little sister</u>.",
-    "pos": "부사",
-    "x": "함정! 목적어 뒤 for + 명사 = 수식어 → 3형식"
-   },
-   {
-    "d": 2,
-    "s": "The milk <u>in the fridge</u> went bad.",
-    "pos": "형용사",
-    "x": "milk를 뒤에서 꾸밈 → ( 형용사구 )"
-   },
-   {
-    "d": 2,
-    "s": "The accident happened <u>late at night</u> on a quiet road.",
-    "pos": "부사",
-    "x": "동사 happened를 꾸밈 → &lt; 부사 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "My grandfather told us an interesting story <u>about the war</u>.",
-    "pos": "형용사",
-    "x": "story를 뒤에서 꾸밈 → ( 형용사구 )"
-   },
-   {
-    "d": 2,
-    "s": "I found the math test <u>surprisingly easy</u>.",
-    "pos": "형용사",
-    "x": "test = easy → 5형식 보어 ( 형용사 )"
-   },
-   {
-    "d": 2,
-    "s": "She found her lost key <u>under the sofa</u>.",
-    "pos": "부사",
-    "x": "함정! 3형식 + &lt; 부사구 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "Please call me <u>as soon as you arrive</u>.",
-    "pos": "부사",
-    "x": "접속사 + 주어 + 동사 → &lt; 부사절 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "The problem is <u>that we don't have enough time</u>.",
-    "pos": "명사",
-    "x": "problem = that절 → 명사절 (C)"
-   },
-   {
-    "d": 2,
-    "s": "I was tired, <u>but</u> I finished it.",
-    "pos": "접속사",
-    "x": "절과 절을 잇는다 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "I wanted to go camping, <u>but</u> it rained heavily all weekend.",
-    "pos": "접속사",
-    "x": "절과 절을 잇는다 → △ 접속사"
-   },
-   {
-    "d": 2,
-    "s": "The girl <u>with long curly hair</u> is my cousin.",
-    "pos": "형용사",
-    "x": "girl을 뒤에서 꾸밈 → ( 형용사구 )"
-   },
-   {
-    "d": 2,
-    "s": "Your plan sounds <u>rather risky</u>.",
-    "pos": "형용사",
-    "x": "보어 자리 → ( 형용사 )"
-   },
-   {
-    "d": 2,
-    "s": "She speaks <u>quite fluently</u>.",
-    "pos": "부사",
-    "x": "동사 speaks를 꾸밈 → &lt; 부사 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "<u>Reading English books every day</u> is the best way to improve your vocabulary.",
-    "pos": "명사",
-    "x": "주어 자리 → 명사구"
-   },
-   {
-    "d": 2,
-    "s": "We <u>put off</u> the meeting until Friday.",
-    "pos": "동사",
-    "x": "put off = 미루다 → ○ 동사구"
-   },
-   {
-    "d": 2,
-    "s": "Mom <u>bought</u> me a new jacket.",
-    "pos": "동사",
-    "x": "~에게 ~을 사 주었다 → ○ 동사 (4형식)"
-   },
-   {
-    "d": 2,
-    "s": "He <u>wasn't doing</u> his homework then.",
-    "pos": "동사",
-    "x": "컵 + 동사 전체를 한 ○"
-   },
-   {
-    "d": 2,
-    "s": "Most students in this school walk <u>to school</u>.",
-    "pos": "부사",
-    "x": "동사 walk를 꾸밈 → &lt; 부사구 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "She looked <u>carefully</u> at the map.",
-    "pos": "부사",
-    "x": "looked를 꾸밈 → 1형식 + &lt; 부사 &gt;"
-   },
-   {
-    "d": 2,
-    "s": "He made me <u>a cake</u>.",
-    "pos": "명사",
-    "x": "me ≠ cake → 4형식 목적어 (명사)"
-   }
-  ]
- }
+ ]
 }

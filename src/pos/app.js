@@ -1,8 +1,8 @@
 // 🔤 영문법 기초 · 언어의 이해 고 — Chapter 1 품사 · Chapter 2 문장 성분 학습 앱 (고등)
 //  문항은 모두 학습지(교사용 정답본) 내용 — 학습지 순서 그대로:
 //  1단계 8품사(1-1 · 연습①) → 2단계 청크와 구 · 절(1-2 · 1-3 · 1-4) → 3단계 5품사 청크독해(1-2 시범 · 연습②)
-//  → 4단계 관사 → 5단계 동사 · 빈 컵 영작 → 6단계 문장 성분 → 7단계 문장의 5형식 (Ch3)
-//  게임 9판(🥁 드럼 3 · 🎯 사격 2 · 🏰 타워 2 · 🏎️ 카트 2)이 배운 내용 바로 뒤에
+//  → 4단계 관사 → 5단계 동사 · 빈 컵 영작 → 6단계 문장 성분 → 7단계 문장의 5형식 (Ch3) → 8단계 고등 직독직해 (Ch4) · 학습지 핵심 100문제
+//  게임 7판(🥁 드럼 3 · 🎯 사격 2 · 🏎️ 카트 2)이 배운 내용 바로 뒤에
 //  ?mode=game = 게임만 · ?mode=quiz = 퀴즈만 (둘 다 체험용 · 기록 안 함)
 import chars from '../../data/characters.json';
 import { playDrumLesson } from '../games/drum.js';
@@ -37,26 +37,26 @@ const words = (it) => it.ch.flatMap(([, t]) => t.split(' '));
 const secOf = (it) => ({ pick: 25, mc: 40, grid: it.rows?.length > 2 ? 50 : 40 }[it.t] || (it.t === 'multi' ? 15 + it.rows.length * (it.short ? 8 : 12) : it.t === 'split' ? 40 + words(it).length * 3 : 40 + it.ch.length * 15));
 const PRIZE = {
   total: '🏆 <b>총점 1~3위</b> 특별 상품!',
-  games: '🥁 <b>드럼 합계</b> · 🏎️ <b>카트 합계</b> · 🏰 <b>타워</b> 각각 <b>1~5위</b> 초코파이 · 오예스!',
+  games: '🥁 <b>드럼 합계</b> · 🏎️ <b>카트 합계</b> 각각 <b>1~5위</b> 초코파이 · 오예스!',
   perfect: `💯 <b>${N_ITEMS}문제를 하나도 안 틀리면</b> 초코파이 + 오예스 + 오예스 쿠키앤크림 <b>3종 세트!</b>`,
 };
-// 🎮 게임 9판 — 배운 내용 바로 뒤에 (드럼 3 · 사격 2 · 타워 2 · 카트 2)
+// 🎮 게임 7판 — 배운 내용 바로 뒤에 (드럼 3 · 사격 2 · 카트 2)
 const GAMES = MODE === 'quiz' ? [] : [
-  { at: STAGE_AT[0] + 14, kind: 'drum', round: 1, song: 1, about: '8품사 표 · 연습① 단어' }, // 1-1 · 연습① A 뒤
+  { at: STAGE_AT[0] + 9, kind: 'drum', round: 1, song: 1, about: '8품사 표 · 연습① 단어' }, // 1-1 · 연습① A 뒤
   { at: STAGE_AT[1], kind: 'shoot', round: 1, about: '8품사 단어' }, // 1단계 끝
-  { at: STAGE_AT[2], kind: 'tower', round: 1, about: '문장 속 단어의 품사' }, // 2단계(5품사 청크) 끝
   { at: STAGE_AT[3], kind: 'shoot', round: 2, about: '5품사 청크 (구 · 절)' }, // 3단계(단어 · 구 · 절) 끝
   { at: STAGE_AT[4], kind: 'drum', round: 2, song: 2, about: '관사 a · an · the · X' }, // 4단계(관사) 끝
-  { at: STAGE_AT[5] + 9, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 2-1 · 2-2 뒤
-  { at: STAGE_AT[5] + 18, kind: 'drum', round: 3, song: 'rock', about: '문장 성분 S · V · O · C · M' }, // 연습③ 가운데
-  { at: STAGE_AT[6], kind: 'tower', round: 2, about: '구 · 절 덩어리 · 보어 · 형식' }, // 6단계(문장 성분) 끝
-  { at: STAGE_AT[6] + 8, kind: 'kart', round: 2, about: '연습④ 몇 형식?' }, // 3-1 · 3-2 뒤
+  { at: STAGE_AT[5] + 9, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 2-1 · 2-2 성분 찾기 뒤 (Try 앞)
+  { at: STAGE_AT[5] + 14, kind: 'drum', round: 3, song: 'rock', about: '문장 성분 S · V · O · C · M' }, // 연습③ 가운데
+  { at: STAGE_AT[8], kind: 'kart', round: 2, about: '연습④ 형식 · 연습⑥ 끊어 읽기' }, // 8단계(고등 직독직해) 뒤 마지막 복습
 ];
-const GICON = { drum: '🥁', kart: '🏎️', shoot: '🎯', tower: '🏰' };
-const GNAME = { drum: '품사 드럼', kart: '청크 카트', shoot: '품사 사격장', tower: '품사 타워 디펜스' };
-const GROUNDS = { drum: 3, kart: 2, shoot: 2, tower: 2 };
-const KHOW = ['<b>2-2 Try 뼈대 찾기</b> 8문제', '<b>연습④ 몇 형식?</b> 뼈대 · 형식 찾기 12문제'];
-const planQ = (g) => ({ drum: 5, shoot: 5, tower: 10, kart: (data.kart[g.round - 1] || []).length + 4 }[g.kind]);
+const GICON = { drum: '🥁', kart: '🏎️', shoot: '🎯' };
+const GNAME = { drum: '품사 드럼', kart: '청크 카트', shoot: '품사 사격장' };
+const GROUNDS = { drum: 3, kart: 2, shoot: 2 };
+const KHOW = ['<b>2-2 Try 뼈대 찾기</b> 4문제', '<b>연습④ 몇 형식?</b> 2문제 + <b>연습⑥ 진짜 동사 ○ · 주어 /</b> 3문제'];
+const DRUM_Q = 3;
+const SHOOT_N = (r) => (data.shootRounds[r - 1] || []).length;
+const planQ = (g) => ({ drum: DRUM_Q, shoot: SHOOT_N(g.round), kart: (data.kart[g.round - 1] || []).length + 4 }[g.kind]);
 
 const app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -85,9 +85,9 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 /** 새 판: 문제는 학습지 순서 그대로 · 게임 문제 배치 */
 function newRun(name, char) {
   const items = STAGES.flatMap((st, si) => st.items.map((_, k) => ({ st: si, k })));
-  const drum = data.drumQ.map((list) => shuffle(list.map((_, i) => i)).slice(0, 5));
+  const drum = data.drumQ.map((list) => shuffle(list.map((_, i) => i)).slice(0, DRUM_Q));
   const lanes = shuffle(data.lanes.map((_, i) => i));
-  S = { v: 3, name, char, items, i: 0, score: 0, ok: 0, stOk: STAGES.map(() => 0), streak: 0, best: 0, wrongs: [], drum, lanes: [lanes.slice(0, 4), lanes.slice(4, 8)], games: [], seen: [], startedAt: Date.now(), finished: false };
+  S = { v: 4, name, char, items, i: 0, score: 0, ok: 0, stOk: STAGES.map(() => 0), streak: 0, best: 0, wrongs: [], drum, lanes: [lanes.slice(0, 4), lanes.slice(4, 8)], games: [], seen: [], startedAt: Date.now(), finished: false };
   save();
 }
 
@@ -96,7 +96,7 @@ function newRun(name, char) {
   const bg = document.querySelector('.jg-bg'); if (!bg) return;
   const ids = ['ted', ...chars.players.map((p) => p.id)];
   bg.innerHTML = ids.map((id, k) => `<img src="${charURL(id)}" alt="" style="--x:${(k * 37) % 92}%;--d:${14 + (k % 5) * 3}s;--dl:${-k * 2.3}s;--s:${0.7 + (k % 3) * 0.18}">`).join('')
-    + ['🔤', '🥁', '🏎️', '✂️', '⭐', '🎯', '🏰', '🪑'].map((e, k) => `<i style="--x:${(k * 13 + 5) % 95}%;--d:${10 + k * 2}s;--dl:${-k * 1.7}s">${e}</i>`).join('');
+    + ['🔤', '🥁', '🏎️', '✂️', '⭐', '🎯', '🪑'].map((e, k) => `<i style="--x:${(k * 13 + 5) % 95}%;--d:${10 + k * 2}s;--dl:${-k * 1.7}s">${e}</i>`).join('');
 }());
 
 /* ---------------- 화면: 처음 ---------------- */
@@ -108,7 +108,7 @@ function heroHTML() {
       <p class="sub">${C.hero.sub}</p>
       <div class="hero-plan">
         ${MODE === 'game' ? '' : STAGES.map((st) => `<div><i>${st.icon}</i><b>${esc(st.name)}</b><small>${st.items.length}문제 · ${esc(st.sub)}</small></div>`).join('')}
-        ${MODE === 'quiz' ? '' : `<div><i>🎮</i><b>게임 ${GAMES.length}판</b><small>🥁 드럼 × 3 · 🎯 사격 × 2 · 🏰 타워 × 2 · 🏎️ 카트 × 2 — 배운 내용 바로 뒤에</small></div>`}
+        ${MODE === 'quiz' ? '' : `<div><i>🎮</i><b>게임 ${GAMES.length}판</b><small>🥁 드럼 × 3 · 🎯 사격 × 2 · 🏎️ 카트 × 2 — 배운 내용 바로 뒤에</small></div>`}
       </div>
     </div>`;
 }
@@ -116,7 +116,7 @@ function title() {
   bgm(MUSIC);
   if (MODE) return modeHome();
   const sv = load();
-  const can = sv && !sv.finished && sv.v === 3 && sv.items?.length === N_ITEMS;
+  const can = sv && !sv.finished && sv.v === 4 && sv.items?.length === N_ITEMS;
   app.innerHTML = `${heroHTML()}
     <div class="prize card"><h3>🎁 상품 안내</h3><ul><li>${PRIZE.total}</li><li>${PRIZE.games}</li><li>${PRIZE.perfect}</li></ul></div>
     <div class="btns">
@@ -134,7 +134,7 @@ function title() {
 /** 🎮 게임만 · 📝 퀴즈만 체험 첫 화면 (기록 안 됨) */
 function modeHome() {
   const sv = load();
-  if (!S) S = sv && sv.v === 3 && sv.items?.length === N_ITEMS ? sv : null;
+  if (!S) S = sv && sv.v === 4 && sv.items?.length === N_ITEMS ? sv : null;
   if (!S) newRun('체험', chars.players[0].id);
   setPlayer(S.name);
   const list = MODE === 'game'
@@ -202,8 +202,8 @@ function demoPanel() {
       if (j === 'pass' || j === 'np') {
         const good = j === 'pass';
         const stOk = good ? STAGES.map((st, si) => st.items.length - (si % 3 === 1 ? 1 : 0)) : STAGES.map((st) => Math.round(st.items.length * 0.7));
-        Object.assign(S, { i: N_ITEMS, ok: stOk.reduce((x, y) => x + y, 0), stOk, score: good ? 68000 : 42000, best: 22, wrongs: good ? [{ st: 1, k: 12 }, { st: 4, k: 9 }] : [{ st: 0, k: 6 }, { st: 1, k: 4 }, { st: 2, k: 2 }, { st: 3, k: 1 }], seen: STAGES.map((_, x) => x) });
-        S.games = GAMES.map((g) => { const qN = { drum: 5, kart: (data.kart[g.round - 1] || []).length, shoot: 5, tower: 10 }[g.kind]; return { kind: g.kind, raw: g.kind === 'drum' ? 250000 : 2500, pts: 1, qOk: good ? qN : 3, qN, laneOk: g.kind === 'kart' ? (good ? 4 : 2) : 0 }; });
+        Object.assign(S, { i: N_ITEMS, ok: stOk.reduce((x, y) => x + y, 0), stOk, score: good ? 68000 : 42000, best: 22, wrongs: good ? [{ st: 1, k: 4 }, { st: 4, k: 2 }] : [{ st: 0, k: 5 }, { st: 1, k: 4 }, { st: 2, k: 2 }, { st: 3, k: 1 }], seen: STAGES.map((_, x) => x) });
+        S.games = GAMES.map((g) => { const qN = { drum: DRUM_Q, kart: (data.kart[g.round - 1] || []).length, shoot: SHOOT_N(g.round) }[g.kind]; return { kind: g.kind, raw: g.kind === 'drum' ? 250000 : 2500, pts: 1, qOk: good ? qN : 3, qN, laneOk: g.kind === 'kart' ? (good ? 4 : 2) : 0 }; });
         save(); return result();
       }
       const k = +j; S.i = GAMES[k].at; S.seen = STAGES.map((_, x) => x).filter((x) => STAGE_AT[x] < S.i);
@@ -232,11 +232,11 @@ function guide() {
   app.innerHTML = `<div class="card guide"><h2>📋 이렇게 진행돼요 <small>학습지 순서 그대로!</small></h2>
     <ol class="steps">
       ${STAGES.map((st, si) => `<li><b>${st.icon} ${esc(st.name)} ${st.items.length}문제</b> — ${esc(st.sub)}${after(si) ? `<br><small>🎮 ${after(si)}</small>` : ''}</li>`).join('')}
-      <li><b>🏆 마지막</b> — 게임 속 퀴즈까지 합친 정답률 <em>${PASS_CUT}% 이상이면 PASS!</em> · 총점 · 드럼 · 카트 · 사격 · 타워 순위</li>
+      <li><b>🏆 마지막</b> — 게임 속 퀴즈까지 합친 정답률 <em>${PASS_CUT}% 이상이면 PASS!</em> · 총점 · 드럼 · 카트 · 사격 순위</li>
     </ol>
     <div class="score-rule"><b>배점</b> (★ 기본 / ★★ 중 / 🔥 고난도)<br>
       🔤 품사 100~200 · 🧠 개념 · 🧩 품사+단위 150~300 · ⚡ 연속 풀기 200~300 (맞힌 만큼)<br>✂️ 청크 나누기 300~500 · ✍️ 영작 400~600 (맞힌 청크만큼)<br>
-      🥁 드럼 퀴즈 500 · 🏎️ 카트 퀴즈 400 · 레인 200 · 🎯 라운드 통과 · 🏰 타워 문장 150 · 연속 정답 보너스</div>
+      🥁 드럼 퀴즈 500 · 🏎️ 카트 퀴즈 400 · 레인 200 · 🎯 라운드 통과 · 연속 정답 보너스</div>
     ${LEGEND}
     <div class="prize"><h3>🎁 상품</h3><ul><li>${PRIZE.total}</li><li>${PRIZE.games}</li><li>${PRIZE.perfect}</li></ul></div>
     <button class="primary big" id="go">🚀 출발!</button></div>`;
@@ -264,6 +264,7 @@ const TIPS = [
   '<ul><li>be동사 = 멈춰 있는 말 · 일반동사 = 움직이는 말</li><li>빈 컵(be · 조동사 · 완료 have · 진행 be)은 의문문이면 앞으로 쏙, not 퐁당 · 일반동사는 do · does · did</li><li>✍️ 영작: <b>노란 힌트</b> = 학습지 ( ) 안의 단어 (알맞은 형태로!)</li></ul>',
   '<ul><li>품사 = 신분 · 성분 = 자리 — 동사(V) → 주어(S) → O 또는 C → 나머지 M</li><li>"=" 가 되면 보어(C) · 누구를 · 무엇을이면 목적어(O)</li><li>보어 자리엔 명사 · 형용사만 — 부사 ✕</li></ul>',
   '<ul><li>수식어 ( ) &lt; &gt; 를 걷어내면 뼈대는 딱 다섯 가지 — S V · S V C · S V O · S V O O · S V O C</li><li>2형식 동사 + 형용사 · 4형식 → 3형식 to / for / of · 5형식 보어 모양은 동사가 정한다</li><li>⚠️ 목적어 뒤 for · to + 명사 = 수식어 → 3형식!</li></ul>',
+  '<ul><li>📖 고등 모드 3단계: ① 진짜 동사 ○ → ② 그 앞이 주어 / → ③ 뒤꾸밈 ( ) · 부사 &lt; &gt;</li><li>to V · V-ing · p.p. 는 <b>가짜 동사</b> — 시제를 가진 동사만 진짜</li><li>주어가 길어지는 4가지: 뒤 꾸밈 · 동명사 · to부정사 · 명사절 · 가주어 It</li></ul>',
 ];
 function stageIntro(st) {
   const T = STAGES[st];
@@ -408,8 +409,6 @@ function gameGate(k) {
       <ul><li>⏱ 라운드당 <b>25초</b> · 5라운드</li><li>✅ 맞힌 수 − 틀린 수 <b>5개 이상</b>이면 라운드 통과</li><li>⚠️ however(부사) · despite(전치사) 같은 함정 과녁!</li></ul>`
       : `<p><b>2판 · 5품사 청크 사격</b> — 단어가 아니라 <b>덩어리(구 · 절)</b>!<br>${data.shootRounds[1].map((R) => R.target).join(' → ')}</p>
       <ul><li>⏱ 라운드당 <b>25초</b> · 5라운드</li><li>( ) 안 말은 꾸밈을 받는 명사 — ( ) 뒤 덩어리는 형용사구 · 형용사절</li><li>✅ 맞힌 수 − 틀린 수 <b>5개 이상</b>이면 라운드 통과</li></ul>`,
-    tower: `<p>🎲 주사위를 손으로 휙 던지고 → 가운데 크게 나온 <b>학습지 문장</b>의 밑줄 품사를 맞히면 → 그 품사 <b>타워</b>를 세워 성을 지켜요!</p>
-      <ul><li>틀리면 <b>5초</b> 동안 아무것도 못 하고 해설이 나와요 (몬스터는 계속 와요)</li><li>같은 단어라도 자리에 따라 품사가 달라요 — hard · light · turn</li><li>웨이브 8개 · 약 3분 · 맞힌 문장마다 총점 <b>+150</b></li></ul>`,
   }[g.kind];
   const done = MODE === 'game' ? '<button class="ghost big" id="gb">◀ 게임 목록</button>' : '';
   app.innerHTML = `${MODE === 'game' ? '' : topHTML()}<div class="card gate ${g.kind}">
@@ -418,21 +417,9 @@ function gameGate(k) {
     <h2>${GNAME[g.kind]} ${g.round}/${GROUNDS[g.kind]}</h2>
     ${info}
     ${g.kind === 'shoot' || !REC ? '' : `<div class="prize small">${PRIZE.games}</div>`}
-    <button class="primary big" id="gp">${{ drum: '🥁 연주 시작!', kart: '🏁 레이스 시작!', shoot: '🎯 사격 시작!', tower: '🏰 성 지키러 가기!' }[g.kind]}</button>${done}</div>`;
+    <button class="primary big" id="gp">${{ drum: '🥁 연주 시작!', kart: '🏁 레이스 시작!', shoot: '🎯 사격 시작!' }[g.kind]}</button>${done}</div>`;
   app.querySelector('#gp').onclick = () => playGame(k);
   const gb = app.querySelector('#gb'); if (gb) gb.onclick = modeHome;
-}
-
-/** 🏰 아케이드 품사 타워 디펜스 (최신본) — 학습지 문장으로 · 고등 기호(명사 밑줄 · 동사 ○) */
-async function playTower(round = 1) {
-  const [{ play }] = await Promise.all([import('../arcade/tower/index.js'), import('../arcade/arcade.css'), import('../arcade/common/music.js')]);
-  document.body.classList.add('arc');
-  app.innerHTML = '';
-  const why = { 명사: '이름 · 주어 · 목적어 · 보어 자리 → 명사 (밑줄)', 동사: '주어 뒤 "~하다 · ~이다" → ○ 동사', 형용사: '명사를 꾸미거나 보어 자리 → ( 형용사 )', 부사: '동사 · 형용사 · 문장을 꾸밈 → < 부사 >', 접속사: '말과 말 · 절과 절을 이어 줌 → △ 접속사' };
-  let r;
-  try { r = await play({ root: app, profile: { level: 2 }, lesson: { data: round === 2 ? data.tower2 : data.tower, marks: { N: '＿', V: '○', A: '( )', D: '&lt; &gt;', C: '△' }, why } }); } finally { document.body.classList.remove('arc'); }
-  if (r === 'again') return playTower(round);
-  return r;
 }
 
 async function playGame(k) {
@@ -454,9 +441,6 @@ async function playGame(k) {
     const lanes = S.lanes[g.round - 1].map((i) => { const L = data.lanes[i]; return { ...L, labels: shuffle(L.labels.slice()) }; });
     r = await playKartLesson({ charId: S.char, name: S.name, round: g.round, rounds: 2, quizzes, lanes, quizSec: GAME_Q_SEC, prizeNote: '카트 합계 1~5위 초코파이 · 오예스!', title: '🏎️ 청크 카트', qName: g.round === 1 ? '뼈대' : '형식',
       quizHow: KHOW[g.round - 1], laneHow: '품사' });
-  } else if (g.kind === 'tower') {
-    r = await playTower(g.round);
-    if (!r.quit) r = { score: r.score, qOk: r.correct, qN: r.total, qPts: r.correct * 150, win: r.win, kills: r.kills, hearts: r.hearts };
   } else {
     r = await playShootPos({ list: data.shootRounds[g.round - 1], bank: data.shootBank, round: g.round, rounds: 2, title: g.round === 1 ? '🎯 품사 사격장' : '🎯 5품사 청크 사격장', need: 5 });
   }
@@ -470,13 +454,13 @@ async function playGame(k) {
   }
   const raw = Math.round(r.score || 0);
   const qOk = r.qOk || 0; const laneOk = r.laneOk || 0;
-  const pts = g.kind === 'drum' ? Math.round(raw / 100) + (r.qPts ?? qOk * 500) : g.kind === 'kart' ? raw + (r.qPts ?? qOk * 400) + laneOk * 200 : g.kind === 'tower' ? raw + r.qPts : Math.round(raw / 2) + qOk * 300;
+  const pts = g.kind === 'drum' ? Math.round(raw / 100) + (r.qPts ?? qOk * 500) : g.kind === 'kart' ? raw + (r.qPts ?? qOk * 400) + laneOk * 200 : Math.round(raw / 2) + qOk * 300;
   const qN = r.qN ?? 5;
   S.games[k] = { kind: g.kind, raw, pts, qOk, qN, laneOk, place: r.place };
   S.score += pts; save();
   reportStep(k);
-  const head = { drum: `학습지 퀴즈 ${qOk}/${qN} 정답!`, kart: `${g.round === 1 ? '뼈대' : '형식'} 퀴즈 ${qOk}/${qN} · 레인 ${laneOk}/${r.laneN || 4}`, shoot: `라운드 통과 ${qOk}/${qN}`, tower: `${r.win ? '🏰 성을 지켰다!' : '성이 무너졌어요…'} 문장 ${qOk}/${qN}` }[g.kind];
-  const sub = { drum: `드럼 점수 ${raw.toLocaleString()}`, kart: `${r.place || '-'}등 골인 · 카트 점수 ${raw.toLocaleString()}`, shoot: `사격 점수 ${raw.toLocaleString()}`, tower: `타워 점수 ${raw.toLocaleString()} · 물리친 몬스터 ${r.kills} · 남은 하트 ${r.hearts}` }[g.kind];
+  const head = { drum: `학습지 퀴즈 ${qOk}/${qN} 정답!`, kart: `${g.round === 1 ? '뼈대' : '형식'} 퀴즈 ${qOk}/${qN} · 레인 ${laneOk}/${r.laneN || 4}`, shoot: `라운드 통과 ${qOk}/${qN}` }[g.kind];
+  const sub = { drum: `드럼 점수 ${raw.toLocaleString()}`, kart: `${r.place || '-'}등 골인 · 카트 점수 ${raw.toLocaleString()}`, shoot: `사격 점수 ${raw.toLocaleString()}` }[g.kind];
   const nextLabel = MODE === 'game' ? '◀ 게임 목록' : S.i >= N_ITEMS ? '🏆 결과 보기 ▶' : STAGE_AT.includes(S.i) ? `${STAGES[stageOf(S.i)].icon} ${stageOf(S.i) + 1}단계로 ▶` : `${STAGES[stageOf(S.i)].icon} ${S.i + 1}번 문제로 ▶`;
   app.innerHTML = `${MODE === 'game' ? '' : topHTML()}<div class="card gate done"><div class="g-ico">${GICON[g.kind]}</div>
     <h2>${head}</h2><p>${sub}</p>
@@ -503,7 +487,7 @@ function stats() {
   const gN = GAMES.reduce((a, g, k) => a + (S.games[k] ? (S.games[k].qN || 0) + (g.kind === 'kart' ? 4 : 0) : planQ(g)), 0);
   const ok = S.ok + gOk; const N = N_ITEMS + gN;
   const acc = Math.round((ok / N) * 100);
-  return { drum: sum('drum'), kart: sum('kart'), shoot: sum('shoot'), tower: sum('tower'), dq: sum('drum', 'qOk'), kq: sum('kart', 'qOk'), lane: sum('kart', 'laneOk'), sh: sum('shoot', 'qOk'), tq: sum('tower', 'qOk'), tN: sum('tower', 'qN'), ok, N, acc, pass: acc >= PASS_CUT };
+  return { drum: sum('drum'), kart: sum('kart'), shoot: sum('shoot'), dq: sum('drum', 'qOk'), kq: sum('kart', 'qOk'), lane: sum('kart', 'laneOk'), sh: sum('shoot', 'qOk'), ok, N, acc, pass: acc >= PASS_CUT };
 }
 
 function retryShow(acc) {
@@ -538,10 +522,9 @@ async function result() {
     ${perfect ? `<div class="perfect">💯 ${N_ITEMS}문제 전부 정답!<br><small>초코파이 + 오예스 + 오예스 쿠키앤크림 3종 세트 대상!</small></div>` : ''}
     <div class="bd">
       ${STAGES.map((st, si) => `<div><i>${st.icon}</i><b>${S.stOk[si]}/${st.items.length}</b><small>${esc(st.name)}</small></div>`).join('')}
-      ${quizOnly ? '' : `<div><i>🥁</i><b>${T.dq}/15</b><small>드럼 퀴즈 · ${T.drum.toLocaleString()}</small></div>
+      ${quizOnly ? '' : `<div><i>🥁</i><b>${T.dq}/${DRUM_Q * 3}</b><small>드럼 퀴즈 · ${T.drum.toLocaleString()}</small></div>
       <div><i>🏎️</i><b>${T.kq}/${data.kart.reduce((a, x) => a + x.length, 0)}</b><small>카트 퀴즈 · 레인 ${T.lane}/8</small></div>
-      <div><i>🎯</i><b>${T.sh}/10</b><small>사격 라운드 · ${T.shoot.toLocaleString()}</small></div>
-      <div><i>🏰</i><b>${T.tq}/${T.tN || '-'}</b><small>타워 문장 · ${T.tower.toLocaleString()}</small></div>`}
+      <div><i>🎯</i><b>${T.sh}/${SHOOT_N(1) + SHOOT_N(2)}</b><small>사격 라운드 · ${T.shoot.toLocaleString()}</small></div>`}
     </div>
     <p class="muted">문제 점수 ${(S.itemPts || 0).toLocaleString()} · 최고 ${S.best}연속${quizOnly ? '' : ` · 카트 합계 ${T.kart.toLocaleString()}`}</p>
     ${MODE ? '<p class="muted">체험 모드라서 순위표 · 시트에 기록하지 않았어요.</p>' : '<div id="rk"><p class="rk-wait">🏆 순위 계산 중… (구글 시트에 기록하는 중)</p></div>'}
@@ -553,20 +536,20 @@ async function result() {
   if (first) {
     if (T.pass) { callout('legend', `PASS! ${T.acc}%`); setTimeout(() => crewDance(`🎉 ${S.name} PASS! 응원단 출동!`), 900); } else setTimeout(() => retryShow(T.acc), 600);
     if (config.rankApi && REC) {
-      const row = { tab: C.tab, name: S.name, total: S.score, wordOk: S.ok, wordN: N_ITEMS, wordAcc: Math.round((S.ok / N_ITEMS) * 100), mcOk: `${S.stOk[0]} · ${S.stOk[1]}`, typeOk: S.stOk.slice(2).join(' · '), gramOk: T.dq, gramN: 15,
-        sentOk: `카트 ${T.kq} · 레인 ${T.lane}/8 · 사격 ${T.sh}/10 · 타워 ${T.tq}/${T.tN}`, sentN: data.kart.reduce((a, x) => a + x.length, 0), drum: T.drum, kart: T.kart, best: S.best,
-        wrongs: `${T.pass ? 'PASS' : 'NOT PASS'} ${T.acc}% · 사격 ${T.shoot} · 타워 ${T.tower} · ${wrongs.map((w) => wrongLabel(w).slice(0, 40)).join(' | ')}`, minutes: Math.round((Date.now() - S.startedAt) / 60000) };
+      const row = { tab: C.tab, name: S.name, total: S.score, wordOk: S.ok, wordN: N_ITEMS, wordAcc: Math.round((S.ok / N_ITEMS) * 100), mcOk: `${S.stOk[0]} · ${S.stOk[1]}`, typeOk: S.stOk.slice(2).join(' · '), gramOk: T.dq, gramN: DRUM_Q * 3,
+        sentOk: `카트 ${T.kq} · 레인 ${T.lane}/8 · 사격 ${T.sh}/${SHOOT_N(1) + SHOOT_N(2)}`, sentN: data.kart.reduce((a, x) => a + x.length, 0), drum: T.drum, kart: T.kart, best: S.best,
+        wrongs: `${T.pass ? 'PASS' : 'NOT PASS'} ${T.acc}% · 사격 ${T.shoot} · ${wrongs.map((w) => wrongLabel(w).slice(0, 40)).join(' | ')}`, minutes: Math.round((Date.now() - S.startedAt) / 60000) };
       callApi('reportLesson', [row]).then(() => flushPending()).catch(() => queueSend('reportLesson', [row]));
     }
   }
   if (MODE) return;
   const send = first && REC ? (id, v) => submitScore(id, v, S.name) : (id) => getRanking(id, S.name);
-  const ids = ['total', 'drum', 'kart', 'shoot', 'tower'];
-  const vals = [S.score, T.drum, T.kart, T.shoot, T.tower];
+  const ids = ['total', 'drum', 'kart', 'shoot'];
+  const vals = [S.score, T.drum, T.kart, T.shoot];
   const R = await Promise.all(ids.map((x, k) => send(`${ID}-${x}`, vals[k]))).catch(() => null);
   const el = app.querySelector('#rk'); if (!el) return;
   if (!R) { el.innerHTML = '<p class="muted">순위를 불러오지 못했어요. 인터넷 연결 후 「지난 결과 · 순위 보기」로 다시 확인해요.</p>'; return; }
-  el.innerHTML = `<div class="myrank">${['총점', '🥁 드럼', '🏎️ 카트', '🎯 사격', '🏰 타워'].map((t, k) => `<div><small>${t}</small><b>${R[k].myRank || '-'}위</b><em>${R[k].count}명 중</em></div>`).join('')}</div>`
+  el.innerHTML = `<div class="myrank">${['총점', '🥁 드럼', '🏎️ 카트', '🎯 사격'].map((t, k) => `<div><small>${t}</small><b>${R[k].myRank || '-'}위</b><em>${R[k].count}명 중</em></div>`).join('')}</div>`
     + ids.map((x, k) => rankTableHTML(`${ID}-${x}`, R[k], S.name)).join('');
 }
 
