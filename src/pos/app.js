@@ -41,22 +41,23 @@ const PRIZE = {
   perfect: `💯 <b>${N_ITEMS}문제를 하나도 안 틀리면</b> 초코파이 + 오예스 + 오예스 쿠키앤크림 <b>3종 세트!</b>`,
 };
 // 🎮 게임 9판 — 배운 내용 바로 뒤에 (드럼 3 · 사격 2 · 타워 2 · 카트 2)
+//   🥁 드럼 = 문장 연주: 문장의 청크가 앞에서부터 한 박씩 → 품사 · 성분 북 (3곡은 문장 끝 금색 '몇 형식?')
 const GAMES = MODE === 'quiz' ? [] : [
-  { at: STAGE_AT[0] + 14, kind: 'drum', round: 1, song: 1, about: '8품사 표 · 연습① 단어' }, // 1-1 · 연습① A 뒤
-  { at: STAGE_AT[1], kind: 'shoot', round: 1, about: '8품사 단어' }, // 1단계 끝
-  { at: STAGE_AT[2], kind: 'tower', round: 1, about: '문장 속 단어의 품사' }, // 2단계(5품사 청크) 끝
-  { at: STAGE_AT[3], kind: 'shoot', round: 2, about: '5품사 청크 (구 · 절)' }, // 3단계(단어 · 구 · 절) 끝
-  { at: STAGE_AT[4], kind: 'drum', round: 2, song: 2, about: '관사 a · an · the · X' }, // 4단계(관사) 끝
+  { at: STAGE_AT[0] + 14, kind: 'shoot', round: 1, about: '8품사 단어' }, // 1-1 · 연습① A 뒤
+  { at: STAGE_AT[1], kind: 'tower', round: 1, about: '자리가 품사를 정한다' }, // 1단계(품사) 끝
+  { at: STAGE_AT[2], kind: 'drum', round: 1, song: 1, about: '5품사 청크 연주 (연습② 문장)' }, // 2단계(5품사 청크) 끝
+  { at: STAGE_AT[3], kind: 'drum', round: 2, song: 2, about: '구 · 절 청크 연주' }, // 3단계(단어 · 구 · 절) 끝
+  { at: STAGE_AT[4], kind: 'shoot', round: 2, about: '5품사 청크 (구 · 절)' }, // 4단계(관사) 끝 — 구 · 절 복습
   { at: STAGE_AT[5] + 9, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 2-1 · 2-2 뒤
-  { at: STAGE_AT[5] + 18, kind: 'drum', round: 3, song: 'rock', about: '문장 성분 S · V · O · C · M' }, // 연습③ 가운데
   { at: STAGE_AT[6], kind: 'tower', round: 2, about: '구 · 절 덩어리 · 보어 · 형식' }, // 6단계(문장 성분) 끝
-  { at: STAGE_AT[6] + 8, kind: 'kart', round: 2, about: '연습④ 몇 형식?' }, // 3-1 · 3-2 뒤
+  { at: STAGE_AT[6] + 8, kind: 'drum', round: 3, song: 'rock', about: '문장 성분 + 형식 리듬' }, // 3-1 · 3-2 뒤
+  { at: STAGE_AT[7], kind: 'kart', round: 2, about: '연습④ 몇 형식?' }, // 7단계(5형식) 끝
 ];
 const GICON = { drum: '🥁', kart: '🏎️', shoot: '🎯', tower: '🏰' };
 const GNAME = { drum: '품사 드럼', kart: '청크 카트', shoot: '품사 사격장', tower: '품사 타워 디펜스' };
 const GROUNDS = { drum: 3, kart: 2, shoot: 2, tower: 2 };
 const KHOW = ['<b>2-2 Try 뼈대 찾기</b> 8문제', '<b>연습④ 몇 형식?</b> 뼈대 · 형식 찾기 12문제'];
-const planQ = (g) => ({ drum: 5, shoot: 5, tower: 10, kart: (data.kart[g.round - 1] || []).length + 4 }[g.kind]);
+const planQ = (g) => ({ drum: 3, shoot: 5, tower: 10, kart: (data.kart[g.round - 1] || []).length + 4 }[g.kind]);
 
 const app = document.getElementById('app');
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -85,7 +86,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 /** 새 판: 문제는 학습지 순서 그대로 · 게임 문제 배치 */
 function newRun(name, char) {
   const items = STAGES.flatMap((st, si) => st.items.map((_, k) => ({ st: si, k })));
-  const drum = data.drumQ.map((list) => shuffle(list.map((_, i) => i)).slice(0, 5));
+  const drum = data.drumQ.map((list) => shuffle(list.map((_, i) => i)).slice(0, 3));
   const lanes = shuffle(data.lanes.map((_, i) => i));
   S = { v: 3, name, char, items, i: 0, score: 0, ok: 0, stOk: STAGES.map(() => 0), streak: 0, best: 0, wrongs: [], drum, lanes: [lanes.slice(0, 4), lanes.slice(4, 8)], games: [], seen: [], startedAt: Date.now(), finished: false };
   save();
@@ -203,7 +204,7 @@ function demoPanel() {
         const good = j === 'pass';
         const stOk = good ? STAGES.map((st, si) => st.items.length - (si % 3 === 1 ? 1 : 0)) : STAGES.map((st) => Math.round(st.items.length * 0.7));
         Object.assign(S, { i: N_ITEMS, ok: stOk.reduce((x, y) => x + y, 0), stOk, score: good ? 68000 : 42000, best: 22, wrongs: good ? [{ st: 1, k: 12 }, { st: 4, k: 9 }] : [{ st: 0, k: 6 }, { st: 1, k: 4 }, { st: 2, k: 2 }, { st: 3, k: 1 }], seen: STAGES.map((_, x) => x) });
-        S.games = GAMES.map((g) => { const qN = { drum: 5, kart: (data.kart[g.round - 1] || []).length, shoot: 5, tower: 10 }[g.kind]; return { kind: g.kind, raw: g.kind === 'drum' ? 250000 : 2500, pts: 1, qOk: good ? qN : 3, qN, laneOk: g.kind === 'kart' ? (good ? 4 : 2) : 0 }; });
+        S.games = GAMES.map((g) => { const qN = { drum: 3, kart: (data.kart[g.round - 1] || []).length, shoot: 5, tower: 10 }[g.kind]; return { kind: g.kind, raw: g.kind === 'drum' ? 30000 : 2500, pts: 1, qOk: good ? qN : 3, qN, laneOk: g.kind === 'kart' ? (good ? 4 : 2) : 0 }; });
         save(); return result();
       }
       const k = +j; S.i = GAMES[k].at; S.seen = STAGES.map((_, x) => x).filter((x) => STAGE_AT[x] < S.i);
@@ -400,8 +401,8 @@ function grade(it, q, ok, frac, base, late) {
 function gameGate(k) {
   const g = GAMES[k];
   const info = {
-    drum: `<p>떨어지는 <b>영어 · 한글 단어</b>(모두 학습지 단어)를 박자에 맞춰 그 <b>품사 버튼</b>으로 쿵! — 맞히면 노트가 <b>품사 이름</b>으로 바뀌어요<br>중간 퀴즈 5번 — <b>${esc(g.about)}</b></p>
-      <ul><li>⏱ 한 문제 <b>1분</b> (푸는 동안 연주는 잠깐 멈춤)</li><li>⭕ 정답이면 <b>🥁 드럼 솔로 + 관객 환호</b></li><li>퀴즈 정답 1개마다 총점 <b>+500</b></li></ul>`,
+    drum: `<p>🎼 <b>문장을 연주해요!</b> 위에 학습지 문장이 나오고, 그 문장의 <b>청크가 앞에서부터 한 박씩</b> 떨어져요 — ${g.round === 3 ? '<b>주어 · 동사 · 목적어 · 보어 · 수식어</b> 북으로 쿵! 문장 끝 <b>금색 \'몇 형식?\'</b>이 오면 북이 <b>1~5형식</b>으로 바뀌어요' : '그 청크의 <b>품사</b> 북으로 쿵!'}</p>
+      <ul><li>👀 첫 문장은 드러머 <b>시범 연주</b> → 다음 문장부터 내 차례</li><li>🎨 힌트가 점점 사라져요: 1단계 제 북 칸으로 → 2단계 가운데 + 색 → 3단계 가운데 · 색 없음</li><li>➡ 맞히면 <b>꾸밈 화살표</b>${g.round === 3 ? '' : ' · 접속사 · 부사절은 문장이 <b>✂ 두 절로</b>'} · 다 맞히면 <b>✨ 문장 완성 + 우리말 뜻</b></li><li>🔁 끝나면 <b>틀린 문장만 앙코르</b>로 한 번 더 · 중간 퀴즈 3번 (1분 · 정답 +500)</li></ul>`,
     kart: `<p>6명 레이스! 퀴즈 존 <b>${(data.kart[g.round - 1] || []).length}곳</b>에서 ${KHOW[g.round - 1]}<br><b>품사 레인 4번</b>에서는 위에 나온 단어의 품사 레인으로 달려요</p>
       <ul><li>✍️ 퀴즈 존 한 문제 <b>1분</b></li><li>🛣 품사 레인 정답 → 부스터 + 게이지 50%</li><li>퀴즈 · 레인 정답마다 총점 <b>+400 / +200</b></li></ul>`,
     shoot: g.round === 1 ? `<p><b>1판 · 품사 사격</b> — 라운드마다 지시된 <b>품사</b>가 적힌 과녁만 탕!<br>${data.shootRounds[0].map((R) => R.target).join(' → ')}</p>
@@ -440,12 +441,14 @@ async function playGame(k) {
   unlockAudio(); syncMute(); bgmStop(); setPlayer(S.name);
   let r;
   if (g.kind === 'drum') {
-    const quizzes = S.drum[g.round - 1].map((i) => {
+    const quizzes = S.drum[g.round - 1].slice(0, 3).map((i) => {
       const q = data.drumQ[g.round - 1][i];
       return { tag: `${esc(g.about)} · 500점`, pts: 500, sentHTML: q.s, ask: q.q, opts: q.o.map((l, n) => ({ v: String(n), label: l })), ans: String(q.a), ansLabel: q.o[q.a], explain: q.x };
     });
-    r = await playDrumLesson({ song: g.song, round: g.round, rounds: 3, quizzes, quizSec: GAME_Q_SEC, words: data.drumWords, prizeNote: '드럼 합계 1~5위 초코파이 · 오예스!', gramLabel: g.about, title: '🥁 품사 드럼', quizLabel: '학습지',
-      noteHow: '<span class="hk c">🔤 영어 · 한글 단어 노트</span> 맞히면 <b>품사 이름</b>으로 바뀌어요!' });
+    const sent = data.drumSent[g.round - 1];
+    r = await playDrumLesson({ song: g.song, round: g.round, rounds: 3, quizzes, quizSec: GAME_Q_SEC, sent, prizeNote: '드럼 합계 1~5위 초코파이 · 오예스!', gramLabel: g.round === 1 ? '1-2 청크 기호' : g.round === 2 ? '전명구 · to부정사 덩어리' : '형식을 정하는 동사', title: g.round === 3 ? '🥁 성분 드럼' : '🥁 품사 드럼', quizLabel: '학습지',
+      noteHow: sent.mode === 'role' ? '<span class="hk c">🎼 문장을 연주해요</span> 청크가 앞에서부터 한 박씩 → <b>주어 · 동사 · 목적어 · 보어 · 수식어</b> 북! 문장 끝 <b>금색 노트</b>엔 북이 <b>1~5형식</b>으로 바뀌어요'
+        : '<span class="hk c">🎼 문장을 연주해요</span> 청크가 앞에서부터 한 박씩 → 그 <b>품사</b> 북! 칠수록 위 문장에 색이 칠해지고 꾸밈 화살표가 휙' });
   } else if (g.kind === 'kart') {
     const quizzes = data.kart[g.round - 1].map((q) => {
       const order = shuffle(q.o.map((_, j) => j));
@@ -470,7 +473,7 @@ async function playGame(k) {
   }
   const raw = Math.round(r.score || 0);
   const qOk = r.qOk || 0; const laneOk = r.laneOk || 0;
-  const pts = g.kind === 'drum' ? Math.round(raw / 100) + (r.qPts ?? qOk * 500) : g.kind === 'kart' ? raw + (r.qPts ?? qOk * 400) + laneOk * 200 : g.kind === 'tower' ? raw + r.qPts : Math.round(raw / 2) + qOk * 300;
+  const pts = g.kind === 'drum' ? Math.round(raw / 20) + (r.qPts ?? qOk * 500) : g.kind === 'kart' ? raw + (r.qPts ?? qOk * 400) + laneOk * 200 : g.kind === 'tower' ? raw + r.qPts : Math.round(raw / 2) + qOk * 300;
   const qN = r.qN ?? 5;
   S.games[k] = { kind: g.kind, raw, pts, qOk, qN, laneOk, place: r.place };
   S.score += pts; save();
@@ -553,7 +556,7 @@ async function result() {
   if (first) {
     if (T.pass) { callout('legend', `PASS! ${T.acc}%`); setTimeout(() => crewDance(`🎉 ${S.name} PASS! 응원단 출동!`), 900); } else setTimeout(() => retryShow(T.acc), 600);
     if (config.rankApi && REC) {
-      const row = { tab: C.tab, name: S.name, total: S.score, wordOk: S.ok, wordN: N_ITEMS, wordAcc: Math.round((S.ok / N_ITEMS) * 100), mcOk: `${S.stOk[0]} · ${S.stOk[1]}`, typeOk: S.stOk.slice(2).join(' · '), gramOk: T.dq, gramN: 15,
+      const row = { tab: C.tab, name: S.name, total: S.score, wordOk: S.ok, wordN: N_ITEMS, wordAcc: Math.round((S.ok / N_ITEMS) * 100), mcOk: `${S.stOk[0]} · ${S.stOk[1]}`, typeOk: S.stOk.slice(2).join(' · '), gramOk: T.dq, gramN: 9,
         sentOk: `카트 ${T.kq} · 레인 ${T.lane}/8 · 사격 ${T.sh}/10 · 타워 ${T.tq}/${T.tN}`, sentN: data.kart.reduce((a, x) => a + x.length, 0), drum: T.drum, kart: T.kart, best: S.best,
         wrongs: `${T.pass ? 'PASS' : 'NOT PASS'} ${T.acc}% · 사격 ${T.shoot} · 타워 ${T.tower} · ${wrongs.map((w) => wrongLabel(w).slice(0, 40)).join(' | ')}`, minutes: Math.round((Date.now() - S.startedAt) / 60000) };
       callApi('reportLesson', [row]).then(() => flushPending()).catch(() => queueSend('reportLesson', [row]));

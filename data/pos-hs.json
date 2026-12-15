@@ -4251,230 +4251,218 @@
  "drumQ": [
   [
    {
-    "s": "관사 a · an · the",
-    "q": "8품사에서 관사는?",
+    "s": "My best friend / moved &lt;to Busan&gt;.",
+    "q": "5품사 청크독해에서 <b>가장 먼저</b> 찾는 것은?",
     "o": [
-     "명사",
-     "형용사",
-     "부사",
-     "대명사"
+     "주어",
+     "목적어",
+     "접속사 △",
+     "동사 ○"
     ],
-    "a": 1,
-    "x": "명사 앞의 가장 작은 꾸밈말 → <b>형용사</b>"
+    "a": 3,
+    "x": "동사 ○ 먼저 — 그 앞 덩어리(주어) 뒤에 /"
    },
    {
-    "s": "<u>however</u> · therefore · nevertheless",
-    "q": "밑줄 친 단어의 품사는?",
+    "s": "my older brother's new laptop",
+    "q": "명사 앞 꾸밈말은 어떻게 표시?",
     "o": [
-     "접속사",
-     "부사",
-     "전치사",
-     "형용사"
-    ],
-    "a": 1,
-    "x": "뜻은 접속사 같지만 <b>부사</b> — 혼자서 두 문장을 이을 수 없다"
-   },
-   {
-    "s": "despite · in spite of · <u>instead of</u>",
-    "q": "밑줄 친 말의 품사는?",
-    "o": [
-     "접속사",
-     "부사",
-     "전치사",
-     "대명사"
+     "&lt; &gt; 부사",
+     "○ 동사",
+     "명사와 함께 큰 밑줄",
+     "( ) 형용사"
     ],
     "a": 2,
-    "x": "뒤에 명사 → <b>전치사</b>"
+    "x": "앞 꾸밈은 우리말과 순서가 같으니 한 덩어리로!"
    },
    {
-    "s": "realize · widen · simplify · enable",
-    "q": "꼬리 -ize · -en · -ify · en- 는 무슨 품사의 꼬리?",
+    "s": "The girl (with long curly hair) / is my cousin.",
+    "q": "( )로 따로 묶는 이유는?",
     "o": [
-     "명사",
-     "동사",
-     "형용사",
-     "부사"
+     "접속사가 이끌어서",
+     "명사 뒤에서 꾸미는 형용사 덩어리라서",
+     "동사를 꾸미는 부사라서",
+     "주어라서"
     ],
     "a": 1,
-    "x": "동사 꼬리!"
+    "x": "뒤 꾸밈은 우리말과 순서가 반대 → 눈에 띄게 ( )"
    },
    {
-    "s": "<u>alas</u> · oops · wow",
-    "q": "밑줄 친 단어의 품사는?",
+    "s": "Your plan / sounds (rather risky).",
+    "q": "rather risky 의 기호는?",
     "o": [
-     "감탄사",
-     "부사",
-     "대명사",
-     "접속사"
+     "( ) — 보어 자리 형용사",
+     "&lt; &gt; — 부사",
+     "밑줄 — 명사",
+     "△ — 접속사"
     ],
     "a": 0,
-    "x": "감정 표현 (문장 밖) → <b>감탄사</b>"
+    "x": "보어 자리의 형용사는 ( )"
    },
    {
-    "s": "<u>themselves</u> · someone · it",
-    "q": "밑줄 친 단어의 품사는?",
+    "s": "She / speaks &lt;quite fluently&gt;.",
+    "q": "quite 는 어떻게 묶을까?",
     "o": [
-     "명사",
-     "대명사",
-     "형용사",
-     "부사"
+     "명사와 함께 밑줄",
+     "( )",
+     "fluently와 함께 &lt; &gt;",
+     "따로 &lt; &gt;"
     ],
-    "a": 1,
-    "x": "명사를 대신하는 말 → <b>대명사</b>"
+    "a": 2,
+    "x": "부사 앞의 부사는 함께 &lt; &gt; — 돕는 말은 도움받는 말과 합친다"
+   },
+   {
+    "s": "&lt;△Because it rained&gt;, we / stayed &lt;at home&gt;.",
+    "q": "부사절은 어떻게 표시?",
+    "o": [
+     "( ) + △",
+     "밑줄 + △",
+     "/ 만",
+     "통째로 &lt; &gt; + 접속사 △"
+    ],
+    "a": 3,
+    "x": "부사절 접속사(when · because · although …)는 꼭 △"
    }
   ],
   [
    {
-    "s": "___ hour · ___ honest man · ___ MP3",
-    "q": "빈칸에 알맞은 관사는?",
+    "s": "I left the key <u>under the doormat</u>.",
+    "q": "밑줄 친 덩어리는?",
     "o": [
-     "a",
-     "an",
-     "the",
-     "X"
+     "형용사구",
+     "부사구",
+     "명사구",
+     "부사절"
     ],
     "a": 1,
-    "x": "첫 <b>소리</b>가 모음 → an"
+    "x": "동사 left를 꾸밈 → &lt; 부사구 &gt;"
    },
    {
-    "s": "___ uniform · ___ European · ___ one-way ticket",
-    "q": "빈칸에 알맞은 관사는?",
+    "s": "The key <u>to the front door</u> is missing.",
+    "q": "밑줄 친 덩어리는?",
     "o": [
-     "a",
-     "an",
-     "the",
-     "X"
+     "형용사구",
+     "부사구",
+     "명사구",
+     "형용사절"
     ],
     "a": 0,
-    "x": "첫 소리가 자음(유 · 원) → a"
+    "x": "명사 key를 꾸밈 → ( 형용사구 )"
    },
    {
-    "s": "My brother plays ___ violin.",
-    "q": "빈칸에 알맞은 관사는?",
+    "s": "She is good <u>at math</u>.",
+    "q": "밑줄 친 덩어리는?",
     "o": [
-     "a",
-     "an",
-     "the",
-     "X"
+     "형용사구",
+     "부사구",
+     "명사구",
+     "명사절"
+    ],
+    "a": 1,
+    "x": "형용사 good을 꾸밈 → &lt; 부사구 &gt;"
+   },
+   {
+    "s": "She needs someone <u>to talk to</u>.",
+    "q": "밑줄 친 덩어리는?",
+    "o": [
+     "명사구",
+     "형용사구",
+     "부사구",
+     "부사절"
+    ],
+    "a": 1,
+    "x": "someone을 꾸밈(~할) → ( 형용사구 )"
+   },
+   {
+    "s": "<u>Watching old movies</u> is my favorite hobby.",
+    "q": "밑줄 친 덩어리는?",
+    "o": [
+     "명사구",
+     "형용사구",
+     "부사구",
+     "명사절"
+    ],
+    "a": 0,
+    "x": "주어 자리 · ~하는 것 → 명사구"
+   },
+   {
+    "s": "I was surprised <u>to hear the news</u>.",
+    "q": "밑줄 친 덩어리는?",
+    "o": [
+     "명사구",
+     "형용사구",
+     "부사구",
+     "부사절"
     ],
     "a": 2,
-    "x": "악기 → the"
-   },
-   {
-    "s": "I usually go to ___ bed around midnight.",
-    "q": "빈칸에 알맞은 관사는?",
-    "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 3,
-    "x": "본래 목적 (go to school / bed) → X"
-   },
-   {
-    "s": "___ sun · ___ Earth",
-    "q": "빈칸에 알맞은 관사는?",
-    "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 2,
-    "x": "하나뿐인 것 → the"
-   },
-   {
-    "s": "He goes to work by ___ subway.",
-    "q": "빈칸에 알맞은 관사는?",
-    "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 3,
-    "x": "by + 교통 → X"
+    "x": "감정의 원인 ~해서 → &lt; 부사구 &gt;"
    }
   ],
   [
    {
-    "s": "<u>Music</u> makes me happy every day.",
-    "q": "밑줄 친 자리의 성분은?",
+    "s": "This cake tastes ( sweet / sweetly ).",
+    "q": "알맞은 것은?",
     "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 0,
-    "x": "동사 makes 앞 → <b>S</b>"
-   },
-   {
-    "s": "Music makes <u>me</u> happy every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 2,
-    "x": "누구를? → <b>O</b>"
-   },
-   {
-    "s": "Music makes me <u>happy</u> every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 3,
-    "x": "me = happy → <b>C</b>"
-   },
-   {
-    "s": "Music makes me happy <u>every day</u>.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 4,
-    "x": "꾸며 주는 장식 → <b>M</b>"
-   },
-   {
-    "s": "Music <u>makes</u> me happy every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
+     "sweetly",
+     "sweet"
     ],
     "a": 1,
-    "x": "~한다 → <b>V</b>"
+    "x": "감각동사 + 형용사 보어 — \"~하게\"로 해석돼도 형용사! (2형식)"
    },
    {
-    "s": "<u>(tall)</u> 처럼 명사 앞에서 꾸미는 형용사",
-    "q": "이 자리의 성분은?",
+    "s": "He gave his sister a present.<br>→ He gave a present ___ his sister.",
+    "q": "빈칸의 전치사는?",
     "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
+     "of",
+     "to",
+     "for"
     ],
-    "a": 4,
-    "x": "명사 앞 tall(형용사)도 <b>M</b> — 자리를 바꿔 들어갈 수 없다!"
+    "a": 1,
+    "x": "give · send · show · teach → to"
+   },
+   {
+    "s": "My mom cooked us dinner.<br>→ My mom cooked dinner ___ us.",
+    "q": "빈칸의 전치사는?",
+    "o": [
+     "to",
+     "for",
+     "of"
+    ],
+    "a": 1,
+    "x": "buy · make · cook → for"
+   },
+   {
+    "s": "My parents want me ( ? ) abroad.",
+    "q": "알맞은 것은?",
+    "o": [
+     "study",
+     "to study",
+     "studying"
+    ],
+    "a": 1,
+    "x": "want · ask · tell · allow · expect + 목적어 + to부정사 (5형식)"
+   },
+   {
+    "s": "Mom made me ( ? ) my room.",
+    "q": "알맞은 것은?",
+    "o": [
+     "to clean",
+     "cleaning",
+     "clean"
+    ],
+    "a": 2,
+    "x": "사역 make · have · let + 목적어 + 동사원형"
+   },
+   {
+    "s": "He made me a cake. / He made me happy.",
+    "q": "각각 몇 형식?",
+    "o": [
+     "4형식 / 2형식",
+     "4형식 / 5형식",
+     "5형식 / 4형식",
+     "3형식 / 5형식"
+    ],
+    "a": 1,
+    "x": "me ≠ cake → 4형식 / me = happy → 5형식"
    }
   ]
  ],
@@ -5561,5 +5549,1029 @@
     "x": "me ≠ cake → 4형식 목적어 (명사)"
    }
   ]
- }
+ },
+ "drumSent": [
+  {
+   "mode": "pos",
+   "bpm": 84,
+   "list": [
+    {
+     "ch": [
+      [
+       "n",
+       "My best friend"
+      ],
+      [
+       "v",
+       "moved"
+      ],
+      [
+       "ad",
+       "to Busan"
+      ],
+      [
+       "ad",
+       "last month."
+      ]
+     ],
+     "ko": "내 가장 친한 친구는 / 이사했다 / 부산으로 / 지난달에"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "The tired young soldiers"
+      ],
+      [
+       "a",
+       "from the village"
+      ],
+      [
+       "v",
+       "walked"
+      ],
+      [
+       "ad",
+       "very slowly"
+      ],
+      [
+       "ad",
+       "along the narrow road."
+      ]
+     ],
+     "ko": "지친 젊은 병사들이 (그 마을에서 온) / 걸었다 / 아주 천천히 / 좁은 길을 따라"
+    },
+    {
+     "ch": [
+      [
+       "ad",
+       "Every Saturday morning,"
+      ],
+      [
+       "n",
+       "my father and I"
+      ],
+      [
+       "v",
+       "jog"
+      ],
+      [
+       "ad",
+       "along the river."
+      ]
+     ],
+     "ko": "매주 토요일 아침 / 아버지와 나는 / 조깅한다 / 강을 따라"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "The students"
+      ],
+      [
+       "a",
+       "in the back row"
+      ],
+      [
+       "v",
+       "were talking"
+      ],
+      [
+       "ad",
+       "loudly"
+      ],
+      [
+       "ad",
+       "during the class."
+      ]
+     ],
+     "ko": "학생들이 (뒷줄에 앉은) / 떠들고 있었다 / 시끄럽게 / 수업 중에"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "My younger sister"
+      ],
+      [
+       "v",
+       "became"
+      ],
+      [
+       "a",
+       "very nervous"
+      ],
+      [
+       "ad",
+       "before her piano recital."
+      ]
+     ],
+     "ko": "내 여동생은 / 되었다 / 매우 긴장한 (상태가) / 피아노 연주회 전에"
+    },
+    {
+     "ch": [
+      [
+       "ad",
+       "To be honest,"
+      ],
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "didn't understand"
+      ],
+      [
+       "n",
+       "the teacher's explanation"
+      ],
+      [
+       "ad",
+       "at all."
+      ]
+     ],
+     "ko": "솔직히 말하면 / 나는 / 이해하지 못했다 / 선생님의 설명을 / 전혀"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "wanted"
+      ],
+      [
+       "n",
+       "to go camping,"
+      ],
+      [
+       "c",
+       "but"
+      ],
+      [
+       "n",
+       "it"
+      ],
+      [
+       "v",
+       "rained"
+      ],
+      [
+       "ad",
+       "heavily"
+      ],
+      [
+       "ad",
+       "all weekend."
+      ]
+     ],
+     "ko": "나는 / 원했다 / 캠핑 가기를 / 하지만 / 비가 왔다 / 많이 / 주말 내내"
+    },
+    {
+     "ch": [
+      [
+       "ad",
+       "When I opened the box,"
+      ],
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "found"
+      ],
+      [
+       "n",
+       "a letter"
+      ],
+      [
+       "a",
+       "from my grandmother."
+      ]
+     ],
+     "ko": "내가 상자를 열었을 때 / 나는 / 발견했다 / 편지를 (할머니가 보내신)"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "Reading English books every day"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "n",
+       "the best way"
+      ],
+      [
+       "a",
+       "to improve your vocabulary."
+      ]
+     ],
+     "ko": "매일 영어책을 읽는 것은 / 이다 / 가장 좋은 방법 (어휘력을 늘리는)"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "Many scientists"
+      ],
+      [
+       "v",
+       "believe"
+      ],
+      [
+       "n",
+       "that the Earth's climate is changing rapidly."
+      ]
+     ],
+     "ko": "많은 과학자들은 / 믿는다 / 지구의 기후가 빠르게 변하고 있다고"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "The old man"
+      ],
+      [
+       "a",
+       "sitting on the bench"
+      ],
+      [
+       "v",
+       "feeds"
+      ],
+      [
+       "n",
+       "the pigeons"
+      ],
+      [
+       "ad",
+       "every afternoon."
+      ]
+     ],
+     "ko": "노인은 (벤치에 앉아 있는) / 먹이를 준다 / 비둘기들에게 / 매일 오후"
+    },
+    {
+     "ch": [
+      [
+       "ad",
+       "Although the test was quite difficult,"
+      ],
+      [
+       "n",
+       "most of the students"
+      ],
+      [
+       "v",
+       "passed"
+      ],
+      [
+       "n",
+       "it"
+      ],
+      [
+       "ad",
+       "easily."
+      ]
+     ],
+     "ko": "비록 시험이 꽤 어려웠지만 / 학생들 대부분은 / 통과했다 / 그것을 / 쉽게"
+    }
+   ]
+  },
+  {
+   "mode": "pos",
+   "bpm": 84,
+   "list": [
+    {
+     "ch": [
+      [
+       "n",
+       "Knowledge"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "n",
+       "power."
+      ]
+     ],
+     "ko": "지식은 / 이다 / 힘"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "My dream"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "n",
+       "to become a scientist."
+      ]
+     ],
+     "ko": "내 꿈은 / 이다 / 과학자가 되는 것"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "can't believe"
+      ],
+      [
+       "n",
+       "what she said."
+      ]
+     ],
+     "ko": "나는 / 믿을 수 없다 / 그녀가 말한 것을"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "We"
+      ],
+      [
+       "v",
+       "put off"
+      ],
+      [
+       "n",
+       "the meeting"
+      ],
+      [
+       "ad",
+       "until Friday."
+      ]
+     ],
+     "ko": "우리는 / 미뤘다 / 회의를 / 금요일까지",
+     "tag": "🎼 동사구 put off = 한 덩어리 ○"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "The man"
+      ],
+      [
+       "a",
+       "who lives next door"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "n",
+       "a pilot."
+      ]
+     ],
+     "ko": "그 남자는 (옆집에 사는) / 이다 / 조종사"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "He"
+      ],
+      [
+       "v",
+       "got up"
+      ],
+      [
+       "ad",
+       "early"
+      ],
+      [
+       "ad",
+       "to catch the first train."
+      ]
+     ],
+     "ko": "그는 / 일어났다 / 일찍 / 첫 기차를 타려고"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "We"
+      ],
+      [
+       "v",
+       "went hiking"
+      ],
+      [
+       "ad",
+       "although it was raining."
+      ]
+     ],
+     "ko": "우리는 / 하이킹을 갔다 / 비가 오고 있었지만"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "The key"
+      ],
+      [
+       "a",
+       "to the front door"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "a",
+       "missing."
+      ]
+     ],
+     "ko": "열쇠는 (현관문의) / 이다 / 없어진"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "left"
+      ],
+      [
+       "n",
+       "the key"
+      ],
+      [
+       "ad",
+       "under the doormat."
+      ]
+     ],
+     "ko": "나는 / 두었다 / 열쇠를 / 현관 매트 아래에"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "She"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "a",
+       "good"
+      ],
+      [
+       "ad",
+       "at math."
+      ]
+     ],
+     "ko": "그녀는 / 이다 / 잘하는 / 수학을"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "was"
+      ],
+      [
+       "a",
+       "surprised"
+      ],
+      [
+       "ad",
+       "to hear the news."
+      ]
+     ],
+     "ko": "나는 / 놀랐다 / 그 소식을 듣고"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "My dream"
+      ],
+      [
+       "v",
+       "is"
+      ],
+      [
+       "n",
+       "to become a vet."
+      ]
+     ],
+     "ko": "내 꿈은 / 이다 / 수의사가 되는 것",
+     "tag": "🎼 같은 to부정사, 다른 북 ① — 명사 자리"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "I"
+      ],
+      [
+       "v",
+       "need"
+      ],
+      [
+       "n",
+       "something"
+      ],
+      [
+       "a",
+       "to drink."
+      ]
+     ],
+     "ko": "나는 / 필요하다 / 무언가가 (마실)",
+     "tag": "🎼 같은 to부정사, 다른 북 ② — 명사 뒤 꾸밈"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "He"
+      ],
+      [
+       "v",
+       "went"
+      ],
+      [
+       "ad",
+       "to the library"
+      ],
+      [
+       "ad",
+       "to borrow some books."
+      ]
+     ],
+     "ko": "그는 / 갔다 / 도서관에 / 책을 좀 빌리려고",
+     "tag": "🎼 같은 to부정사, 다른 북 ③ — ~하려고"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "What he said"
+      ],
+      [
+       "v",
+       "surprised"
+      ],
+      [
+       "n",
+       "everyone."
+      ]
+     ],
+     "ko": "그가 말한 것이 / 놀라게 했다 / 모두를"
+    },
+    {
+     "ch": [
+      [
+       "n",
+       "She"
+      ],
+      [
+       "v",
+       "smiled"
+      ],
+      [
+       "ad",
+       "when she saw her old friend."
+      ]
+     ],
+     "ko": "그녀는 / 미소 지었다 / 옛 친구를 보았을 때"
+    }
+   ]
+  },
+  {
+   "mode": "role",
+   "bpm": 80,
+   "list": [
+    {
+     "ch": [
+      [
+       "S",
+       "The sun"
+      ],
+      [
+       "V",
+       "rises"
+      ],
+      [
+       "M",
+       "in the east."
+      ]
+     ],
+     "ko": "해는 / 뜬다 / 동쪽에서",
+     "form": 1
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "The leaves"
+      ],
+      [
+       "V",
+       "turned"
+      ],
+      [
+       "C",
+       "red."
+      ]
+     ],
+     "ko": "나뭇잎들이 / 변했다 / 빨갛게",
+     "form": 2
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "My sister"
+      ],
+      [
+       "V",
+       "enjoys"
+      ],
+      [
+       "O",
+       "playing the guitar."
+      ]
+     ],
+     "ko": "내 여동생은 / 즐긴다 / 기타 치는 것을",
+     "form": 3
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "Mom"
+      ],
+      [
+       "V",
+       "bought"
+      ],
+      [
+       "O",
+       "me"
+      ],
+      [
+       "O",
+       "a new jacket."
+      ]
+     ],
+     "ko": "엄마는 / 사 주셨다 / 나에게 / 새 재킷을",
+     "form": 4,
+     "tag": "🎼 4형식 리듬 = 쿵 · 짝 · 쿵쿵"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "The news"
+      ],
+      [
+       "V",
+       "made"
+      ],
+      [
+       "O",
+       "everyone"
+      ],
+      [
+       "C",
+       "nervous."
+      ]
+     ],
+     "ko": "그 소식은 / 만들었다 / 모두를 / 긴장하게",
+     "form": 5
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "Music"
+      ],
+      [
+       "V",
+       "makes"
+      ],
+      [
+       "O",
+       "me"
+      ],
+      [
+       "C",
+       "happy"
+      ],
+      [
+       "M",
+       "every day."
+      ]
+     ],
+     "ko": "음악은 / 만든다 / 나를 / 행복하게 / 매일",
+     "form": 5
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "She"
+      ],
+      [
+       "V",
+       "sent"
+      ],
+      [
+       "O",
+       "me"
+      ],
+      [
+       "O",
+       "a letter."
+      ]
+     ],
+     "ko": "그녀는 / 보냈다 / 나에게 / 편지를",
+     "form": 4,
+     "tag": "🎼 같은 뜻, 다른 형식 ① — 4형식"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "She"
+      ],
+      [
+       "V",
+       "sent"
+      ],
+      [
+       "O",
+       "a letter"
+      ],
+      [
+       "M",
+       "to me."
+      ]
+     ],
+     "ko": "그녀는 / 보냈다 / 편지를 / 나에게",
+     "form": 3,
+     "tag": "🎼 같은 뜻, 다른 형식 ② — to + 명사는 수식어"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "He"
+      ],
+      [
+       "V",
+       "made"
+      ],
+      [
+       "O",
+       "me"
+      ],
+      [
+       "O",
+       "a cake."
+      ]
+     ],
+     "ko": "그는 / 만들어 주었다 / 나에게 / 케이크를",
+     "form": 4,
+     "tag": "🎼 함정 ① me ≠ cake"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "He"
+      ],
+      [
+       "V",
+       "made"
+      ],
+      [
+       "O",
+       "me"
+      ],
+      [
+       "C",
+       "happy."
+      ]
+     ],
+     "ko": "그는 / 만들었다 / 나를 / 행복하게",
+     "form": 5,
+     "tag": "🎼 함정 ① me = happy"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "She"
+      ],
+      [
+       "V",
+       "looked"
+      ],
+      [
+       "C",
+       "nervous."
+      ]
+     ],
+     "ko": "그녀는 / 보였다 / 긴장한",
+     "form": 2,
+     "tag": "🎼 함정 ② look + 형용사"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "She"
+      ],
+      [
+       "V",
+       "looked"
+      ],
+      [
+       "M",
+       "carefully"
+      ],
+      [
+       "M",
+       "at the map."
+      ]
+     ],
+     "ko": "그녀는 / 보았다 / 주의 깊게 / 지도를",
+     "form": 1,
+     "tag": "🎼 함정 ② look at"
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "The tall boy"
+      ],
+      [
+       "M",
+       "in the blue jacket"
+      ],
+      [
+       "M",
+       "suddenly"
+      ],
+      [
+       "V",
+       "opened"
+      ],
+      [
+       "O",
+       "the classroom window."
+      ]
+     ],
+     "ko": "그 키 큰 소년이 (파란 재킷을 입은) / 갑자기 / 열었다 / 교실 창문을",
+     "form": 3
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "The students"
+      ],
+      [
+       "M",
+       "in my class"
+      ],
+      [
+       "V",
+       "look"
+      ],
+      [
+       "C",
+       "really excited"
+      ],
+      [
+       "M",
+       "about the school festival."
+      ]
+     ],
+     "ko": "학생들은 (우리 반) / 보인다 / 정말 신나 / 학교 축제에",
+     "form": 2
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "The pizza"
+      ],
+      [
+       "M",
+       "from the new restaurant"
+      ],
+      [
+       "V",
+       "tasted"
+      ],
+      [
+       "C",
+       "surprisingly delicious."
+      ]
+     ],
+     "ko": "그 피자는 (새 식당의) / 맛이 났다 / 놀랍도록 맛있는",
+     "form": 2
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "We"
+      ],
+      [
+       "V",
+       "call"
+      ],
+      [
+       "O",
+       "him"
+      ],
+      [
+       "C",
+       "a genius."
+      ]
+     ],
+     "ko": "우리는 / 부른다 / 그를 / 천재라고",
+     "form": 5
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "My parents"
+      ],
+      [
+       "V",
+       "want"
+      ],
+      [
+       "O",
+       "me"
+      ],
+      [
+       "C",
+       "to study abroad."
+      ]
+     ],
+     "ko": "부모님은 / 원하신다 / 내가 / 유학하기를",
+     "form": 5
+    },
+    {
+     "ch": [
+      [
+       "S",
+       "A man"
+      ],
+      [
+       "M",
+       "with a big dog"
+      ],
+      [
+       "V",
+       "was standing"
+      ],
+      [
+       "M",
+       "quietly"
+      ],
+      [
+       "M",
+       "at the corner of the street."
+      ]
+     ],
+     "ko": "한 남자가 (큰 개를 데리고 있는) / 서 있었다 / 조용히 / 길모퉁이에",
+     "form": 1,
+     "tag": "🎼 Try 8 함정 — 수식어를 걷어내면 S V"
+    }
+   ]
+  }
+ ]
 }

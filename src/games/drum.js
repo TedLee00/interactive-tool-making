@@ -27,7 +27,7 @@ const tierOfBar = (b) => { let k = 0; TIERS.forEach((t, i) => { if (b >= t) k = 
 const fallOf = (step) => FALLS[tierOfBar(Math.floor((step - 8) / 8))];
 let BARS = 62; // ≈ 2분 35초 (5단계 FINAL STAGE 포함)
 // 🎓 퀴즈 타임: 10마디마다 마지막 3마디는 단어가 안 떨어지고 짧은 청크 퀴즈 → 맞히면 음악 LEVEL UP
-let CYCLE = 11; const QUIZ_BARS = 4; // 연주 7마디 + 퀴즈 4마디 — 연주 시간은 그대로, 퀴즈는 다음 단어가 떨어지기 전에 끝남
+let CYCLE = 11; let QUIZ_BARS = 4; // 연주 7마디 + 퀴즈 4마디 — 연주 시간은 그대로, 퀴즈는 다음 단어가 떨어지기 전에 끝남
 let QUIZ_AT = null; // 📚 레슨 모드: 퀴즈가 시작하는 마디를 직접 정함 (곡 길이의 20·40·60·80% 지점)
 const isQuizBar = (b) => (QUIZ_AT ? QUIZ_AT.some((q) => b >= q && b < q + QUIZ_BARS) : b % CYCLE >= CYCLE - QUIZ_BARS);
 const isQuizStart = (b) => (QUIZ_AT ? QUIZ_AT.includes(b) : b % CYCLE === CYCLE - QUIZ_BARS);
@@ -40,7 +40,7 @@ const SONGS = {
   encore: { title: '🎤 앙코르 · 청크 펑키', bpm: 112, bars: 48, cycle: 13, tiers: [0, 13, 26, 39], falls: [1.3, 1.15, 1.02, 0.92], extra: [2, 3, 3, 4], easyStart: false }, // 연주 4구간(9마디씩) · 퀴즈 3번 (약 1분 50초)
 };
 let DOUBLES = false; let KPOP = false;
-function applySong(cfg) { QUIZ_AT = cfg.quizAt || null; DOUBLES = !!cfg.doubles; KPOP = !!cfg.kpop; CYCLE = cfg.cycle || 11; BPM = cfg.bpm; BEAT = 60 / BPM; BARS = cfg.bars; TIERS = cfg.tiers; FALLS = cfg.falls; EXTRA = cfg.extra; EASY_START = cfg.easyStart; }
+function applySong(cfg) { QUIZ_BARS = cfg.quizBars || 4; QUIZ_AT = cfg.quizAt || null; DOUBLES = !!cfg.doubles; KPOP = !!cfg.kpop; CYCLE = cfg.cycle || 11; BPM = cfg.bpm; BEAT = 60 / BPM; BARS = cfg.bars; TIERS = cfg.tiers; FALLS = cfg.falls; EXTRA = cfg.extra; EASY_START = cfg.easyStart; }
 
 // 그루브 패턴: 마디(8분음표 8칸) 안에서 어느 북을 칠지 — 명=쿵(플로어) 동=짝(스네어) 형=탐 부=심벌 접=킥
 const GROOVES = [
@@ -139,6 +139,39 @@ function makeChart() {
   return out;
 }
 
+// 🎼 문장 연주 모드 — 한 문장 = 한 마디(또는 두 마디). 청크가 앞에서부터 한 박씩 떨어진다 (청크는 몇 단어든 한 박)
+//   pos: 5품사 청크(명 · 동 · 형 · 부 + 접속사) / role: 문장 성분(S · V · O · C · M) + 문장 끝 금색 '몇 형식?' 노트
+const SENT_MAP = { pos: { n: 0, v: 1, c: 2, a: 3, ad: 4 }, role: { S: 0, V: 1, O: 2, C: 3, M: 4 } };
+const SENT_LAB = { pos: ['명사', '동사', '접속사', '형용사', '부사'], role: ['주어 S', '동사 V', '목적어 O', '보어 C', '수식어 M'], form: ['1형식', '2형식', '3형식', '4형식', '5형식'] };
+const SENT_TAG = { pos: ['명', '동', '접', '형', '부'], role: ['S', 'V', 'O', 'C', 'M'] };
+const CLAUSE_HEAD = /^(when|because|although|though|if|unless|while|before|after|since|as soon as)\b/i;
+function layoutSentences(list, mode, quizAt = [], qb = 2, start = 8) {
+  const map = SENT_MAP[mode];
+  const inQuiz = (st) => { const b = Math.floor((st - 8) / 8); return quizAt.some((q) => b >= q && b < q + qb); };
+  const notes = []; const sents = []; let s = start;
+  list.forEach((sen) => {
+    const len = sen.ch.length * 2 + (sen.form ? 2 : 0);
+    for (let g = 0; g < 400; g++) { let bad = false; for (let k = s; k < s + len; k++) if (inQuiz(k)) { bad = true; break; } if (!bad) break; s += 2; }
+    const si = sents.length;
+    sen.ch.forEach(([t, text], k) => notes.push({ step: s + k * 2, pad: map[t], word: text, si, k, t }));
+    if (sen.form) notes.push({ step: s + sen.ch.length * 2, pad: sen.form - 1, word: '몇 형식?', si, k: -1, gold: true });
+    sents.push({ ...sen, start: s }); s += len + 2;
+  });
+  return { notes, sents, end: s };
+}
+/** 꾸밈 화살표 대상: 형용사 → 바로 앞 명사(없으면 주어) · 부사 → 가까운 동사 / 성분: M → 바로 앞 S·O (없으면 동사) */
+function modTarget(ch, k, mode) {
+  const t = ch[k][0]; const find = (pred, from, dir) => { for (let j = from; j >= 0 && j < ch.length; j += dir) if (pred(ch[j][0])) return j; return -1; };
+  if (mode === 'pos') {
+    if (t === 'a') return k > 0 && ch[k - 1][0] === 'n' ? k - 1 : find((x) => x === 'n', 0, 1);
+    if (t === 'ad') { const b = find((x) => x === 'v', k - 1, -1); return b >= 0 ? b : find((x) => x === 'v', k + 1, 1); }
+    return -1;
+  }
+  if (t === 'M') { if (k > 0 && (ch[k - 1][0] === 'S' || ch[k - 1][0] === 'O') && find((x) => x === 'V', k + 1, 1) >= 0 && ch[k - 1][0] === 'S') return k - 1; const b = find((x) => x === 'V', k - 1, -1); return b >= 0 ? b : find((x) => x === 'V', k + 1, 1); }
+  if (t === 'C') return find((x) => x === 'S', 0, 1) >= 0 && find((x) => x === 'O', 0, 1) < 0 ? find((x) => x === 'S', 0, 1) : find((x) => x === 'O', k - 1, -1);
+  return -1;
+}
+
 /** 🥁 품사 드럼: 한 곡 → 10만 점이 넘으면 🎤 앙코르 한 곡 찬스 (점수는 이어서 더해짐 · 원정 총점엔 코인만 조금) */
 export async function playDrum({ song = 1 } = {}) {
   const r = await playDrumSong({ song });
@@ -196,8 +229,8 @@ function encoreAsk(score) {
   });
 }
 /** 📚 레슨 모드 (정관중 L7·8 앱): 곡을 30% 길게 · 문법 퀴즈 4번(각 1분, 푸는 동안 연주 멈춤) · 정답이면 드럼 솔로 + 환호 */
-export function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], quizSec = 60, prizeNote = '', words = null, gramLabel = 'to부정사 · 비인칭 it · 수여동사 · 시간 접속사', title = '', noteHow = '', quizLabel = '' } = {}) {
-  return playDrumSong({ song, ext: { round, rounds, quizzes, quizSec, prizeNote, words, gramLabel, title, noteHow, quizLabel } });
+export function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], quizSec = 60, prizeNote = '', words = null, gramLabel = 'to부정사 · 비인칭 it · 수여동사 · 시간 접속사', title = '', noteHow = '', quizLabel = '', sent = null } = {}) {
+  return playDrumSong({ song, ext: { round, rounds, quizzes, quizSec, prizeNote, words, gramLabel, title, noteHow, quizLabel, sent } });
 }
 function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
   let SONG = SONGS[song] || SONGS[1];
@@ -207,6 +240,20 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
     const bars = Math.round(SONG.bars * LEN);
     const nq = ext.quizzes.length || 5;
     SONG = { ...SONG, bars, tiers: SONG.tiers.map((t) => Math.round(t * LEN)), quizAt: Array.from({ length: nq }, (_, k) => Math.round(bars * (0.14 + (0.7 * k) / Math.max(1, nq - 1)))) };
+  }
+  let SENT = null; // 🎼 문장 연주 모드
+  if (ext?.sent) {
+    const { mode, list } = ext.sent; const nq = ext.quizzes.length; const QB = 2;
+    const est = layoutSentences(list, mode);
+    const bars0 = Math.ceil((est.end - 8) / 8) + nq * QB + 1;
+    const quizAt = Array.from({ length: nq }, (_, k) => Math.round(bars0 * (0.2 + (0.62 * k) / Math.max(1, nq - 1))));
+    const L = layoutSentences(list, mode, quizAt, QB);
+    const barOf = (st) => Math.floor((st - 8) / 8);
+    const bars = Math.max(barOf(L.end) + 2, Math.max(0, ...quizAt) + QB + 1);
+    const n = L.sents.length;
+    SONG = { ...SONG, bpm: ext.sent.bpm || 84, bars, quizAt, quizBars: QB, extra: [0, 0, 0], easyStart: false, falls: [2.7, 2.5, 2.35],
+      tiers: [0, barOf(L.sents[Math.max(1, Math.floor(n / 3))].start), barOf(L.sents[Math.max(2, Math.floor((2 * n) / 3))].start)] };
+    SENT = { mode, layout: L };
   }
   applySong(SONG);
   const isEncore = !ext && (song === 'encore' || song === 'rock' || song === 'kpop');
@@ -218,10 +265,12 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
     title: ext ? `${ext.title || '🥁 문법 드럼'} ${ext.round}/${ext.rounds}` : isKpop ? '🎧 앵앵콜 K-POP' : isRock ? '🤘 앙코르 록' : isEncore ? '🎤 앙코르 드럼' : '🥁 품사 드럼',
     subtitle: ext ? `${SONG.title.replace(/^\S+\s/, '')} · 연주하다가 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번!` : isKpop ? '난이도 ★★★★★ · K-POP — 연주 4구간' : isRock ? '난이도 ★★★★ · 신나는 록 — 연주 4구간' : isEncore ? '난이도 ★★★★ · 통통 튀는 펑키 — 연주 4구간' : `${SONG.title} · 단어가 북에 닿을 때 쿵! 짝!`,
     howto: ext ? [
-      '<span class="hk r">🥁 북에 닿을 때</span> 그 품사 버튼을 <b>쿵!</b>',
+      SENT ? `<span class="hk r">👀 첫 문장은 시범</span> 다음 문장부터 그 ${SENT.mode === 'role' ? '<b>문장 성분</b>' : '<b>품사</b>'} 북을 쿵! · 힌트 색이 점점 사라져요`
+        : '<span class="hk r">🥁 북에 닿을 때</span> 그 품사 버튼을 <b>쿵!</b>',
       `<span class="hk y">📚 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번</span> ${ext.gramLabel}`,
       ext.noteHow || '<span class="hk c">🔤 학습지 단어 노트</span> 영어 ↔ 한글 — 치면 뜻이 바뀌어요!',
-      '<span class="hk p">⏱ 한 문제 1분</span> 푸는 동안 연주는 잠깐 멈춤 · 정답이면 <b>🥁 드럼 솔로 + 환호!</b>',
+      SENT ? '<span class="hk p">⏱ 퀴즈 1분 · 🔁 앙코르</span> 퀴즈 푸는 동안 연주 멈춤 · 정답이면 <b>피버 ×2</b> · 끝나면 <b>틀린 문장만 한 번 더</b>'
+        : '<span class="hk p">⏱ 한 문제 1분</span> 푸는 동안 연주는 잠깐 멈춤 · 정답이면 <b>🥁 드럼 솔로 + 환호!</b>',
       ext.prizeNote ? `<span class="hk g">🏆 상품</span> ${ext.prizeNote}` : '',
     ].filter(Boolean) : [
       '<span class="hk r">🥁 북에 닿을 때</span> 그 품사 버튼을 <b>쿵!</b>',
@@ -231,7 +280,9 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
     ],
     async setup(ctx) {
       bgmStop();
-      const notes = makeChart();
+      const notes = SENT ? SENT.layout.notes.map((n) => ({ ...n, pos: PADS[n.pad].pos })) : makeChart();
+      const SS = SENT ? SENT.layout.sents.map((x) => ({ ...x })) : null; // 문장 목록 (틀린 문장 앙코르가 뒤에 붙음)
+      if (SENT) notes.forEach((n) => { n.hint = Math.min(2, tierOfBar(Math.floor((n.step - 8) / 8))); if (n.si === 0) n.demo = true; });
       const S = { score: base, combo: 0, best: 0, perfect: 0, great: 0, good: 0, miss: 0, wrong: 0, finished: false, fx: [], arm: { L: null, R: null }, armT: { L: 0, R: 0 }, foot: 0, drumHit: {}, boom: 0, lvl: 0, quiz: null, qOk: 0, qN: 0, fever: 0, shield: 0 };
       const AC = getAC();
       const master = getMaster();
@@ -240,7 +291,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
       const STEP = BEAT / 2;
       const arrive = (n) => t0 + n.step * STEP;
       let lastStep = notes[notes.length - 1].step;
-      let total = notes.length;
+      let total = notes.filter((n) => !n.demo).length;
 
       // ---- 소리 ----
       const out = () => (AC && master && !isMuted() ? master : null);
@@ -428,6 +479,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
         if (p.hand === 'F') S.foot = 0.16; else { S.arm[p.hand] = i; S.armT[p.hand] = 0.16; }
         S.drumHit[i] = 0.14; S.boom = 0.22;
         const b = btns[i]; b.classList.remove('boom'); void b.offsetWidth; b.classList.add('boom');
+        if (SENT) return hitSent(p, i, now);
         const cand = notes.filter((n) => !n.done && n.pos === p.pos && Math.abs(arrive(n) - now) < 0.3).sort((a, c) => Math.abs(arrive(a) - now) - Math.abs(arrive(c) - now))[0];
         if (!cand && S.jam && now > S.jam.t0 - 0.4 && now < S.jam.t1 + GAP * STEP - 0.25) { // 🥁 자유 연주 타임: 아무 북이나 마음껏 (감점 없음)
           drumSound(p.pos); S.score += 20; S.fx.push({ txt: 'JAM!', col: '#FFD43B', life: 0.5, i }); ctx.burst(colX[i](), hitY(i), 8, [p.col, '#fff']); return;
@@ -452,6 +504,124 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
         S.fx.push({ txt: cand.alt || grade, col: grade === 'PERFECT' ? '#FFD43B' : grade === 'GREAT' ? '#8FE08A' : '#8FD8FF', life: cand.alt ? 1 : 0.7, i, word: !!cand.alt }); // 📚 레슨: 판정 대신 뜻(영↔한)이 뜸
         ctx.burst(colX[i](), hitY(i), grade === 'PERFECT' ? 22 : 12, [p.col, '#fff', '#FFD43B']);
         ctx.comboCallout(S.combo, `${S.combo} 콤보!`, { first: 20, second: 50, every: 50 }); // 드럼은 음표가 많아서 20 · 50 · 100 …
+      }
+
+      // ---- 🎼 문장 연주 모드 ----
+      const sb = document.createElement('div'); sb.className = 'dsent'; if (SENT) ctx.layer.appendChild(sb);
+      const sDone = document.createElement('div'); sDone.className = 'dsent-done'; if (SENT) ctx.layer.appendChild(sDone);
+      const escS = (x) => String(x).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      const LAB = SENT ? SENT_LAB[SENT.mode] : null; const TAG = SENT ? SENT_TAG[SENT.mode] : null;
+      let curSi = -1; let curK = null; let padMode = '';
+      if (SENT) setPads('base'); // 성분 드럼은 시작부터 '주어 S · 동사 V …'
+      Object.assign(S, { sentOk: 0, sentN: 0, fixOk: 0, fixN: 0, wrongSi: new Set(), remixed: false });
+      function renderSent(si) {
+        curSi = si; curK = null; const sen = SS[si]; if (!sen) { sb.innerHTML = ''; return; }
+        const nx = SS[si + 1];
+        sb.innerHTML = `<div class="ds-tag">${sen.demo ? '👀 시범 연주 — 드러머가 먼저 쳐요. 잘 보고 다음 문장부터 따라 쳐요!' : sen.remix ? '🔁 앙코르 — 틀린 문장 한 번 더!' : sen.tag ? escS(sen.tag) : `🎼 문장 ${si} / ${SENT.layout.sents.length - 1}`}</div>
+          <div class="ds-line">${sen.ch.map((c, k) => `<span class="ds-ck${SENT.mode === 'pos' && (c[0] === 'c' || (c[0] === 'ad' && CLAUSE_HEAD.test(c[1]))) ? ' clause' : ''}" data-k="${k}"><i>${escS(c[1])}</i><em></em></span>`).join('')}${sen.form ? '<span class="ds-form" data-k="-1"><i>몇 형식?</i><em></em></span>' : ''}<svg class="ds-arr"></svg></div>
+          ${nx && !nx.remix ? `<div class="ds-next">다음 ▸ ${escS(nx.ch.map((c) => c[1]).join(' '))}</div>` : ''}`;
+        if (sen.demo) sb.querySelectorAll('.ds-ck').forEach((el) => { const k = +el.dataset.k; el.style.setProperty('--c', PADS[SENT_MAP[SENT.mode][sen.ch[k][0]]].col); });
+      }
+      const spanOf = (n) => (n.si === curSi ? sb.querySelector(`[data-k="${n.k}"]`) : null);
+      function arrow(n) { // ➡ 꾸밈 화살표: 무엇을 꾸미는지 0.9초 동안
+        const sen = SS[n.si]; if (n.gold || !sen) return; const tk = modTarget(sen.ch, n.k, SENT.mode); if (tk < 0) return;
+        const line = sb.querySelector('.ds-line'); const svg = sb.querySelector('.ds-arr'); const a = spanOf(n); const b = sb.querySelector(`[data-k="${tk}"]`); if (!line || !svg || !a || !b) return;
+        const L0 = line.getBoundingClientRect(); const ra = a.getBoundingClientRect(); const rb = b.getBoundingClientRect();
+        const x1 = ra.left + ra.width / 2 - L0.left; const y1 = ra.top - L0.top + 2; const x2 = rb.left + rb.width / 2 - L0.left; const y2 = rb.top - L0.top + 2;
+        const up = Math.min(y1, y2) - 16 - Math.min(26, Math.abs(x2 - x1) * 0.15);
+        const col = PADS[n.pad].col;
+        svg.innerHTML = `<defs><marker id="dah" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="${col}"/></marker></defs><path d="M${x1},${y1} Q${(x1 + x2) / 2},${up} ${x2},${y2}" stroke="${col}" stroke-width="3" fill="none" marker-end="url(#dah)"/>`;
+        svg.classList.remove('on'); void svg.getBoundingClientRect(); svg.classList.add('on');
+      }
+      function markSent(n, ok) {
+        const el = spanOf(n);
+        if (el) {
+          const pad = n.pad; el.classList.add(ok ? 'ok' : 'ng'); el.style.setProperty('--c', PADS[pad].col);
+          el.querySelector('em').textContent = n.gold ? SENT_LAB.form[pad] : TAG[pad];
+          if (ok) arrow(n);
+          if (ok && el.classList.contains('clause')) { el.classList.add('cut'); } // ✂ 절과 절이 갈라짐
+        }
+        if (!ok && !n.demo) S.wrongSi.add(n.si);
+        const rest = notes.filter((m) => m.si === n.si && !m.done);
+        if (!rest.length) { // 문장 끝
+          const sen = SS[n.si]; const allOk = !notes.some((m) => m.si === n.si && m.miss);
+          if (!n.demo) { if (sen.remix) { S.fixN++; if (allOk) S.fixOk++; } else { S.sentN++; if (allOk) S.sentOk++; } if (allOk) S.score += 300; }
+          sDone.innerHTML = `<b>${n.demo ? '👀 시범 끝! 이제 내 차례' : allOk ? '✨ 문장 완성! +300' : '💪 다음 문장은 완벽하게!'}</b><span>${escS(sen.ko || '')}</span>`;
+          sDone.classList.remove('on'); void sDone.offsetWidth; sDone.classList.add('on');
+          if (allOk && !n.demo) ctx.burst(ctx.W / 2, 110, 26, ['#FFD43B', '#fff', '#8FE08A']);
+        }
+      }
+      function hitSent(p, i, now) {
+        const cand = notes.filter((n) => !n.done && !n.demo && Math.abs(arrive(n) - now) < 0.34).sort((a, c) => Math.abs(arrive(a) - now) - Math.abs(arrive(c) - now))[0];
+        if (cand && AC && AC.state === 'running' && arrive(cand) > now) drumSound(p.pos, arrive(cand)); else drumSound(p.pos);
+        if (!cand) { breakCombo(i); S.wrong++; S.fx.push({ txt: '빈 박!', col: '#9A90B5', life: 0.6, i }); thud(); return; }
+        cand.done = true;
+        if (cand.pad !== i) { // ❌ 다른 북 → 정답 북을 알려 줌
+          cand.miss = true; S.miss++; breakCombo(i); thud();
+          S.fx.push({ txt: `정답 ${cand.gold ? SENT_LAB.form[cand.pad] : LAB[cand.pad]}`, col: '#FF8F8F', life: 1, i: cand.pad, word: true });
+          markSent(cand, false); return;
+        }
+        const dt = Math.abs(arrive(cand) - now);
+        const grade = dt <= 0.1 ? 'PERFECT' : dt <= 0.2 ? 'GREAT' : 'GOOD';
+        S[grade.toLowerCase()]++; S.combo++; S.best = Math.max(S.best, S.combo);
+        const mult = (S.fever > 0 ? 2 : 1) * (S.combo >= 30 ? 2 : S.combo >= 15 ? 1.5 : 1);
+        const pts = Math.round(({ PERFECT: 300, GREAT: 200, GOOD: 100 }[grade] + (cand.hint || 0) * 100 + (cand.gold ? 300 : 0) + Math.min(20, S.combo) * 10) * mult); // 힌트가 적을수록 · 형식 노트는 점수 더
+        S.score += pts;
+        S.fx.push({ txt: cand.gold ? `${SENT_LAB.form[i]}!` : LAB[i], col: grade === 'PERFECT' ? '#FFD43B' : grade === 'GREAT' ? '#8FE08A' : '#8FD8FF', life: 0.9, i, word: true });
+        ctx.burst(colX[i](), hitY(i), grade === 'PERFECT' ? 22 : 12, [p.col, '#fff', '#FFD43B']);
+        if (cand.gold) ctx.floatText(`🎼 ${SENT_LAB.form[i]}!`, ctx.W / 2, ctx.H * 0.42, '#FFD43B', 26);
+        ctx.comboCallout(S.combo, `${S.combo} 콤보!`, { first: 15, second: 30, every: 30 });
+        markSent(cand, true);
+      }
+      function setPads(mode) { // 금색 '몇 형식?' 노트가 다가오면 북 이름이 1~5형식으로
+        if (mode === padMode) return; padMode = mode; const lab = mode === 'form' ? SENT_LAB.form : LAB;
+        btns.forEach((b, k) => { b.querySelector('b').textContent = lab[k]; b.classList.toggle('form', mode === 'form'); });
+      }
+      function sentFrame(now) {
+        // 👀 시범 연주: 드러머가 알아서 침
+        notes.forEach((n) => { if (n.demo && !n.done && now >= arrive(n)) { n.done = true; drumSound(n.pos); const i = n.pad; if (PADS[i].hand === 'F') S.foot = 0.16; else { S.arm[PADS[i].hand] = i; S.armT[PADS[i].hand] = 0.16; } S.drumHit[i] = 0.14; S.fx.push({ txt: n.gold ? SENT_LAB.form[i] : LAB[i], col: '#fff', life: 0.8, i, word: true }); markSent(n, true); } });
+        const nx = notes.find((n) => !n.done);
+        if (nx && nx.si !== curSi) renderSent(nx.si);
+        if (nx && nx.si === curSi && nx.k !== curK) { sb.querySelectorAll('.now').forEach((e) => e.classList.remove('now')); const el = spanOf(nx); if (el) el.classList.add('now'); curK = nx.k; }
+        setPads(nx && nx.gold && arrive(nx) - now < fallOf(nx.step) + 0.2 ? 'form' : 'base');
+        // 🔁 틀린 문장 앙코르: 본 곡이 끝나면 틀린 문장만 모아 한 번 더
+        if (!S.remixed && !nx && S.wrongSi.size) {
+          S.remixed = true;
+          const list = [...S.wrongSi].slice(0, 5).map((si) => SS[si]);
+          const st0 = Math.ceil(((now - t0) / STEP + (FALLS[1] + 0.8) / STEP) / 2) * 2;
+          const L = layoutSentences(list, SENT.mode, [], 2, st0);
+          const base = SS.length; L.sents.forEach((x) => SS.push({ ...x, remix: true, demo: false }));
+          L.notes.forEach((n) => notes.push({ ...n, si: n.si + base, pos: PADS[n.pad].pos, hint: 1 }));
+          total += L.notes.length; lastStep = L.notes[L.notes.length - 1].step;
+          BARS = Math.max(BARS, Math.floor((L.end - 8) / 8) + 2);
+          ctx.callout('wow', '🔁 틀린 문장 앙코르!'); ctx.floatText('🔁 틀린 문장만 한 번 더! (힌트 색 ON)', ctx.W / 2, ctx.H * 0.45, '#FFD43B', 22);
+        }
+      }
+
+      function drawSentNotes(g, now) { // 🎼 1단계: 제 북 칸으로 · 2단계: 가운데로(색 힌트) · 3단계: 가운데로(힌트 없음) · 금색 = 몇 형식?
+        const topY = Math.min(ctx.H * 0.42, (sb.offsetHeight || 90) + 22);
+        notes.forEach((n) => {
+          const left = arrive(n) - now; const F = fallOf(n.step);
+          if (left > F + 0.15 || (n.done && !n.miss) || (n.miss && left < -0.5)) return;
+          const lane = n.hint === 0 && !n.gold ? n.pad : 2;
+          const x = colX[lane](); const yy = hitY(lane); const y = yy - left * ((yy - topY) / F);
+          const maxW = lane === 2 ? Math.min(ctx.W * 0.8, 320) : 150;
+          const ff = (z) => `400 ${z}px Jua, 'Noto Sans KR', sans-serif`;
+          let fs = 16; g.font = ff(fs); let lines = [n.word];
+          if (g.measureText(n.word).width > maxW - 18) { const ws = n.word.split(' '); if (ws.length > 1) { const h = Math.ceil(ws.length / 2); lines = [ws.slice(0, h).join(' '), ws.slice(h).join(' ')]; } }
+          const wid = () => Math.max(...lines.map((l) => g.measureText(l).width));
+          while (fs > 10 && wid() > maxW - 18) { fs--; g.font = ff(fs); }
+          const w = Math.max(58, Math.min(maxW, wid() + 20)); const h = lines.length > 1 ? 42 : 30;
+          const cx = Math.max(w / 2 + 4, Math.min(ctx.W - w / 2 - 4, x));
+          const col = n.gold ? '#F2A900' : n.hint >= 2 ? '#8A84A8' : PADS[n.pad].col;
+          g.globalAlpha = n.miss ? 0.3 : 1;
+          roundRect(g, cx - w / 2, y - h / 2, w, h, 14);
+          g.fillStyle = n.gold ? '#FFE27A' : n.demo ? '#EAF4FF' : S.fever > 0 ? '#FFF1B0' : '#FFFBF0'; g.fill(); g.lineWidth = n.gold ? 4 : 3; g.strokeStyle = col; g.stroke();
+          g.fillStyle = '#2B2350'; g.textAlign = 'center'; g.textBaseline = 'middle';
+          lines.forEach((l, k) => g.fillText(l, cx, y + 1 + (lines.length > 1 ? (k - 0.5) * (fs + 3) : 0)));
+          if (n.hint < 2 || n.gold) { const bx = cx - w / 2 + 4; const by = y - h / 2 + 1; g.fillStyle = col; g.beginPath(); g.arc(bx, by, 10, 0, 7); g.fill(); g.lineWidth = 2; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = "400 13px 'Noto Sans KR', sans-serif"; g.fillText(n.gold ? '?' : n.demo ? '👀' : '♪', bx, by + 1); }
+          g.globalAlpha = 1;
+        });
       }
 
       // ---- 🎓 퀴즈 타임 ----
@@ -489,7 +659,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
         if (ext) { // 📚 레슨: 1분 동안 연주를 멈추고 문법 문제
           S.paused = true; S.pauseLast = clock();
           S.quiz = { ...Q, tEnd: clock() + ext.quizSec, hideBy: 0, dur: ext.quizSec, done: false }; S.qN++;
-          qLayer.innerHTML = `<div class="dq-card lesson"><div class="dq-t">📚 ${ext.quizLabel || '문법'} QUIZ ${S.qN}/${QUIZ_AT.length} <span class="dq-tag">${Q.tag || ''}</span> <small>연주는 잠깐 멈춤 · 맞히면 🥁 드럼 솔로 + 환호!</small></div>
+          qLayer.innerHTML = `<div class="dq-card lesson"><div class="dq-t">📚 ${ext.quizLabel || '문법'} QUIZ ${S.qN}/${QUIZ_AT.length} <span class="dq-tag">${Q.tag || ''}</span> <small>연주는 잠깐 멈춤 · 맞히면 ${SENT ? '🔥 피버 ×2!' : '🥁 드럼 솔로 + 환호!'}</small></div>
             <div class="dq-s">${Q.sentHTML}</div>
             <div class="dq-q">${Q.ask}</div>
             <div class="dq-o col">${Q.opts.map((o) => `<button data-p="${o.v}">${o.label}</button>`).join('')}</div>
@@ -522,14 +692,14 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
           setTimeout(() => qLayer.scrollTo({ top: qLayer.scrollHeight, behavior: 'smooth' }), 60); // 해설이 화면 아래로 가려지지 않게
           if (ok) {
             const left = Math.max(0, Q.tEnd - clock()); const bonus = 1000 + Math.round((left / Q.dur) * 1000);
-            S.qOk++; S.qPts = (S.qPts || 0) + (Q.pts || 0); S.lvl = Math.min(4, S.lvl + 1); S.score += bonus; S.fever = 8 * 8 * STEP; S.shield = 3; S.pendingJam = true; fanfare(); cheer(2.6, 1);
+            S.qOk++; S.qPts = (S.qPts || 0) + (Q.pts || 0); S.lvl = Math.min(4, S.lvl + 1); S.score += bonus; S.fever = 8 * 8 * STEP; S.shield = 3; S.pendingJam = !SENT; fanfare(); cheer(2.6, 1);
             ctx.callout(S.qOk >= 3 ? 'legend' : 'wow', `정답! 🥁 드럼 솔로!`); ctx.burst(ctx.W / 2, ctx.H * 0.4, 50, ['#FFD43B', '#fff', '#E21E8C']);
             x.innerHTML = `<b class="ok">⭕ 정답! +${bonus}</b> ${Q.explain || ''}`;
           } else {
             S.lvl = Math.max(0, S.lvl - 1); ctx.sfx('no');
             x.innerHTML = `<b class="no">${p ? '❌ 아쉬워요!' : '⏰ 시간 끝!'}</b> 정답: <b>${Q.ansLabel}</b><br>${Q.explain || ''}`;
           }
-          qLayer.querySelector('.dq-t small').innerHTML = ok ? '🥁 곧 드럼 솔로가 시작돼요!' : '다음 문제에서 만회해요!';
+          qLayer.querySelector('.dq-t small').innerHTML = ok ? (SENT ? '🔥 피버 ×2 — 다음 문장으로!' : '🥁 곧 드럼 솔로가 시작돼요!') : '다음 문제에서 만회해요!';
           setTimeout(() => {
             qLayer.classList.remove('on'); S.paused = false;
             if (S.pendingJam) { S.pendingJam = false; startJam(); }
@@ -638,7 +808,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
         if (ext) {
           ctx.end({ acc, qOk: S.qOk, qN: S.qN, qPts: S.qPts || 0, score: S.score, cleared: acc >= 60, coins: 0, snack: null,
             headline: S.qOk === S.qN ? '📚 문법 만점 연주!' : acc >= 60 ? '🥁 연주 성공!' : '연주 끝!', legendAt: 120000,
-            lines: [`정확도 <b>${acc}%</b> · 최고 콤보 <b>${S.best}</b>`, '드럼 점수는 총점 · 드럼 순위에 더해져요'] });
+            lines: [SENT ? `🎼 문장 완성 <b>${S.sentOk}/${S.sentN}</b>${S.fixN ? ` · 🔁 앙코르 <b>${S.fixOk}/${S.fixN}</b>` : ''} · 정확도 <b>${acc}%</b> · 최고 콤보 <b>${S.best}</b>` : `정확도 <b>${acc}%</b> · 최고 콤보 <b>${S.best}</b>`, '드럼 점수는 총점 · 드럼 순위에 더해져요'], sentOk: S.sentOk, sentN: S.sentN });
           return;
         }
         if (isEncore) { // 앙코르: 드럼 점수는 크게 (앞 곡 점수에 더해짐) · 원정 총점에는 코인 조금만
@@ -670,11 +840,12 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
           { const bNow = Math.floor(((now - t0) / STEP - 8) / 8) + 1; const tk = tierOfBar(bNow); // 새 단계 단어가 떨어지기 시작할 때 알림
             if (tk > (S.tier || 0)) {
               S.tier = tk; const fin = tk === TIERS.length - 1;
-              ctx.floatText(fin ? '🔥 FINAL STAGE! 🔥' : `⚡ STAGE ${tk + 1} · 속도 UP!`, ctx.W / 2, ctx.H * 0.45, fin ? '#FF5A5A' : '#5BE0FF', fin ? 34 : 28);
+              ctx.floatText(SENT ? (tk === 1 ? '🎨 STAGE 2 · 힌트는 색만! (가운데로 떨어져요)' : '🙈 STAGE 3 · 힌트 OFF — 문장만 보고!') : fin ? '🔥 FINAL STAGE! 🔥' : `⚡ STAGE ${tk + 1} · 속도 UP!`, ctx.W / 2, ctx.H * 0.45, fin ? '#FF5A5A' : '#5BE0FF', SENT ? 22 : fin ? 34 : 28);
               ctx.burst(ctx.W / 2, ctx.H * 0.45, fin ? 70 : 30, fin ? ['#FF5A5A', '#FFD43B', '#fff'] : ['#5BE0FF', '#fff', '#FFD43B']);
               if (fin) { S.final = true; ctx.shake?.(8, 0.4); cheer(2.2, 0.9); ctx.callout('wow', 'FINAL STAGE'); } else cheer(1.2, 0.45);
             } }
-          notes.forEach((n) => { if (!n.done && now - arrive(n) > 0.3) { n.done = true; n.miss = true; S.miss++; breakCombo(PADS.findIndex((p) => p.pos === n.pos)); } });
+          notes.forEach((n) => { if (!n.done && !n.demo && now - arrive(n) > (SENT ? 0.34 : 0.3)) { n.done = true; n.miss = true; S.miss++; breakCombo(PADS.findIndex((p) => p.pos === n.pos)); if (SENT) markSent(n, false); } });
+          if (SENT) sentFrame(now);
           S.fx.forEach((f) => { f.life -= dt; }); S.fx = S.fx.filter((f) => f.life > 0);
           ['L', 'R'].forEach((h) => { S.armT[h] = Math.max(0, S.armT[h] - dt); });
           S.foot = Math.max(0, S.foot - dt); S.boom = Math.max(0, S.boom - dt); S.fever = Math.max(0, S.fever - dt); S.solo = Math.max(0, (S.solo || 0) - dt); S.flash = Math.max(0, (S.flash || 0) - dt);
@@ -742,7 +913,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
               g.save(); g.strokeStyle = `rgba(255,90,240,${0.55 + 0.35 * pulse})`; g.lineWidth = 6; g.lineCap = 'round'; g.shadowColor = '#FF5AF0'; g.shadowBlur = 10;
               g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach((q) => g.lineTo(q[0], q[1])); g.stroke(); g.restore();
             });
-            notes.forEach((n) => {
+            if (!SENT) notes.forEach((n) => {
               const left = arrive(n) - now;
               const F = fallOf(n.step);
               if (left > F + 0.15 || (n.done && !n.miss) || (n.miss && left < -0.5)) return;
@@ -773,6 +944,7 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
           S.fx.forEach((f) => { g.globalAlpha = Math.min(1, f.life * 2); g.font = `400 ${f.word && f.txt.length > 7 ? 15 : 19}px Jua, 'Noto Sans KR', sans-serif`; g.textAlign = 'center'; g.lineWidth = 4; g.strokeStyle = '#120C2E'; const y = hitY(f.i) - 52 - (0.7 - f.life) * 40; g.strokeText(f.txt, colX[f.i](), y); g.fillStyle = f.col; g.fillText(f.txt, colX[f.i](), y); });
           g.globalAlpha = 1;
           drawDrummer(g, xs[2], H, xs, ys, S, pulse);
+          if (SENT && t0 !== null) drawSentNotes(g, now); // 🎼 문장 노트는 드럼 세트 위에 (가려지지 않게)
           void hy;
         },
       };
