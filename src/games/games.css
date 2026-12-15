@@ -383,3 +383,15 @@
   .mg-ov.mg-drum .mg-hud { color: #EDE7FF; }
   .mg-ov.mg-drum .mg-hud b { color: #FFD43B; }
 }
+/* 📱 화면이 낮을 때(작은 폰 · 앱 안 미리보기 창) 안내 카드가 잘려 '시작!'을 못 누르는 문제 → 스크롤 + 시작 버튼 항상 보이게 */
+.mg-intro { overflow-y: auto; align-items: safe center; overscroll-behavior: contain; }
+.mg-intro .mg-card { margin: auto 0; }
+.mg-intro .mg-card #mgGo { position: sticky; bottom: 0; z-index: 2; }
+@media (max-height: 700px) {
+  .mg-card { padding: 14px 14px; border-radius: 22px; }
+  .mg-card h2 { font-size: 24px; }
+  .mg-card .sub { margin-bottom: 6px; font-size: 13px; }
+  .mg-card ol { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+  .mg-card ol li { margin: 3px 0; }
+}
+.dq { max-height: 80%; overflow-y: auto; overscroll-behavior: contain; border-radius: 22px; }
