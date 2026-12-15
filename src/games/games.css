@@ -348,41 +348,6 @@
 .mg-kart .klane.big b.kdef { font-size: 20px !important; }
 .mg-kart .klane.hasdef { flex-wrap: wrap; white-space: normal; justify-content: center; row-gap: 3px; }
 .mg-kart .klane.hasdef .kl-t { flex-basis: 100%; }
-
-/* 🎼 문장 연주 모드 — 위에 문장 한 줄 · 청크를 치면 색이 칠해짐 · 꾸밈 화살표 · 절 나누기 · 몇 형식? */
-.dsent { position: absolute; left: 8px; right: 8px; top: 6px; z-index: 15; pointer-events: none; background: rgba(255, 251, 240, .97); border: 3px solid #FFD43B; border-radius: 16px; padding: 4px 8px 6px; box-shadow: 0 0 0 3px #2B2350; text-align: center; }
-.dsent:empty { display: none; }
-.ds-tag { font-family: 'Jua', sans-serif; font-size: 12px; color: #7A5AA8; }
-.ds-line { position: relative; font-family: 'Jua', sans-serif; font-size: 19px; line-height: 1.2; color: #2B2350; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 5px; padding-top: 16px; }
-.ds-ck, .ds-form { display: inline-flex; flex-direction: column; align-items: center; padding: 1px 4px 0; border-radius: 8px; border-bottom: 3px solid transparent; transition: background .2s; }
-.ds-ck em, .ds-form em { font-style: normal; font-size: 11px; min-height: 13px; color: var(--c, #999); }
-.ds-ck.now { border-bottom-color: #2B2350; background: #FFF1B0; }
-.ds-ck.ok { background: color-mix(in srgb, var(--c) 20%, transparent); border-bottom-color: var(--c); }
-.ds-ck.ng { background: #FFE1E1; border-bottom-color: var(--c); }
-.ds-ck.ng em::before { content: '정답 '; color: #C0392B; }
-.ds-ck.cut { margin-left: 8px; padding-left: 8px; border-left: 3px dashed #2E8B57; } /* ✂ 절과 절이 갈라짐 */
-.ds-form { color: #9A6A00; background: #FFE27A; }
-.ds-form.now { outline: 2px solid #F2A900; }
-.ds-form.ok, .ds-form.ng { background: #FFD43B; }
-.ds-arr { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; opacity: 0; pointer-events: none; }
-.ds-arr.on { animation: dArr .95s ease-out forwards; }
-@keyframes dArr { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
-.ds-next { font-size: 11px; color: #8A84A8; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dsent-done { position: absolute; left: 6%; right: 6%; top: 36%; z-index: 16; pointer-events: none; text-align: center; opacity: 0; }
-.dsent-done.on { animation: dDone 2.6s ease-out forwards; }
-.dsent-done b { display: block; font-family: 'Jua', sans-serif; font-weight: 400; font-size: 22px; color: #FFD43B; text-shadow: 0 2px 0 #2B2350, 0 0 8px #000; }
-.dsent-done span { display: inline-block; margin-top: 4px; background: rgba(18, 12, 46, .88); color: #fff; border-radius: 10px; padding: 4px 10px; font-size: 14px; }
-.dsent-done span:empty { display: none; }
-@keyframes dDone { 0% { opacity: 0; transform: translateY(8px); } 12% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
-.mg-drum .mg-btn.dpad.form { --dc: #F2A900; color: #9A6A00; }
-.mg-drum .mg-btn.dpad.pedal.form { color: #FFE27A; }
-/* 🖥 가로 화면(노트북 · 태블릿 가로)에서는 드럼 무대를 세로형으로 가운데에 — 문장 청크가 떨어질 높이를 확보 */
-@media (min-aspect-ratio: 4/5) {
-  .mg-ov.mg-drum { padding-inline: max(0px, calc((100vw - 78vh) / 2)); background: linear-gradient(180deg, #2B1E4A, #120C2E); }
-  .mg-ov.mg-drum .mg-title, .mg-ov.mg-drum .mg-hud { font-size: 15px; }
-  .mg-ov.mg-drum .mg-hud { color: #EDE7FF; }
-  .mg-ov.mg-drum .mg-hud b { color: #FFD43B; }
-}
 /* 📱 화면이 낮을 때(작은 폰 · 앱 안 미리보기 창) 안내 카드가 잘려 '시작!'을 못 누르는 문제 → 스크롤 + 시작 버튼 항상 보이게 */
 .mg-intro { overflow-y: auto; align-items: safe center; overscroll-behavior: contain; }
 .mg-intro .mg-card { margin: auto 0; }
