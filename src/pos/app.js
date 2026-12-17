@@ -1,7 +1,7 @@
 // 🔤 영문법 기초 · 언어의 이해 고 — Chapter 1 품사 · Chapter 2 문장 성분 학습 앱 (고등)
 //  문항은 모두 학습지(교사용 정답본) 내용 — 학습지 순서 그대로:
 //  1단계 8품사(1-1 · 연습①) → 2단계 청크와 구 · 절(1-2 · 1-3 · 1-4) → 3단계 5품사 청크독해(1-2 시범 · 연습②)
-//  → 4단계 관사 → 5단계 동사 · 빈 컵 영작 → 6단계 문장 성분 → 7단계 문장의 5형식 (Ch3) → 8단계 고등 직독직해 (Ch4) · 학습지 핵심 60문제
+//  → 4단계 관사 → 5단계 문장 성분 → 6단계 문장의 5형식 (Ch3) → 7단계 고등 직독직해 (Ch4) · 학습지 핵심 55문제 (동사 · 빈 컵 단계는 뺌)
 //  게임 6판(🥁 드럼 2 · 🎯 사격 2 · 🏎️ 카트 2)이 배운 내용 바로 뒤에 — 2회차는 고난도
 //  ?mode=game = 게임만 · ?mode=quiz = 퀴즈만 (둘 다 체험용 · 기록 안 함)
 import chars from '../../data/characters.json';
@@ -45,9 +45,9 @@ const GAMES = MODE === 'quiz' ? [] : [
   { at: STAGE_AT[0] + 5, kind: 'drum', round: 1, song: 1, about: '8품사 표 · 연습① 단어' }, // 1-1 · 연습① A 뒤
   { at: STAGE_AT[1], kind: 'shoot', round: 1, about: '8품사 단어' }, // 1단계 끝
   { at: STAGE_AT[3], kind: 'shoot', round: 2, hard: true, about: '5품사 청크 (구 · 절) · 고난도' }, // 3단계(단어 · 구 · 절) 끝
-  { at: STAGE_AT[5] + 6, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 2-1 · 2-2 성분 찾기 뒤 (Try 앞)
-  { at: STAGE_AT[7], kind: 'drum', round: 2, song: 'kpop', hard: true, encore: true, about: '5형식 함정 · 보어 모양 · 고난도' }, // 7단계(5형식) 끝 · K-POP + 앙코르
-  { at: STAGE_AT[8], kind: 'kart', round: 2, hard: true, about: '연습④ 형식 · 연습⑥ 끊어 읽기 · 고난도' }, // 8단계(고등 직독직해) 뒤 마지막 복습
+  { at: STAGE_AT[4] + 6, kind: 'kart', round: 1, about: '2-2 Try 뼈대 찾기' }, // 5단계(문장 성분) 2-1 · 2-2 성분 찾기 뒤 (Try 앞)
+  { at: STAGE_AT[6], kind: 'drum', round: 2, song: 'kpop', hard: true, encore: true, about: '5형식 함정 · 보어 모양 · 고난도' }, // 6단계(5형식) 끝 · K-POP + 앙코르
+  { at: STAGE_AT[7], kind: 'kart', round: 2, hard: true, about: '연습④ 형식 · 연습⑥ 끊어 읽기 · 고난도' }, // 7단계(고등 직독직해) 뒤 마지막 복습
 ];
 const GICON = { drum: '🥁', kart: '🏎️', shoot: '🎯' };
 const GNAME = { drum: '품사 드럼', kart: '청크 카트', shoot: '품사 사격장' };
@@ -261,7 +261,6 @@ const TIPS = [
   `<ul><li>① 동사 ○ 먼저 → 주어 뒤 / · 앞 꾸밈은 명사와 함께 밑줄 · 뒤 꾸밈만 ( ) · 보어 형용사 ( ) · 부사절 &lt;△ &gt;</li><li>✂️ 단어 사이를 눌러 칸막이 <b>|</b> 를 넣어요 — 동사(조동사 · not 포함)는 한 덩어리</li></ul>${LEGEND}`,
   `<ul><li>구 = 두 단어 이상 · 주어+동사 ✕ / 절 = 주어+동사 ○ · 접속사가 이끎 · 동사는 절이 될 수 없다</li><li>품사 + 단위 = 청크 이름 (명사구 · 형용사절 · 부사구 …)</li><li>꾸미는 말이 명사 → ( 형용사구 ) · 동사 · 형용사 · 문장 → &lt; 부사구 &gt;</li></ul>${LEGEND}`,
   '<ul><li>관사는 형용사 — 명사와 함께 큰 밑줄</li><li>a / an = 첫 <b>소리</b> · the = 바로 그 · 하나뿐 · 최상급 · 악기</li><li>X = 셀 수 없는 명사 · 운동 · 식사 · 과목 · 언어 · by + 교통 · 본래 목적</li></ul>',
-  '<ul><li>be동사 = 멈춰 있는 말 · 일반동사 = 움직이는 말</li><li>빈 컵(be · 조동사 · 완료 have · 진행 be)은 의문문이면 앞으로 쏙, not 퐁당 · 일반동사는 do · does · did</li><li>✍️ 영작: <b>노란 힌트</b> = 학습지 ( ) 안의 단어 (알맞은 형태로!)</li></ul>',
   '<ul><li>품사 = 신분 · 성분 = 자리 — 동사(V) → 주어(S) → O 또는 C → 나머지 M</li><li>"=" 가 되면 보어(C) · 누구를 · 무엇을이면 목적어(O)</li><li>보어 자리엔 명사 · 형용사만 — 부사 ✕</li></ul>',
   '<ul><li>수식어 ( ) &lt; &gt; 를 걷어내면 뼈대는 딱 다섯 가지 — S V · S V C · S V O · S V O O · S V O C</li><li>2형식 동사 + 형용사 · 4형식 → 3형식 to / for / of · 5형식 보어 모양은 동사가 정한다</li><li>⚠️ 목적어 뒤 for · to + 명사 = 수식어 → 3형식!</li></ul>',
   '<ul><li>📖 고등 모드 3단계: ① 진짜 동사 ○ → ② 그 앞이 주어 / → ③ 뒤꾸밈 ( ) · 부사 &lt; &gt;</li><li>to V · V-ing · p.p. 는 <b>가짜 동사</b> — 시제를 가진 동사만 진짜</li><li>주어가 길어지는 4가지: 뒤 꾸밈 · 동명사 · to부정사 · 명사절 · 가주어 It</li></ul>',

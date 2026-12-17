@@ -820,162 +820,7 @@
    ]
   },
   {
-   "name": "5단계 · 동사와 빈 컵",
-   "icon": "🥤",
-   "sub": "1-5 be동사 vs 일반동사 · 빈 컵 · 의문문 · 부정문 영작",
-   "items": [
-    {
-     "t": "mc",
-     "part": "1-5 동사의 이해",
-     "d": 1,
-     "s": "She / is (tired).   She / works &lt;hard&gt;.",
-     "q": "<b>She is tired.</b> 에서 진짜 뜻을 전달하는 말은?",
-     "o": [
-      "She",
-      "is",
-      "tired",
-      "없다"
-     ],
-     "a": 2,
-     "x": "be동사 = 멈춰 있는 말 — 동작이 없고 상태만 이어 준다. 진짜 뜻은 뒤의 형용사 · 명사(tired)가 전달! / 일반동사 works 는 동사 자체에 뜻이 있다",
-     "sk": "ex"
-    },
-    {
-     "t": "mc",
-     "part": "1-5 빈 컵 친구들",
-     "d": 2,
-     "s": "Can you swim? / I can't swim. · Have you finished? · Was he sleeping?",
-     "q": "다음 중 \"빈 컵\"이 <b>아닌</b> 것은?",
-     "o": [
-      "can · will · should",
-      "완료의 have",
-      "진행형의 be",
-      "study · like 같은 일반동사"
-     ],
-     "a": 3,
-     "x": "빈 컵 = be동사 · 조동사 · 완료의 have · 진행형의 be / 일반동사는 무거운 컵 → do · does · did 를 불러온다",
-     "sk": "ex",
-     "tip": "빈 컵 = 의문문이면 주어 앞으로 쏙, 부정문이면 뒤에 not 퐁당"
-    },
-    {
-     "t": "mc",
-     "part": "1-5 빈 컵 친구들",
-     "d": 2,
-     "s": "He wasn't sleeping.",
-     "q": "청크독해에서 이 문장의 <b>동사 ○</b> 는 어디까지인가요?",
-     "o": [
-      "wasn't",
-      "sleeping",
-      "wasn't sleeping",
-      "He wasn't"
-     ],
-     "a": 2,
-     "x": "★ 컵 + 동사 전체(can swim · have finished · wasn't sleeping)를 한 동그라미 ○ 로!",
-     "sk": "sen"
-    },
-    {
-     "t": "compose",
-     "part": "1-5 영작 2",
-     "d": 2,
-     "ch": [
-      [
-       "n",
-       "My brother"
-      ],
-      [
-       "v",
-       "doesn't get up"
-      ],
-      [
-       "ad",
-       "early"
-      ],
-      [
-       "ad",
-       "on weekends."
-      ]
-     ],
-     "ko": [
-      "내 남동생은",
-      "일어나지 않는다",
-      "일찍",
-      "주말에"
-     ],
-     "hint": [
-      [
-       null,
-       null
-      ],
-      [
-       null,
-       "get",
-       "up"
-      ],
-      [
-       "early"
-      ],
-      [
-       null,
-       null
-      ]
-     ],
-     "given": [
-      "get up early"
-     ],
-     "end": ".",
-     "q": "한글 뜻에 맞게 영어 청크를 빈칸에 쓰세요.",
-     "tip": "의문문 · 부정문은 어떤 컵(be · 조동사 · do)을 쓰는지 먼저 생각해요"
-    },
-    {
-     "t": "compose",
-     "part": "1-5 영작 6",
-     "d": 2,
-     "ch": [
-      [
-       "v",
-       "Can she solve"
-      ],
-      [
-       "n",
-       "the problem"
-      ],
-      [
-       "ad",
-       "by herself?"
-      ]
-     ],
-     "ko": [
-      "그녀는 풀 수 있니",
-      "그 문제를",
-      "혼자서"
-     ],
-     "hint": [
-      [
-       "Can",
-       null,
-       null
-      ],
-      [
-       null,
-       null
-      ],
-      [
-       "by",
-       "herself?"
-      ]
-     ],
-     "given": [
-      "can",
-      "by herself"
-     ],
-     "end": "?",
-     "q": "한글 뜻에 맞게 영어 청크를 빈칸에 쓰세요.",
-     "tip": "의문문 · 부정문은 어떤 컵(be · 조동사 · do)을 쓰는지 먼저 생각해요"
-    }
-   ]
-  },
-  {
-   "name": "6단계 · 문장 성분",
+   "name": "5단계 · 문장 성분",
    "icon": "🪑",
    "sub": "2-1 S · V · O · C · M · 부사의 자리 · 2-2 보어 vs 목적어 · Try 뼈대 · 연습③ 품사 + 성분",
    "items": [
@@ -1257,7 +1102,7 @@
    ]
   },
   {
-   "name": "7단계 · 문장의 5형식",
+   "name": "6단계 · 문장의 5형식",
    "icon": "🏛️",
    "sub": "3-1 다섯 가지 뼈대 · 3-2 형식을 정하는 동사 · 연습④ 몇 형식 · 연습⑤ 고르기 · 영작",
    "items": [
@@ -1550,7 +1395,7 @@
    ]
   },
   {
-   "name": "8단계 · 고등 직독직해",
+   "name": "7단계 · 고등 직독직해",
    "icon": "📖",
    "sub": "4-1 고등 모드 3단계 · 진짜 동사 vs 가짜 동사 · 4-2 긴 주어 4가지 · 연습⑥ 끊어 읽기 · 연습⑦ 지문",
    "items": [
