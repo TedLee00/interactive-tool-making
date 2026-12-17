@@ -29,8 +29,8 @@ function wrapText(g, text, maxW) {
 }
 const toks = (en) => en.split(/\s+/).map((w) => w.replace(/[.,!?]+$/g, '')).filter(Boolean);
 /** 🎯 품사 레슨 사격장: 라운드마다 지시된 품사(1판) · 5품사 청크(2판)만 쏜다 — list: [{ target, pool: 'pos'|'chunks', sec }], bank: { pos, chunks, ko } */
-export function playShootPos({ list = [], bank = {}, round = 1, rounds = 2, title = '🎯 품사 사격장', need = 5, prizeNote = '' } = {}) {
-  return playShoot({ les: { rnd: list, bank, round, rounds, title, need, prizeNote } });
+export function playShootPos({ list = [], bank = {}, round = 1, rounds = 2, title = '🎯 품사 사격장', need = 5, prizeNote = '', hard = false } = {}) {
+  return playShoot({ les: { rnd: list, bank, round, rounds, title, need, prizeNote, hard } });
 }
 export function playShoot({ ext = null, les = null } = {}) {
   const ROUNDS = les ? les.rnd : BASE_ROUNDS; const data = les ? les.bank : BASE_DATA;
@@ -179,7 +179,7 @@ export function playShoot({ ext = null, les = null } = {}) {
           if (pops.every((t) => Math.abs(t.x - c) > r * 2 + 16)) x = c;
         }
         if (x === null) return;
-        S.targets.push({ kind: 'pop', label, good, x, y: ctx.H * 0.8, base: ctx.H * 0.8, up: 0, life: ext ? 3.4 : 2.4 - lvl * 0.12, r, t: 0, alive: true });
+        S.targets.push({ kind: 'pop', label, good, x, y: ctx.H * 0.8, base: ctx.H * 0.8, up: 0, life: ext ? 3.4 : (2.4 - lvl * 0.12) * (les?.hard ? 0.75 : 1), r, t: 0, alive: true });
       }
 
       function shoot(p) {
@@ -396,7 +396,7 @@ export function playShoot({ ext = null, les = null } = {}) {
           S.pops.forEach((q) => { q.life -= dt; }); S.pops = S.pops.filter((q) => q.life > 0);
           S.spawnT -= dt;
           const alive = S.targets.filter((t) => t.alive).length;
-          if (S.spawnT <= 0 && alive < (ORDER ? 4 : ext ? 8 : 6)) { spawn(); S.spawnT = ORDER ? 1.1 : ext ? 0.5 : Math.max(0.45, 0.78 - S.round * 0.08); }
+          if (S.spawnT <= 0 && alive < (ORDER ? 4 : ext ? 8 : 6)) { spawn(); S.spawnT = ORDER ? 1.1 : ext ? 0.5 : Math.max(0.45, 0.78 - S.round * 0.08) * (les?.hard ? 0.8 : 1); }
           S.targets.forEach((t) => {
             t.t += dt;
             if (t.kind === 'snack') { t.x += t.vx * dt; t.ty = t.y + Math.sin(t.t * 7) * 16; /* 더 빠르고 작고, 위아래로 출렁 */ if (t.x < -70 || t.x > ctx.W + 70) t.alive = false; }

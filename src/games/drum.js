@@ -179,15 +179,15 @@ function encore2Sorry(acc) {
     ov.querySelector('#sOk').onclick = () => { ov.remove(); res(); };
   });
 }
-function encoreAsk(score) {
+function encoreAsk(score, lesson = false) {
   return new Promise((res) => {
     const ov = document.createElement('div');
     ov.className = 'encore-ask';
     ov.innerHTML = `<div class="mg-card"><div class="kicker">ENCORE!</div><h2>🎤 앙코르 찬스!</h2>
-      <p class="sub">${score.toLocaleString()}점 — 10만 점 돌파! 한 곡 골라요</p>
-      <ol><li><span class="hk r">🔥 더 빠르게</span> 연주 4구간 · 퀴즈 3번</li><li><span class="hk y">➕ 보너스</span> 드럼 점수에 그대로 더해져요</li></ol>
+      <p class="sub">${lesson ? `${score.toLocaleString()}점 — 관객들이 앙코르를 외쳐요! 한 곡 골라요` : `${score.toLocaleString()}점 — 10만 점 돌파! 한 곡 골라요`}</p>
+      <ol><li><span class="hk r">🔥 더 빠르게</span> 연주 4구간${lesson ? ' · 퀴즈 없이 연주만' : ' · 퀴즈 3번'}</li><li><span class="hk y">➕ 보너스</span> 드럼 점수에 그대로 더해져요</li></ol>
       <div class="enc-pick"><button class="primary big" id="eF">🎸 펑키<small>난이도 ★★★★ · 통통 튀는 펑키</small></button><button class="primary big rock" id="eR">🤘 록<small>난이도 ★★★★ · 신나는 록</small></button></div>
-      <p class="sub" style="margin:8px 0 0">🎧 정확도 80% 이상이면 <b class="red">K-POP 앵앵콜</b>이 열려요!</p>
+      ${lesson ? '' : '<p class="sub" style="margin:8px 0 0">🎧 정확도 80% 이상이면 <b class="red">K-POP 앵앵콜</b>이 열려요!</p>'}
       <button class="ghost" id="eN" style="margin-top:8px;width:100%">여기까지 할래요</button></div>`;
     document.body.appendChild(ov);
     ov.querySelector('#eF').onclick = () => { ov.remove(); res('encore'); };
@@ -196,8 +196,15 @@ function encoreAsk(score) {
   });
 }
 /** 📚 레슨 모드 (정관중 L7·8 앱): 곡을 30% 길게 · 문법 퀴즈 4번(각 1분, 푸는 동안 연주 멈춤) · 정답이면 드럼 솔로 + 환호 */
-export function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], quizSec = 60, prizeNote = '', words = null, gramLabel = 'to부정사 · 비인칭 it · 수여동사 · 시간 접속사', title = '', noteHow = '', quizLabel = '' } = {}) {
-  return playDrumSong({ song, ext: { round, rounds, quizzes, quizSec, prizeNote, words, gramLabel, title, noteHow, quizLabel } });
+export async function playDrumLesson({ song = 1, round = 1, rounds = 3, quizzes = [], quizSec = 60, prizeNote = '', words = null, gramLabel = 'to부정사 · 비인칭 it · 수여동사 · 시간 접속사', title = '', noteHow = '', quizLabel = '', hard = false, encore = false } = {}) {
+  const ext = { round, rounds, quizzes, quizSec, prizeNote, words, gramLabel, title, noteHow, quizLabel, hard };
+  const r = await playDrumSong({ song, ext });
+  if (!encore || r.quit) return r;
+  // 🎤 레슨 앙코르: 본 곡이 끝나면 한 곡 골라 더 (퀴즈 없이 연주만 · 점수는 이어서 더해짐)
+  const pickSong = await encoreAsk(r.score, true); if (!pickSong) return r;
+  const r2 = await playDrumSong({ song: pickSong, base: r.score, ext: { ...ext, quizzes: [], encore: true, title: pickSong === 'rock' ? '🤘 앙코르 록' : '🎸 앙코르 펑키' } });
+  if (r2.quit) return r;
+  return { ...r, score: r2.score, encore: pickSong };
 }
 function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
   let SONG = SONGS[song] || SONGS[1];
@@ -205,8 +212,9 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
   if (ext) { // 곡 길이 (기본의 1.2배 → 원장님 요청으로 20% 줄여 0.96배) · 단계(속도)도 같은 비율로 · 퀴즈 5번을 고르게
     const LEN = 1.2 * 0.8;
     const bars = Math.round(SONG.bars * LEN);
-    const nq = ext.quizzes.length || 5;
+    const nq = ext.encore ? 0 : ext.quizzes.length || 5;
     SONG = { ...SONG, bars, tiers: SONG.tiers.map((t) => Math.round(t * LEN)), quizAt: Array.from({ length: nq }, (_, k) => Math.round(bars * (0.14 + (0.7 * k) / Math.max(1, nq - 1)))) };
+    if (ext.hard) SONG = { ...SONG, falls: SONG.falls.map((f) => f * 0.9), extra: SONG.extra.map((x) => x + 1), easyStart: false }; // 🔥 2회차: 더 빨리 떨어지고 음표도 더 많이
   }
   applySong(SONG);
   const isEncore = !ext && (song === 'encore' || song === 'rock' || song === 'kpop');
@@ -215,13 +223,13 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
     id: 'drum',
     rankId: ext ? false : undefined,
     rewardHTML: ext ? (r) => `<span class="co">📚 문법 <b>${r.qOk}/${r.qN}</b> 정답</span>` : undefined,
-    title: ext ? `${ext.title || '🥁 문법 드럼'} ${ext.round}/${ext.rounds}` : isKpop ? '🎧 앵앵콜 K-POP' : isRock ? '🤘 앙코르 록' : isEncore ? '🎤 앙코르 드럼' : '🥁 품사 드럼',
-    subtitle: ext ? `${SONG.title.replace(/^\S+\s/, '')} · 연주하다가 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번!` : isKpop ? '난이도 ★★★★★ · K-POP — 연주 4구간' : isRock ? '난이도 ★★★★ · 신나는 록 — 연주 4구간' : isEncore ? '난이도 ★★★★ · 통통 튀는 펑키 — 연주 4구간' : `${SONG.title} · 단어가 북에 닿을 때 쿵! 짝!`,
+    title: ext ? (ext.encore ? ext.title : `${ext.title || '🥁 문법 드럼'} ${ext.round}/${ext.rounds}`) : isKpop ? '🎧 앵앵콜 K-POP' : isRock ? '🤘 앙코르 록' : isEncore ? '🎤 앙코르 드럼' : '🥁 품사 드럼',
+    subtitle: ext ? (ext.encore ? `${SONG.title.replace(/^\S+\s/, '')} · 난이도 ★★★★ · 퀴즈 없이 연주만!` : `${SONG.title.replace(/^\S+\s/, '')}${ext.hard ? ' · 난이도 ★★★★★' : ''} · 연주하다가 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번!`) : isKpop ? '난이도 ★★★★★ · K-POP — 연주 4구간' : isRock ? '난이도 ★★★★ · 신나는 록 — 연주 4구간' : isEncore ? '난이도 ★★★★ · 통통 튀는 펑키 — 연주 4구간' : `${SONG.title} · 단어가 북에 닿을 때 쿵! 짝!`,
     howto: ext ? [
       '<span class="hk r">🥁 북에 닿을 때</span> 그 품사 버튼을 <b>쿵!</b>',
-      `<span class="hk y">📚 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번</span> ${ext.gramLabel}`,
+      ext.encore ? '<span class="hk y">🎤 앙코르</span> 퀴즈 없이 연주만 — 점수는 드럼 점수에 그대로 더해져요' : `<span class="hk y">📚 ${ext.quizLabel || '문법'} 퀴즈 ${ext.quizzes.length || 5}번</span> ${ext.gramLabel}`,
       ext.noteHow || '<span class="hk c">🔤 학습지 단어 노트</span> 영어 ↔ 한글 — 치면 뜻이 바뀌어요!',
-      '<span class="hk p">⏱ 한 문제 1분</span> 푸는 동안 연주는 잠깐 멈춤 · 정답이면 <b>🥁 드럼 솔로 + 환호!</b>',
+      ext.encore ? '' : '<span class="hk p">⏱ 한 문제 1분</span> 푸는 동안 연주는 잠깐 멈춤 · 정답이면 <b>🥁 드럼 솔로 + 환호!</b>',
       ext.prizeNote ? `<span class="hk g">🏆 상품</span> ${ext.prizeNote}` : '',
     ].filter(Boolean) : [
       '<span class="hk r">🥁 북에 닿을 때</span> 그 품사 버튼을 <b>쿵!</b>',

@@ -1929,6 +1929,268 @@
    }
   ]
  },
+ "drumWords2": {
+  "명사": [
+   {
+    "en": "alternative",
+    "ko": "대안",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "representative",
+    "ko": "대표자",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "objective",
+    "ko": "목표",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "perspective",
+    "ko": "관점",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "initiative",
+    "ko": "주도권",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "analysis",
+    "ko": "분석",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "consequence",
+    "ko": "결과",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "phenomenon",
+    "ko": "현상",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "necessity",
+    "ko": "필요성",
+    "alt": "명사 noun"
+   },
+   {
+    "en": "hypothesis",
+    "ko": "가설",
+    "alt": "명사 noun"
+   }
+  ],
+  "동사": [
+   {
+    "en": "lengthen",
+    "ko": "늘이다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "clarify",
+    "ko": "명확히 하다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "emphasize",
+    "ko": "강조하다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "resemble",
+    "ko": "닮다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "deserve",
+    "ko": "~할 만하다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "acquire",
+    "ko": "얻다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "endure",
+    "ko": "견디다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "imply",
+    "ko": "암시하다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "ensure",
+    "ko": "보장하다",
+    "alt": "동사 verb"
+   },
+   {
+    "en": "interpret",
+    "ko": "해석하다",
+    "alt": "동사 verb"
+   }
+  ],
+  "형용사": [
+   {
+    "en": "friendly",
+    "ko": "친절한",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "lonely",
+    "ko": "외로운",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "costly",
+    "ko": "값비싼",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "elderly",
+    "ko": "나이 든",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "lively",
+    "ko": "활기찬",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "likely",
+    "ko": "~할 것 같은",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "reluctant",
+    "ko": "꺼리는",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "considerate",
+    "ko": "사려 깊은",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "inevitable",
+    "ko": "피할 수 없는",
+    "alt": "형용사 adj."
+   },
+   {
+    "en": "worthwhile",
+    "ko": "가치 있는",
+    "alt": "형용사 adj."
+   }
+  ],
+  "부사": [
+   {
+    "en": "nevertheless",
+    "ko": "그럼에도",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "therefore",
+    "ko": "그러므로",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "moreover",
+    "ko": "게다가",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "otherwise",
+    "ko": "그렇지 않으면",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "hardly",
+    "ko": "거의 ~않다",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "seldom",
+    "ko": "좀처럼 ~않는",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "merely",
+    "ko": "단지",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "thereby",
+    "ko": "그것에 의해",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "furthermore",
+    "ko": "더욱이",
+    "alt": "부사 adv."
+   },
+   {
+    "en": "scarcely",
+    "ko": "거의 ~않다",
+    "alt": "부사 adv."
+   }
+  ],
+  "접속사": [
+   {
+    "en": "whereas",
+    "ko": "~인 반면",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "unless",
+    "ko": "~하지 않으면",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "although",
+    "ko": "비록 ~지만",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "whether",
+    "ko": "~인지 아닌지",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "once",
+    "ko": "일단 ~하면",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "provided",
+    "ko": "~라면",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "as long as",
+    "ko": "~하는 한",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "even though",
+    "ko": "비록 ~지만",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "so that",
+    "ko": "~하도록",
+    "alt": "접속사 conj."
+   },
+   {
+    "en": "now that",
+    "ko": "~이니까",
+    "alt": "접속사 conj."
+   }
+  ]
+ },
  "drumQ": [
   [
    {
@@ -2006,156 +2268,78 @@
   ],
   [
    {
-    "s": "___ hour · ___ honest man · ___ MP3",
-    "q": "빈칸에 알맞은 관사는?",
+    "s": "He made me <u>happy</u>. · He made me <u>a cake</u>.",
+    "q": "두 문장의 형식은 차례로?",
     "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 1,
-    "x": "첫 <b>소리</b>가 모음 → an"
-   },
-   {
-    "s": "___ uniform · ___ European · ___ one-way ticket",
-    "q": "빈칸에 알맞은 관사는?",
-    "o": [
-     "a",
-     "an",
-     "the",
-     "X"
+     "5형식 · 4형식",
+     "4형식 · 5형식",
+     "2형식 · 3형식",
+     "5형식 · 3형식"
     ],
     "a": 0,
-    "x": "첫 소리가 자음(유 · 원) → a"
+    "x": "me = happy → 5형식 / me ≠ cake → 4형식"
    },
    {
-    "s": "My brother plays ___ violin.",
-    "q": "빈칸에 알맞은 관사는?",
+    "s": "My uncle made a wooden chair for my little sister.",
+    "q": "몇 형식?",
     "o": [
-     "a",
-     "an",
-     "the",
-     "X"
+     "1형식",
+     "2형식",
+     "3형식",
+     "4형식",
+     "5형식"
     ],
     "a": 2,
-    "x": "악기 → the"
+    "x": "함정! 목적어 뒤 for + 명사는 수식어 → <b>3형식</b>"
    },
    {
-    "s": "I usually go to ___ bed around midnight.",
-    "q": "빈칸에 알맞은 관사는?",
+    "s": "The milk in the fridge went bad.",
+    "q": "몇 형식?",
     "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 3,
-    "x": "본래 목적 (go to school / bed) → X"
-   },
-   {
-    "s": "___ sun · ___ Earth",
-    "q": "빈칸에 알맞은 관사는?",
-    "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 2,
-    "x": "하나뿐인 것 → the"
-   },
-   {
-    "s": "He goes to work by ___ subway.",
-    "q": "빈칸에 알맞은 관사는?",
-    "o": [
-     "a",
-     "an",
-     "the",
-     "X"
-    ],
-    "a": 3,
-    "x": "by + 교통 → X"
-   }
-  ],
-  [
-   {
-    "s": "<u>Music</u> makes me happy every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 0,
-    "x": "동사 makes 앞 → <b>S</b>"
-   },
-   {
-    "s": "Music makes <u>me</u> happy every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 2,
-    "x": "누구를? → <b>O</b>"
-   },
-   {
-    "s": "Music makes me <u>happy</u> every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 3,
-    "x": "me = happy → <b>C</b>"
-   },
-   {
-    "s": "Music makes me happy <u>every day</u>.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
-    ],
-    "a": 4,
-    "x": "꾸며 주는 장식 → <b>M</b>"
-   },
-   {
-    "s": "Music <u>makes</u> me happy every day.",
-    "q": "밑줄 친 자리의 성분은?",
-    "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
+     "1형식",
+     "2형식",
+     "3형식",
+     "4형식",
+     "5형식"
     ],
     "a": 1,
-    "x": "~한다 → <b>V</b>"
+    "x": "in the fridge 는 수식어 · go + 형용사 보어 → <b>2형식</b>"
    },
    {
-    "s": "<u>(tall)</u> 처럼 명사 앞에서 꾸미는 형용사",
-    "q": "이 자리의 성분은?",
+    "s": "There are many beautiful temples in Gyeongju.",
+    "q": "이 문장의 주어는?",
     "o": [
-     "S",
-     "V",
-     "O",
-     "C",
-     "M"
+     "There",
+     "temples",
+     "Gyeongju",
+     "many"
     ],
-    "a": 4,
-    "x": "명사 앞 tall(형용사)도 <b>M</b> — 자리를 바꿔 들어갈 수 없다!"
+    "a": 1,
+    "x": "There is/are 는 뒤의 명사가 주어 → <b>temples</b>"
+   },
+   {
+    "s": "The teacher told us ( ? ) quiet.",
+    "q": "빈칸에 알맞은 말은?",
+    "o": [
+     "be",
+     "to be",
+     "being",
+     "been"
+    ],
+    "a": 1,
+    "x": "tell + 목적어 + <b>to부정사</b> (5형식)"
+   },
+   {
+    "s": "I heard someone ( ? ) my name.",
+    "q": "빈칸에 알맞은 말은?",
+    "o": [
+     "to call",
+     "call",
+     "calls",
+     "to calling"
+    ],
+    "a": 1,
+    "x": "지각동사 hear + 목적어 + <b>동사원형</b>"
    }
   ]
  ],
@@ -2600,22 +2784,22 @@
    {
     "target": "형용사구",
     "pool": "chunks",
-    "sec": 22
+    "sec": 20
    },
    {
     "target": "부사구",
     "pool": "chunks",
-    "sec": 22
+    "sec": 20
    },
    {
     "target": "명사절",
     "pool": "chunks",
-    "sec": 22
+    "sec": 20
    },
    {
     "target": "부사절",
     "pool": "chunks",
-    "sec": 22
+    "sec": 20
    }
   ]
  ]
