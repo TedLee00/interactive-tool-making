@@ -26,8 +26,8 @@ async function kartImages(name) {
 }
 
 /** 📚 레슨 모드 (정관중 L7·8 앱): 품사 레인 없이 퀴즈 존 4곳 = 본문 핵심 문장 영작(빈칸 2~3개 · 객관식) */
-export function playKartLesson({ charId = 'bboy', name = '나', round = 1, rounds = 3, quizzes = [], lanes = [], quizSec = 60, prizeNote = '', title = '', quizHow = '', laneHow = '', qName = '' } = {}) {
-  return playKart({ charId, name, ext: { round, rounds, quizzes, lanes, quizSec, prizeNote, title, quizHow, laneHow, qName } });
+export function playKartLesson({ charId = 'bboy', name = '나', round = 1, rounds = 3, quizzes = [], lanes = [], quizSec = 60, prizeNote = '', title = '', quizHow = '', laneHow = '', qName = '', hard = false } = {}) {
+  return playKart({ charId, name, ext: { round, rounds, quizzes, lanes, quizSec, prizeNote, title, quizHow, laneHow, qName, hard } });
 }
 export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {}) {
   return openGame({
@@ -79,7 +79,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
       const PEDS = [{ d: Math.round(L * 0.27), kind: 'young', sp: 235, x: -30, on: false, wait: false, done: false, dir: 1 },
         { d: Math.round(L * 2 / 3), kind: 'old', sp: 94, /* 늙크크: 느릿느릿 + 가운데서 한 번 멈춤 */ x: -30, on: false, wait: false, done: false, dir: 1 }];
       // legacy ↓
-      for (let d = 950; d < L - 450; d += 300 + rnd() * 160) { const k = (rnd() * 2 - 1) * .36; BAN.push({d, k, gone: false}); if (rnd() < .35) BAN.push({d: d + 26, k: k + (k > 0 ? -.2 : .2), gone: false}); }
+      for (let d = 950; d < L - 450; d += (ext?.hard ? 220 + rnd() * 110 : 300 + rnd() * 160)) { const k = (rnd() * 2 - 1) * .36; BAN.push({d, k, gone: false}); if (rnd() < .35) BAN.push({d: d + 26, k: k + (k > 0 ? -.2 : .2), gone: false}); }
     [2300, 5000, 7700, 10200, 12800, 15900, 18400, 20500].forEach((d, i) => TAC.push({d: Math.round(d * LS), k: [-.28, .3, -.05, .26, -.2, .12, -.3, .22][i], gone: false}));
     BAN.forEach(b => { if (Math.abs(b.d - WALL.d) < 260 || PEDS.some(q => Math.abs(b.d - q.d) < 220)) b.gone = true; });
     // keep tacos clear of bananas
@@ -98,7 +98,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
       BAN.forEach((b) => { if (QZ.some((z) => Math.abs(b.d - z.d) < 240)) b.gone = true; });
       // 🛣️ 품사 레인: 길이 3줄로 나뉘고 줄마다 품사 이름. 위에 나온 단어의 품사 레인으로 지나가면 부스터!
       // 🌧️ 빗길 구간: 길이 미끄러워 악셀을 밟으면 차가 흔들리고 미끄러진다 → 악셀을 떼는 게 안전
-      const RAIN = { d0: Math.round(L * 0.355), d1: Math.round(L * 0.425) };
+      const RAIN = { d0: Math.round(L * 0.355), d1: Math.round(L * (ext?.hard ? 0.5 : 0.425)) }; // 🔥 레슨 2회차: 빗길이 두 배 길게
       const inRain = (d) => d > RAIN.d0 && d < RAIN.d1;
       let rainShown = false;
       const LANE_LEN = 900;
@@ -133,6 +133,7 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
         mk({ id: 's', name: 'B-BOY', col: '#28A064', img: 'skate', base: 251, x: W / 2 + RW * 0.2, d: START - 70, lane0: 0.15, hits: 1 }),
         // 6번째 라이벌: 퀵보드 타는 디스코 태오 (작고 날쌔서 출발이 빠름)
         mk({ id: 'k', name: '퀵보드 태오', col: '#7B5CD6', img: 'kick', base: 260, x: W / 2, d: START - 200, lane0: 0, hits: 1, role: 'chase' })]; // 🏁 라이벌: 끝까지 1등 다툼
+      if (ext?.hard) R.forEach((r) => { if (!r.me) r.base = Math.round(r.base * 1.06); }); // 🔥 레슨 2회차: 상대 카트가 더 빠름 · 바나나도 더 많이
       const ME = R[0];
       let gauge = 1, accel = false;
       const FUEL_SEC = 10, REGEN_SEC = 9, // 악셀 게이지: 10초 동안 쓸 수 있음 (지난번 7초보다 30% 더 천천히) // 게이지가 천천히 줄고 조금 더 빨리 참 (원래 3.36초 / 12초)
@@ -505,8 +506,8 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
         const box = document.createElement('div');
         box.className = 'mg-freeze lesson';
         box.innerHTML = `<div class="fz-head"><b>✍️ ${ext.qName || '영작'} 퀴즈 ${quizzes.n + 1}/${ext.quizzes.length} · 순간정지!</b><span>${q.src || ''} · 맞히면 ⚡ 게이지 +60%</span></div>
-          <div class="card q"><p class="kq-ko">${q.ko}</p><p class="kq-en">${q.html}</p><p class="kq-ask">${q.ask || `빈칸 ${q.blanks}개에 들어갈 말로 알맞은 것은?`}</p>
-          <div class="kq-o">${q.opts.map((o, i) => `<button class="opt" data-i="${i}"><b>${'①②③④⑤'[i]}</b> ${o}</button>`).join('')}</div></div><div class="fz-timer"><b class="fz-sec">${ext.quizSec}</b><i class="fz-bar" style="animation-duration:${ext.quizSec}s"></i></div>`;
+          <div class="card q"><p class="kq-ask qa"><b class="qn">Q</b>${q.ask || `빈칸 ${q.blanks}개에 들어갈 말로 알맞은 것은?`}</p><div class="dq-lbl">📖 문장</div><p class="kq-en">${q.html}</p><p class="kq-ko"><b>해석</b> ${q.ko}</p>
+          <div class="dq-lbl ok">✅ 보기 — 하나를 누르세요</div><div class="kq-o">${q.opts.map((o, i) => `<button class="opt" data-i="${i}"><b>${'①②③④⑤'[i]}</b> ${o}</button>`).join('')}</div></div><div class="fz-timer"><b class="fz-sec">${ext.quizSec}</b><i class="fz-bar" style="animation-duration:${ext.quizSec}s"></i></div>`;
         const t0q = performance.now();
         const tick = setInterval(() => { const el = box.querySelector('.fz-sec'); if (!el || settled) return clearInterval(tick); const left = Math.max(0, ext.quizSec - (performance.now() - t0q) / 1000); el.textContent = Math.ceil(left); el.classList.toggle('low', left <= 10); }, 200);
         E.layer.appendChild(box);
