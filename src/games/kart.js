@@ -506,8 +506,8 @@ export function playKart({ charId = 'bboy', name = '나', used, ext = null } = {
         const box = document.createElement('div');
         box.className = 'mg-freeze lesson';
         box.innerHTML = `<div class="fz-head"><b>✍️ ${ext.qName || '영작'} 퀴즈 ${quizzes.n + 1}/${ext.quizzes.length} · 순간정지!</b><span>${q.src || ''} · 맞히면 ⚡ 게이지 +60%</span></div>
-          <div class="card q"><p class="kq-ko">${q.ko}</p><p class="kq-en">${q.html}</p><p class="kq-ask">${q.ask || `빈칸 ${q.blanks}개에 들어갈 말로 알맞은 것은?`}</p>
-          <div class="kq-o">${q.opts.map((o, i) => `<button class="opt" data-i="${i}"><b>${'①②③④⑤'[i]}</b> ${o}</button>`).join('')}</div></div><div class="fz-timer"><b class="fz-sec">${ext.quizSec}</b><i class="fz-bar" style="animation-duration:${ext.quizSec}s"></i></div>`;
+          <div class="card q"><p class="kq-ask qa"><b class="qn">Q</b>${q.ask || `빈칸 ${q.blanks}개에 들어갈 말로 알맞은 것은?`}</p><div class="dq-lbl">📖 문장</div><p class="kq-en">${q.html}</p><p class="kq-ko"><b>해석</b> ${q.ko}</p>
+          <div class="dq-lbl ok">✅ 보기 — 하나를 누르세요</div><div class="kq-o">${q.opts.map((o, i) => `<button class="opt" data-i="${i}"><b>${'①②③④⑤'[i]}</b> ${o}</button>`).join('')}</div></div><div class="fz-timer"><b class="fz-sec">${ext.quizSec}</b><i class="fz-bar" style="animation-duration:${ext.quizSec}s"></i></div>`;
         const t0q = performance.now();
         const tick = setInterval(() => { const el = box.querySelector('.fz-sec'); if (!el || settled) return clearInterval(tick); const left = Math.max(0, ext.quizSec - (performance.now() - t0q) / 1000); el.textContent = Math.ceil(left); el.classList.toggle('low', left <= 10); }, 200);
         E.layer.appendChild(box);

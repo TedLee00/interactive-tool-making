@@ -498,8 +498,9 @@ function playDrumSong({ song = 1, base = 0, ext = null } = {}) {
           S.paused = true; S.pauseLast = clock();
           S.quiz = { ...Q, tEnd: clock() + ext.quizSec, hideBy: 0, dur: ext.quizSec, done: false }; S.qN++;
           qLayer.innerHTML = `<div class="dq-card lesson"><div class="dq-t">📚 ${ext.quizLabel || '문법'} QUIZ ${S.qN}/${QUIZ_AT.length} <span class="dq-tag">${Q.tag || ''}</span> <small>연주는 잠깐 멈춤 · 맞히면 🥁 드럼 솔로 + 환호!</small></div>
-            <div class="dq-s">${Q.sentHTML}</div>
-            <div class="dq-q">${Q.ask}</div>
+            <div class="dq-q qa"><b class="qn">Q</b>${Q.ask}</div>
+            <div class="dq-lbl">📖 문장</div><div class="dq-s">${Q.sentHTML}</div>
+            <div class="dq-lbl ok">✅ 보기 — 하나를 누르세요</div>
             <div class="dq-o col">${Q.opts.map((o) => `<button data-p="${o.v}">${o.label}</button>`).join('')}</div>
             <div class="dq-x"></div>
             <div class="dq-timer"><b class="dq-sec">${ext.quizSec}</b><div class="dq-bar"><i></i></div></div></div>`;

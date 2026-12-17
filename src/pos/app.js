@@ -299,28 +299,37 @@ function question() {
   const SEC = secOf(q);
   const head = `<div class="qtag"><span class="l stg${it.st}">${STAGES[it.st].icon} ${it.st + 1}단계</span>${q.part ? `<span class="pt-part">📄 ${esc(q.part)}</span>` : ''}<span>${TNAME[q.t]}</span><span class="lv lv${Math.min(lv, 2) + 1}">${LAB[lv]}</span><span class="pt">${base}점</span><em>${S.i + 1}번</em></div>`;
   let body = ''; let prompt = '';
+  // 🧭 화면 순서: ❓ 문제(발문) → 📖 제시문(문장 · 예문 · 지문) → 💡 참고(문제 아님) → ✅ 답하는 곳(보기)
+  const SK = { sen: '📖 문장', ex: '📖 예문', pas: '📖 지문' };
+  const askHTML = `<div class="qask"><b class="qn">Q</b><p>${q.q}</p></div>`;
+  const senHTML = q.s ? `<div class="sbox ${q.sk || 'sen'}"><span class="slbl">${SK[q.sk] || '📖 문장'}</span><div class="sen">${q.s}</div></div>` : '';
+  const tipHTML = q.tip ? `<p class="qtip"><b>💡 참고</b> ${q.tip}</p>` : '';
+  const olbl = (t) => `<div class="olbl">✅ ${t}</div>`;
   if (q.t === 'pick' || q.t === 'mc') {
-    prompt = `<p class="ask">${q.q}</p><div class="sen">${q.s}</div>`;
-    body = q.t === 'pick'
+    prompt = askHTML + senHTML + tipHTML;
+    body = olbl(`보기 — 알맞은 것 <b>하나</b>를 누르세요`) + (q.t === 'pick'
       ? `<div class="opts p8">${q.o.map((o, k) => `<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}</div>`
-      : `<div class="opts col">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${CIRC[k]}</b> ${o}</button>`).join('')}</div>`;
+      : `<div class="opts col">${q.o.map((o, k) => `<button class="opt" data-k="${k}"><b>${CIRC[k]}</b> ${o}</button>`).join('')}</div>`);
   } else if (q.t === 'grid') {
-    prompt = `<p class="ask">${q.q}</p><div class="sen">${q.s}</div>`;
-    body = q.rows.map((row, r) => `<div class="grow" style="--n:${row.length}"><small>${esc((q.rl || ['품사', '단위'])[r])}</small>${row.map((o, k) => `<button class="gsel" data-r="${r}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`).join('')
+    const RL = q.rl || ['품사', '단위'];
+    prompt = askHTML + senHTML + tipHTML;
+    body = olbl(`줄마다 하나씩 고르세요 — ${RL.map((x) => `<b>${esc(x)}</b>`).join(' → ')}`)
+      + q.rows.map((row, r) => `<div class="grow" style="--n:${row.length}"><small>${esc(RL[r])}</small>${row.map((o, k) => `<button class="gsel" data-r="${r}" data-k="${k}">${esc(o)}</button>`).join('')}</div>`).join('')
       + '<button class="primary" id="gok" disabled>확인</button>';
   } else if (q.t === 'multi') {
-    prompt = `<p class="ask">${q.q}</p>`;
-    body = `<div class="multi ${q.short ? 'short' : ''}">${q.rows.map((row, r) => `<div class="mrow"><div class="mw">${row.w}</div><div class="mopts" style="--n:${(row.o || q.opts).length}">${(row.o || q.opts).map((o, k) => `<button class="msel" data-r="${r}" data-k="${k}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
+    prompt = askHTML + senHTML + tipHTML;
+    body = olbl(`<b>${q.rows.length}줄</b> 모두 — 줄마다 알맞은 것을 하나씩 누르고 [확인]`)
+      + `<div class="multi ${q.short ? 'short' : ''}">${q.rows.map((row, r) => `<div class="mrow"><div class="mw"><i class="mno">${r + 1}</i>${row.w}</div><div class="mopts" style="--n:${(row.o || q.opts).length}">${(row.o || q.opts).map((o, k) => `<button class="msel" data-r="${r}" data-k="${k}">${esc(o)}</button>`).join('')}</div></div>`).join('')}</div>
       <button class="primary" id="mok" disabled>확인</button>`;
   } else if (q.t === 'split') {
     const W = words(q);
-    prompt = `<p class="ask">${q.q}</p><p class="ko-hint">💡 ${esc(q.ko)}</p>`;
-    body = `<div class="split">${W.map((w, k) => `<span class="w">${esc(w)}</span>${k < W.length - 1 ? `<button class="gap" data-g="${k}" aria-label="칸막이"></button>` : ''}`).join('')}</div>
-      <p class="muted sm">단어 사이를 누르면 칸막이 <b>|</b> 가 생겨요 · 다시 누르면 지워져요</p><button class="primary" id="sok">확인</button>`;
+    prompt = askHTML + tipHTML;
+    body = olbl('단어 사이를 눌러 칸막이 <b>|</b> 를 넣으세요 (다시 누르면 지워져요)') + `<div class="split">${W.map((w, k) => `<span class="w">${esc(w)}</span>${k < W.length - 1 ? `<button class="gap" data-g="${k}" aria-label="칸막이"></button>` : ''}`).join('')}</div>
+      <p class="qtip"><b>💡 해석 (참고)</b> ${esc(q.ko)}</p><button class="primary" id="sok">확인</button>`;
   } else {
-    prompt = `<p class="ask">${q.q}</p>${q.given ? `<p class="ko-hint">📄 학습지 힌트 ( ${q.given.map(esc).join(', ')} )</p>` : ''}`;
+    prompt = askHTML + tipHTML + (q.given ? `<p class="qtip"><b>📄 학습지 힌트</b> ( ${q.given.map(esc).join(', ')} )</p>` : '');
     const hintRow = (n) => `<div class="chint">${(q.hint ? q.hint[n] : q.ch[n][1].split(' ').map(() => null)).map((h) => (h ? `<b>${esc(h.replace(/[?.]$/, ''))}</b>` : '<i></i>')).join('')}</div>`;
-    body = `<div class="comp">${q.ch.map(([k], n) => `<div class="crow"><span class="cko ck-${k}">${esc(q.ko[n])}</span><div class="cin"><input data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false">${hintRow(n)}</div></div>`).join('')}</div>
+    body = olbl('왼쪽 한글 청크를 보고, 오른쪽 칸에 영어로 쓰세요') + `<div class="comp">${q.ch.map(([k], n) => `<div class="crow"><span class="cko ck-${k}">${esc(q.ko[n])}</span><div class="cin"><input data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false">${hintRow(n)}</div></div>`).join('')}</div>
       <p class="muted sm">▢ 한 칸 = 단어 하나 · <b class="hl">노란 힌트</b> = 학습지에 주어진 단어 (알맞은 형태로) · 문장 끝 ${esc(q.end || '.')} 는 안 써도 돼요</p><button class="primary" id="cok">확인</button>`;
   }
   app.innerHTML = `${topHTML()}<div class="card qcard">${head}<div class="wtimer"><b id="qsec">${SEC}</b><div class="wbar"><i id="qbi"></i></div></div>${prompt}${body}<div id="fb"></div></div>`;

@@ -360,3 +360,11 @@
   .mg-card ol li { margin: 3px 0; }
 }
 .dq { max-height: 80%; overflow-y: auto; overscroll-behavior: contain; border-radius: 22px; }
+
+/* 🧭 게임 중간 퀴즈: ❓ 발문 → 📖 문장 → ✅ 보기 구분 */
+.qa { display: flex; gap: 8px; align-items: flex-start; background: #2B2350; color: #fff; border-radius: 12px; padding: 8px 10px; text-align: left; }
+.qa .qn { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #FFD43B; color: #2B2350; font: 400 15px/24px 'Jua', sans-serif; text-align: center; }
+.dq-lbl { font-size: 12px; font-weight: 800; color: #2E7BC4; margin: 8px 0 3px; text-align: left; }
+.dq-lbl.ok { color: #1F7A45; }
+.kq-ko b { font-size: 11px; color: #fff; background: #8A7A7A; border-radius: 6px; padding: 1px 6px; margin-right: 4px; }
+.mg-freeze .card.q .kq-ask.qa, .dq-card .dq-q.qa { color: #fff; font-size: 16px; }
