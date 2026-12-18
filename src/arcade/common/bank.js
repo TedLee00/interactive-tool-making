@@ -94,7 +94,7 @@ export const dOf = (it, fallback = 2) => {
 /* ------------------------------------------------------------------
    기존 문제 은행 연결 (from)
    { "bank": "questions/11" }                         → data/questions/11.json 전체
-   { "bank": "pos-hs", "stage": 5, "t": "compose" }   → pos-hs 5단계의 compose 문제만
+   { "bank": "pos-hs", "stage": 6, "t": "compose" }   → pos-hs 6단계의 compose 문제만
    { "bank": "pos-hs", "drumWords": true }            → pos-hs 품사별 단어
    { "bank": "minigames", "pos": true }               → minigames 품사별 단어 + 뜻
    공통 거르기: "d": [1,2] (이 난이도만), "asD": 3 (이 묶음을 모두 이 난이도로), "limit": 20 (앞에서부터 최대 개수)
