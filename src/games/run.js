@@ -12,8 +12,11 @@ const iconFor = (label) => { // 정확한 이름 → 끝 단어 → 문구 속 �
   return k ? I[k] : '🍽️';
 };
 
-const MISSION_SEC = 17; // 미션 하나 17초 × 8 + 보스 21초 ≈ 2분 37초 (30% 짧게)
-const BOSS_SEC = 21;
+// 🙂 쉬워진 청크런 (선생님 요청): 미션 5개 × 15초 + 보스 15초 ≈ 1분 30초 · 하트를 다 잃어도 Ted가 구해 줘서 끝까지 달린다
+const MISSION_SEC = 15;
+const BOSS_SEC = 15;
+const RUN_PICK = [0, 1, 3, 4, 5]; // 형용사+명사 · a/an · very+형용사 · 동사+부사 · 복수 -s (헷갈리는 셀 수 없는 명사 · 감각동사 · this/these 는 뺌)
+const RESCUE_HEARTS = 3;
 
 export function playRun({ charId = 'bboy' } = {}) {
   return openGame({
@@ -25,9 +28,9 @@ export function playRun({ charId = 'bboy' } = {}) {
       '<span class="hk g">⭕ 바르게 꾸민 것</span> 먹기 · <b>❌ 틀린 것 피하기</b>',
       '<span class="hk b">⬆ 점프</span> 한 번 더 누르면 <b>⚡ 2단 점프</b> (부스터 1개)',
       '<span class="hk c">🧁 컵케이크</span> 2단 점프 부스터 <b>+1</b> (최대 3개)',
-      '<span class="hk p">⬇ 슬라이드</span> 누워서 쭉! <b>머리 높이 장애물</b> 통과',
+      '<span class="hk p">⬇ 슬라이드</span> 누워서 쭉! <b>머리 높이 장애물</b> 통과 · 장애물은 <b>점수만 -50</b>',
       '<span class="hk y">🌮 Ted 변신</span> 점프력 UP + <b>🛡 보호막 1번</b>',
-      '<span class="hk r">❤️ 하트 5개</span> 다 잃으면 <b>끝</b>',
+      '<span class="hk r">❤️ 하트</span> 틀린 음식만 -1 · 다 잃어도 <b>🦸 Ted가 구조!</b>',
     ],
     async setup(ctx) {
       const { g } = ctx;
@@ -45,11 +48,11 @@ export function playRun({ charId = 'bboy' } = {}) {
       const POSAB = { 명사: 'n.', 동사: 'v.', 형용사: 'adj.', 부사: 'adv.' };
       // 배경 집 간판: 영어 단어 + 품사
       const SIGNS = Object.entries(data.pos).flatMap(([p, ws]) => ws.slice(0, 6).map((w) => ({ w, p })));
-      const missions = data.run.missions;
+      const missions = RUN_PICK.map((i) => data.run.missions[i]).filter(Boolean);
       const GY = () => ctx.H * 0.74; // 땅 높이
       const S = {
         x: 0, speed: 198, y: 0, vy: 0, jumps: 0, boost: 1, boostT: 9, slide: 0, hearts: 5, inv: 0, score: 0, combo: 0, best: 0,
-        good: 0, bad: 0, mission: 0, phase: 'run', t: 0, taco: 0, ents: [], nextSpawn: 1.2, bossHP: 0, goalX: 0, finished: false, msgT: 0,
+        good: 0, bad: 0, rescues: 0, mGood: 0, mission: 0, phase: 'run', t: 0, taco: 0, ents: [], nextSpawn: 1.2, bossHP: 0, goalX: 0, finished: false, msgT: 0,
       };
       const PX = 86;
       // Ted 선생님이 가끔 수풀 뒤에서 빼꼼
@@ -101,50 +104,59 @@ export function playRun({ charId = 'bboy' } = {}) {
         const r = Math.random();
         const m = missions[S.mission];
         if (S.phase === 'boss') return; // 보스 구간은 보스가 던진다
-        if (r < 0.52) {
-          const good = Math.random() < 0.55;
+        if (r < 0.66) {
+          const good = Math.random() < 0.6;
           // 좋은 음식: 땅 또는 공중(점프해서 먹기) · 오답 음식: 땅(점프로 넘기) 또는 머리 높이(슬라이드로 지나가기)
-          const y = good ? (Math.random() < 0.4 ? gy - 120 : gy - 30) : (Math.random() < 0.5 ? gy - 52 : gy - 4);
+          const y = good ? (Math.random() < 0.3 ? gy - 110 : gy - 30) : gy - 4; // 틀린 음식은 늘 땅 위 (점프로 넘기면 끝)
           { const label = bagPick(`run${S.mission}${good}`, good ? m.good : m.bad); S.ents.push({ kind: 'food', good, label, icon: iconFor(label), x: ctx.W + 40, y, w: 46, h: 38, head: !good && y < gy - 20 }); }
-        } else if (r < 0.68) {
+        } else if (r < 0.76) {
           const k = nextKid();
           S.ents.push({ ...k, kind: 'kid', x: ctx.W + 40, y: gy, w: k.f === 'pigeon' ? 54 : 40, h: k.f === 'pigeon' ? 36 : 62 });
-        } else if (r < 0.8) {
+        } else if (r < 0.83) {
           // 💧 물웅덩이: 점프로 건너기 (가끔 2~3개가 이어지는 연속 점프 구간)
           // 2개일 때는 착지해서 다시 뛸 자리가 넉넉하게 (속도에 맞춰 간격)
-          const n = S.t > 25 && Math.random() < 0.35 ? 2 : 1;
+          const n = S.t > 30 && Math.random() < 0.2 ? 2 : 1;
           const gap = S.speed * 1.7 + 110;
           for (let k = 0; k < n; k++) { const w = 60 + Math.random() * 22; S.ents.push({ kind: 'puddle', x: ctx.W + 60 + k * gap, y: gy + 4, w, h: 8, lily: Math.random() < 0.5, duck: Math.random() < 0.3, seed: Math.random() * 6 }); }
           if (n > 1) S.nextSpawn += 1.6;
-        } else if (r < 0.86) {
+        } else if (r < 0.87) {
           // 귀여운 땅 장애물: 점프로 넘기
           S.ents.push({ kind: pick(['cone', 'crate', 'snail', 'hedgehog', 'mushroom']), x: ctx.W + 40, y: gy, w: 30, h: 32 });
-        } else if (r < 0.97) {
+        } else if (r < 0.93) {
           // 머리 높이 장애물: 슬라이드로 통과 (빨래줄 · 낮은 나뭇가지 · 새 · 풍선)
           S.ents.push({ kind: 'bar', look: pick(['bar', 'branch', 'bird', 'balloons', 'laundry']), x: ctx.W + 40, y: gy - 46, w: 74, h: 22 }); // 머리 높이 (서 있으면 부딪히고, 누우면 통과)
-        } else if (S.hearts < 5 && Math.random() < 0.7) {
+        } else if (S.hearts < 5 && Math.random() < 0.8) {
           S.ents.push({ kind: 'heart', x: ctx.W + 40, y: gy - 100, w: 30, h: 28 });
         } else if (!S.taco) {
           S.ents.push({ kind: 'taco', x: ctx.W + 40, y: gy - 110, w: 34, h: 26 });
         }
       }
 
-      function hurt(msg) {
+      function hurt(msg, soft = false) {
         if (S.inv > 0) return;
+        if (soft) { // 🧱 문법과 상관없는 장애물: 하트는 그대로, 점수만 조금
+          S.inv = 1.1; S.combo = 0; S.score = Math.max(0, S.score - 50);
+          ctx.shake(4); ctx.sfx('bounce'); ctx.floatText(`${msg} -50`, PX + 30, GY() - 100, '#9A6A2E', 16);
+          return;
+        }
         if (S.shield > 0) { // 🛡 Ted 보호막: 한 번은 막아 줌
           S.shield = 0; S.inv = 1.2; ctx.sfx('reveal'); ctx.burst(PX, GY() + S.y - 40, 26, ['#8FD8FF', '#fff', '#FFD43B']); ctx.floatText('🛡 보호막이 막았다!', PX + 30, GY() - 100, '#2E7BC4', 18); return;
         }
         S.hearts--; S.inv = 1.9; S.combo = 0;
         ctx.shake(8); ctx.sfx('no'); ctx.floatText(msg, PX + 30, GY() - 100, '#E0453A', 18);
-        if (S.hearts <= 0) { S.finished = true; ctx.end(result(false)); }
+        if (S.hearts <= 0) { // 🦸 게임 오버 대신 Ted 구조: 하트 3개로 다시 · 점수 -300
+          S.rescues++; S.hearts = RESCUE_HEARTS; S.inv = 2.6; S.score = Math.max(0, S.score - 300);
+          S.taco = 3; S.shield = 1; setForm('ted');
+          ctx.callout('wow', 'Ted가 구해 줬다! 💗×3'); ctx.burst(PX, GY() - 60, 30, ['#FFD43B', '#E21E8C', '#fff']);
+        }
       }
 
       function result(cleared) {
-        const coins = Math.min(30, Math.round(S.score / 300)) + (cleared ? 10 : 0);
+        const coins = Math.min(30, Math.round(S.score / 300)) + (cleared ? (S.rescues ? 5 : 10) : 0);
         return {
           score: S.score, cleared, coins,
-          snack: cleared && S.good >= 25 ? 'choco' : null,
-          headline: cleared ? (S.bad === 0 ? '노 미스 클리어!' : '청크런 완주!') : '하트를 모두 잃었어요',
+          snack: cleared && S.good >= 15 && !S.rescues ? 'choco' : null,
+          headline: cleared ? (S.bad === 0 ? '노 미스 클리어!' : S.rescues ? `청크런 완주! (Ted 구조 ${S.rescues}번)` : '청크런 완주!') : '하트를 모두 잃었어요',
           legendAt: 3200,
           lines: [`바른 음식 <b>${S.good}</b>개 · 잘못 꾸민 음식 ${S.bad}개`, `최고 콤보 <b>${S.best}</b>`],
         };
@@ -154,7 +166,7 @@ export function playRun({ charId = 'bboy' } = {}) {
       window.__RUNP = () => S.ents.some((e) => e.kind === 'puddle' && e.x < ctx.W - 20); // 테스트용
       window.__RUNK = () => S.ents.map((e) => e.kind); // 테스트용
       const hit = (a, px, py, pw, ph, k = 1) => px < a.x + (a.w * k) / 2 && px + pw > a.x - (a.w * k) / 2 && py < a.y && py + ph > a.y - a.h * (k < 1 ? 0.75 : 1);
-      const SAFE = { food: 1, shot: 1, heart: 1.2, taco: 1.2, boost: 1.2 }; // 먹는 것은 넉넉하게, 부딪히는 것은 작게 (너그럽게)
+      const SAFE = { food: 1.25, shot: 0.85, heart: 1.3, taco: 1.3, boost: 1.3 }; // 먹는 것은 넉넉하게, 부딪히는 것은 작게 (너그럽게)
 
       return {
         update(dt) {
@@ -168,7 +180,7 @@ export function playRun({ charId = 'bboy' } = {}) {
           const total = missions.length * MISSION_SEC;
           if (S.phase === 'run') {
             const mi = Math.min(missions.length - 1, Math.floor(S.t / MISSION_SEC));
-            if (mi !== S.mission) { setMission(mi); ctx.callout('nice', `미션 ${mi + 1}`); }
+            if (mi !== S.mission) { ctx.callout('nice', `미션 ${mi} 클리어! ${S.mGood ? `🍽️×${S.mGood}` : ''}`); S.mGood = 0; setMission(mi); }
             if (S.t > total) {
               S.phase = 'boss'; S.bossHP = BOSS_SEC; S.bossT = 0;
               banner.innerHTML = '<small>BOSS</small><b>장난꾸러기 오답 구름 등장! <span class="tg">잘못 꾸민 음식을 피해요!</span></b><em>💡 날아오는 음식은 모두 오답이에요</em>';
@@ -178,11 +190,11 @@ export function playRun({ charId = 'bboy' } = {}) {
           } else if (S.phase === 'boss') {
             S.bossT += dt;
             if (S.bossT > BOSS_SEC) { S.phase = 'goal'; S.goalX = ctx.W + 60; }
-            if (Math.random() < dt * 1.6) {
+            if (Math.random() < dt * 1.0) { // 보스 공격도 살살
               const m = missions[Math.floor(Math.random() * missions.length)];
               { const label = bagPick('runboss-bad', missions.flatMap((mm) => mm.bad)); S.ents.push({ kind: 'shot', good: false, label, icon: iconFor(label), x: ctx.W - 60, y: GY() - 170, vx: -rand(160, 240), vy: rand(-80, 40), w: 46, h: 38 }); }
             }
-            if (Math.random() < dt * 0.5) {
+            if (Math.random() < dt * 0.9) {
               const m = missions[Math.floor(Math.random() * missions.length)];
               { const label = bagPick('runboss-good', missions.flatMap((mm) => mm.good)); S.ents.push({ kind: 'food', good: true, label, icon: iconFor(label), x: ctx.W + 40, y: GY() - (Math.random() < 0.5 ? 30 : 120), w: 50, h: 40 }); }
             }
@@ -205,7 +217,7 @@ export function playRun({ charId = 'bboy' } = {}) {
           // 속도 3단계: 처음 1/3 느리게 → 중반 살짝 빠르게 → 마지막 1/3 조금 더 빠르게 (경계는 3초에 걸쳐 부드럽게)
           const TT = missions.length * MISSION_SEC + BOSS_SEC;
           const sk = (a) => clamp((S.t - a) / 3, 0, 1);
-          const slowK = 0.66 + 0.16 * sk(TT / 3) + 0.18 * sk((TT * 2) / 3);
+          const slowK = 0.62 + 0.12 * sk(TT / 3) + 0.12 * sk((TT * 2) / 3); // 쉬워진 버전: 끝까지 조금 더 느리게
           S.speed = 212 * slowK * (S.taco > 0 ? 1.12 : 1); // 전체 속도 10% 더 느리게
           const move = S.speed * dt;
           S.x += move;
@@ -233,7 +245,7 @@ export function playRun({ charId = 'bboy' } = {}) {
             if (e.kind === 'food' || e.kind === 'shot') {
               e.done = true;
               if (e.good) {
-                S.good++; S.combo++; S.best = Math.max(S.best, S.combo);
+                S.good++; S.mGood++; S.combo++; S.best = Math.max(S.best, S.combo);
                 const pts = 100 + Math.min(10, S.combo) * 20;
                 S.score += pts;
                 ctx.burst(e.x, e.y - 15, 14);
@@ -254,12 +266,12 @@ export function playRun({ charId = 'bboy' } = {}) {
               S.taco = 8; S.shield = 1; S.ents.splice(k, 1); setForm('ted'); ctx.burst(PX, gy - 60, 30, ['#FFD43B', '#E21E8C', '#fff']);
               ctx.callout('wow', 'Ted 변신! 점프 UP + 🛡'); S.score += 200;
             } else if (e.kind === 'bar') {
-              if (S.slide <= 0) { e.done = true; hurt('쿵! 슬라이드!'); }
+              if (S.slide <= 0) { e.done = true; hurt('쿵! 슬라이드!', true); }
             } else if (e.kind === 'puddle') {
-              if (S.y > -6) { e.done = true; ctx.burst(e.x, gy, 14, ['#8FD8FF', '#fff', '#4FA3E8']); hurt('풍덩! 점프!'); }
+              if (S.y > -6) { e.done = true; ctx.burst(e.x, gy, 14, ['#8FD8FF', '#fff', '#4FA3E8']); hurt('풍덩! 점프!', true); }
             } else {
               e.done = true;
-              hurt(e.kind === 'kid' ? `${e.say} 부딪혔다!` : '쿵!');
+              hurt(e.kind === 'kid' ? `${e.say} 부딪혔다!` : '쿵!', true);
             }
           }
 
@@ -370,7 +382,7 @@ export function playRun({ charId = 'bboy' } = {}) {
               gc.fillStyle = 'rgba(255,255,255,.85)'; gc.beginPath(); gc.arc(e.x, e.y - e.h / 2, 22, 0, 7); gc.fill();
               gc.font = "30px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; gc.textAlign = 'center'; gc.textBaseline = 'middle';
               gc.fillText(e.icon, e.x, e.y - e.h / 2 + 2);
-              tag(gc, e.label, e.x, e.y - e.h - 16, { size: 16, bg: e.kind === 'shot' ? '#FFE3E3' : '#FFFBF0', pad: 7 });
+              tag(gc, e.label, e.x, e.y - e.h - 16, { size: 18, bg: e.kind === 'shot' ? '#FFE3E3' : '#FFFBF0', pad: 7 });
             } else if (e.kind === 'kid') {
               if (e.f) drawFunny(gc, e.f, e.x, e.y, S.t);
               else if (e.img) { const ih = 74; const iw = ih * (e.img.width / e.img.height); gc.drawImage(e.img, e.x - iw / 2, e.y - ih, iw, ih); }
