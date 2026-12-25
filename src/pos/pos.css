@@ -89,3 +89,28 @@ body.arc .topbar { display: none; }
 .olbl { font-size: 13.5px; font-weight: 800; color: #1F7A45; margin: 12px 0 6px; padding-top: 10px; border-top: 2px solid #EFE6E0; }
 .olbl b { color: #E0453A; }
 .mw .mno { display: inline-block; min-width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: #2B2350; color: #fff; font: 400 12px/20px 'Jua', sans-serif; font-style: normal; text-align: center; vertical-align: 2px; }
+
+/* 🧭 문제 화면 v2 — 문제 번호 · 구간 / ❓ 문제 / 📖 문장 / ✏️ 답하는 곳 / 아래 고정 버튼 */
+.qhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.qhead .qnum { font: 400 24px/1.1 'Jua', sans-serif; color: #2B2350; }
+.qhead .qnum small { font-size: 15px; color: #9A8FA8; }
+.qhead .qsecn { font-size: 13px; font-weight: 800; color: #4A4060; background: #EFEAF7; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.qhead .qsecn b { color: #E0453A; }
+.qhead.hard .qsecn { background: #FFE3DE; color: #A1261B; }
+.qcard .qtag { margin-bottom: 4px; }
+.qcard .qtag > span { font-size: 11.5px; padding: 2px 8px; }
+.qask { flex-direction: column; gap: 6px; padding: 12px 14px 14px; border: 3px solid #FFD43B; box-shadow: 0 4px 0 #1A1533; }
+.qask .qlbl { align-self: flex-start; font: 400 14px/1 'Jua', sans-serif; color: #2B2350; background: #FFD43B; border-radius: 999px; padding: 5px 10px 4px; }
+.qask p { font-size: 20px; line-height: 1.5; }
+.ans { margin-top: 14px; background: #F2FAF4; border: 2px solid #BFE5CB; border-radius: 16px; padding: 4px 10px 10px; }
+.ans .olbl { border-top: 0; margin: 6px 0 10px; padding: 0; font-size: 14.5px; color: #1F5E37; line-height: 1.5; }
+.ans .olbl > span { display: inline-block; margin-right: 6px; font: 400 14px/1 'Jua', sans-serif; color: #fff; background: #1F7A45; border-radius: 999px; padding: 5px 10px 4px; }
+.ans .opt, .ans .gsel, .ans .msel { min-height: 48px; font-size: 16px; }
+.qbar { position: sticky; bottom: 0; z-index: 5; margin: 12px -10px -10px; padding: 10px; background: linear-gradient(to top, rgba(255,255,255,.98) 70%, rgba(255,255,255,0)); border-radius: 0 0 16px 16px; }
+.qcard > .qbar { margin: 12px -4px 0; }
+.qbar button { width: 100%; min-height: 56px; font-size: 18px; }
+.qbar button:disabled { opacity: 1; background: #E7E2EE; color: #7D7390; box-shadow: none; }
+.qbar button:not(:disabled) { animation: qbarPop .25s ease-out; }
+.qbar button.ok { background: #1F9E55; color: #fff; } .qbar button.no { background: #2B2350; color: #FFD43B; }
+@keyframes qbarPop { from { transform: scale(.96); } to { transform: none; } }
+.rhythm { font-size: 14px; background: #FFF8EC; border: 1.5px solid #F2D9A6; border-radius: 12px; padding: 8px 12px; margin: 0 0 10px; line-height: 1.55; }

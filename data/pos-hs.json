@@ -935,22 +935,6 @@
      "sk": "sen"
     },
     {
-     "t": "mc",
-     "part": "2-2 성분 찾기 4단계",
-     "d": 2,
-     "s": "&lt;Late last night&gt;, the manager (of the hotel) / called my father &lt;about the problem&gt;.",
-     "q": "예문에서 성분을 찾는 <b>4단계 순서</b>로 알맞은 것은?",
-     "o": [
-      "주어 → 동사 → 목적어 → 수식어",
-      "수식어 → 주어 → 동사",
-      "목적어 → 동사 → 주어",
-      "동사(V) → 동사 앞 주어(S) → 동사 뒤 O 또는 C → 나머지 M"
-     ],
-     "a": 3,
-     "x": "V: called → S: the manager → O: my father → 나머지는 M ⇒ 뼈대: manager called father — 5품사 청크독해와 순서가 똑같다!",
-     "sk": "ex"
-    },
-    {
      "t": "multi",
      "part": "2-2 Try 1~4",
      "d": 2,
@@ -1059,106 +1043,14 @@
      ],
      "x": "동사 surprised 앞 + 주어 he · 동사 said → <b>명사절 · S</b>",
      "sk": "sen"
-    },
-    {
-     "t": "grid",
-     "part": "연습③ 13",
-     "d": 2,
-     "s": "She smiled <u>when she saw her old friend</u>.",
-     "q": "밑줄 친 부분의 <b>품사 · 단위 · 성분</b>을 각각 고르세요.",
-     "rows": [
-      [
-       "명사",
-       "동사",
-       "형용사",
-       "부사"
-      ],
-      [
-       "단어",
-       "구",
-       "절"
-      ],
-      [
-       "S",
-       "V",
-       "O",
-       "C",
-       "M"
-      ]
-     ],
-     "rl": [
-      "품사",
-      "단위",
-      "성분"
-     ],
-     "a": [
-      3,
-      2,
-      4
-     ],
-     "x": "접속사 when + 주어 + 동사 → <b>부사절 · M</b>",
-     "sk": "sen"
     }
    ]
   },
   {
    "name": "6단계 · 문장의 5형식",
    "icon": "🏛️",
-   "sub": "3-1 다섯 가지 뼈대 · 3-2 형식을 정하는 동사 · 연습④ 몇 형식 · 연습⑤ 고르기 · 영작",
+   "sub": "🔥 고난도 · 3-2 4형식 전치사 · 5형식 보어 모양 · 연습④ 몇 형식 · 연습⑤ 고르기 · 영작",
    "items": [
-    {
-     "t": "multi",
-     "part": "3-1 다섯 가지 뼈대",
-     "d": 2,
-     "q": "각 예문은 <b>몇 형식</b>인가요?",
-     "opts": [
-      "1형식",
-      "2형식",
-      "3형식",
-      "4형식",
-      "5형식"
-     ],
-     "rows": [
-      {
-       "w": "The sun rises in the east.",
-       "a": 0
-      },
-      {
-       "w": "The leaves turned red.",
-       "a": 1
-      },
-      {
-       "w": "My sister enjoys playing the guitar.",
-       "a": 2
-      },
-      {
-       "w": "Mom bought me a new jacket.",
-       "a": 3
-      },
-      {
-       "w": "The news made everyone nervous.",
-       "a": 4
-      }
-     ],
-     "x": "1형식 S V / 2형식 S V C (leaves = red) / 3형식 S V O (~을) / 4형식 S V O O (~에게 · ~을) / 5형식 S V O C (everyone = nervous)",
-     "short": false
-    },
-    {
-     "t": "mc",
-     "part": "3-2 2형식 동사",
-     "d": 2,
-     "s": "You look tired. · This cake tastes sweet. · It got dark.",
-     "q": "2형식 동사(look · taste · get) 뒤 <b>보어 자리</b>에 오는 말은?",
-     "o": [
-      "부사",
-      "전치사 + 명사",
-      "동사원형",
-      "형용사 — \"~하게\"로 해석돼도!"
-     ],
-     "a": 3,
-     "x": "감각 look · sound · smell · taste · feel / 상태 유지 keep · stay · remain / 상태 변화 become · get · turn · grow · go / 추측 seem · appear",
-     "sk": "ex"
-    },
     {
      "t": "multi",
      "part": "3-2 4형식 동사",
@@ -1397,23 +1289,8 @@
   {
    "name": "7단계 · 고등 직독직해",
    "icon": "📖",
-   "sub": "4-1 고등 모드 3단계 · 진짜 동사 vs 가짜 동사 · 4-2 긴 주어 4가지 · 연습⑥ 끊어 읽기 · 연습⑦ 지문",
+   "sub": "🔥 고난도 · 4-1 진짜 동사 vs 가짜 동사 · 4-2 긴 주어 4가지 · 연습⑥ 끊어 읽기 · 연습⑦ 지문",
    "items": [
-    {
-     "t": "mc",
-     "part": "4-1 고등 모드 3단계",
-     "d": 1,
-     "q": "긴 문장을 끊어 읽을 때 <b>가장 먼저</b> 찾아 ○ 표시하는 것은?",
-     "o": [
-      "주어",
-      "전치사",
-      "접속사",
-      "진짜 동사"
-     ],
-     "a": 3,
-     "x": "동사 ○ 먼저! → 그 앞이 주어 → 주어와 동사 사이에 / → 뒤꾸밈 ( ) · 부사 &lt; &gt; 를 걷어내면 뼈대",
-     "tip": "긴 문장도 3단계로 끊는다 — ① ? → ② 그 앞이 주어 / → ③ 뒤꾸밈 ( ) · 부사 &lt; &gt;"
-    },
     {
      "t": "multi",
      "part": "4-1 진짜 동사 vs 가짜 동사",
@@ -2159,131 +2036,147 @@
   ],
   [
    {
-    "s": "He made me <u>happy</u>. · He made me <u>a cake</u>.",
-    "q": "두 문장의 형식은 차례로?",
+    "s": "She is a <u>lovely</u> girl.",
+    "q": "밑줄 친 단어의 품사는?",
     "o": [
-     "5형식 · 4형식",
-     "4형식 · 5형식",
-     "2형식 · 3형식",
-     "5형식 · 3형식"
+     "부사",
+     "형용사",
+     "명사",
+     "동사"
+    ],
+    "a": 1,
+    "x": "-ly 로 끝나도 명사 girl 을 꾸밈 → <b>형용사</b>"
+   },
+   {
+    "s": "He worked <u>hard</u>, but he <u>hardly</u> slept.",
+    "q": "두 단어의 품사는 차례로?",
+    "o": [
+     "형용사 · 형용사",
+     "부사 · 부사",
+     "형용사 · 부사",
+     "부사 · 형용사"
+    ],
+    "a": 1,
+    "x": "hard 열심히 · hardly 거의 ~않다 → 뜻이 다른 <b>두 부사</b>"
+   },
+   {
+    "s": "I will call you <u>when I get home</u>.",
+    "q": "밑줄 친 덩어리는?",
+    "o": [
+     "부사절",
+     "명사절",
+     "형용사절",
+     "부사구"
     ],
     "a": 0,
-    "x": "me = happy → 5형식 / me ≠ cake → 4형식"
+    "x": "주어 I + 동사 get → 절 · 문장을 꾸밈 → <b>부사절</b>"
    },
    {
-    "s": "My uncle made a wooden chair for my little sister.",
-    "q": "몇 형식?",
+    "s": "The girl <u>who sings in the choir</u> is my sister.",
+    "q": "밑줄 친 덩어리는?",
     "o": [
-     "1형식",
-     "2형식",
-     "3형식",
-     "4형식",
-     "5형식"
+     "명사절",
+     "부사절",
+     "형용사구",
+     "형용사절"
     ],
-    "a": 2,
-    "x": "함정! 목적어 뒤 for + 명사는 수식어 → <b>3형식</b>"
+    "a": 3,
+    "x": "girl 을 뒤에서 꾸밈 + 동사 sings → <b>형용사절</b>"
    },
    {
-    "s": "The milk in the fridge went bad.",
-    "q": "몇 형식?",
+    "s": "He is ( ? ) honest man.",
+    "q": "빈칸에 알맞은 관사는?",
     "o": [
-     "1형식",
-     "2형식",
-     "3형식",
-     "4형식",
-     "5형식"
+     "a",
+     "an",
+     "the",
+     "X (없음)"
     ],
     "a": 1,
-    "x": "in the fridge 는 수식어 · go + 형용사 보어 → <b>2형식</b>"
+    "x": "honest 의 h 는 소리가 안 남 → 모음 소리 → <b>an</b>"
    },
    {
-    "s": "There are many beautiful temples in Gyeongju.",
-    "q": "이 문장의 주어는?",
+    "s": "She plays ( ? ) piano, and he plays ( ? ) soccer.",
+    "q": "빈칸에 차례로 알맞은 것은?",
     "o": [
-     "There",
-     "temples",
-     "Gyeongju",
-     "many"
+     "the · the",
+     "the · X",
+     "X · the",
+     "a · X"
     ],
     "a": 1,
-    "x": "There is/are 는 뒤의 명사가 주어 → <b>temples</b>"
-   },
-   {
-    "s": "The teacher told us ( ? ) quiet.",
-    "q": "빈칸에 알맞은 말은?",
-    "o": [
-     "be",
-     "to be",
-     "being",
-     "been"
-    ],
-    "a": 1,
-    "x": "tell + 목적어 + <b>to부정사</b> (5형식)"
-   },
-   {
-    "s": "I heard someone ( ? ) my name.",
-    "q": "빈칸에 알맞은 말은?",
-    "o": [
-     "to call",
-     "call",
-     "calls",
-     "to calling"
-    ],
-    "a": 1,
-    "x": "지각동사 hear + 목적어 + <b>동사원형</b>"
+    "x": "악기 앞 <b>the</b> · 운동 경기 앞은 관사 <b>X</b>"
    }
   ]
  ],
  "kart": [
   [
    {
-    "src": "Try 1 뼈대",
-    "ko": "파란 재킷을 입은 키 큰 소년이 갑자기 교실 창문을 열었다.",
-    "html": "The tall boy in the blue jacket suddenly opened the classroom window.",
+    "src": "3단계 청크 1",
+    "ko": "나는 세계 일주를 하고 싶다.",
+    "html": "I want <u>to travel around the world</u>.",
     "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
+    "ask": "밑줄 친 덩어리는 어떤 청크인가요?",
     "o": [
-     "boy opened window (S V O)",
-     "boy in jacket opened (S V)",
-     "boy suddenly opened (S V M)",
-     "jacket opened window (S V O)"
+     "명사구 (to부정사)",
+     "형용사구",
+     "부사절",
+     "명사절"
     ],
     "a": 0,
-    "full": "boy opened window (S V O)",
-    "tip": "동사 opened → 앞 주어 boy → 무엇을? window"
+    "full": "명사구 (to부정사)",
+    "tip": "want 의 목적어(명사 자리) + 주어 · 동사 없음 → <b>명사구</b>"
    },
    {
-    "src": "Try 4 뼈대",
-    "ko": "새 식당의 피자는 놀랍도록 맛있었다.",
-    "html": "The pizza from the new restaurant tasted surprisingly delicious.",
+    "src": "3단계 청크 2",
+    "ko": "책상 위의 책은 내 것이다.",
+    "html": "The book <u>on the desk</u> is mine.",
     "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
+    "ask": "밑줄 친 덩어리는 어떤 청크인가요?",
     "o": [
-     "pizza tasted delicious (S V C)",
-     "pizza tasted surprisingly (S V M)",
-     "restaurant tasted delicious (S V C)",
-     "pizza tasted restaurant (S V O)"
+     "형용사구 (전명구)",
+     "부사구",
+     "명사구",
+     "형용사절"
     ],
     "a": 0,
-    "full": "pizza tasted delicious (S V C)",
-    "tip": "감각동사 taste + 형용사 보어"
+    "full": "형용사구 (전명구)",
+    "tip": "book 을 뒤에서 꾸밈 + 주어 · 동사 없음 → <b>형용사구</b>"
    },
    {
-    "src": "Try 6 뼈대",
-    "ko": "캐나다에서 온 내 사촌은 작년에 인기 유튜버가 되었다.",
-    "html": "My cousin from Canada became a popular YouTuber last year.",
+    "src": "3단계 청크 3",
+    "ko": "나는 그녀가 정직하다는 것을 안다.",
+    "html": "I know <u>that she is honest</u>.",
     "blanks": 0,
-    "ask": "수식어(M)를 걷어낸 뼈대는?",
+    "ask": "밑줄 친 덩어리는 어떤 청크인가요?",
     "o": [
-     "cousin became YouTuber (S V C)",
-     "cousin became YouTuber (S V O)",
-     "Canada became YouTuber (S V C)",
-     "cousin became year (S V O)"
+     "명사절",
+     "명사구",
+     "부사절",
+     "형용사절"
     ],
     "a": 0,
-    "full": "cousin became YouTuber (S V C)",
-    "tip": "cousin = YouTuber → 보어(C)"
+    "full": "명사절",
+    "tip": "know 의 목적어 + 주어 she · 동사 is → <b>명사절</b>"
    },
+   {
+    "src": "3단계 청크 4",
+    "ko": "비가 오고 있었기 때문에 나는 집에 있었다.",
+    "html": "I stayed home <u>because it was raining</u>.",
+    "blanks": 0,
+    "ask": "밑줄 친 덩어리는 어떤 청크인가요?",
+    "o": [
+     "부사절",
+     "부사구",
+     "명사절",
+     "형용사절"
+    ],
+    "a": 0,
+    "full": "부사절",
+    "tip": "이유를 말하며 문장을 꾸밈 + 주어 · 동사 → <b>부사절</b>"
+   }
+  ],
+  [
    {
     "src": "Try 8 함정",
     "ko": "큰 개를 데리고 있는 남자가 길모퉁이에 조용히 서 있었다.",
@@ -2299,9 +2192,7 @@
     "a": 0,
     "full": "man was standing (S V)",
     "tip": "quietly · at the corner ~ 는 모두 수식어(M) → S V"
-   }
-  ],
-  [
+   },
    {
     "src": "연습④ 5",
     "ko": "추운 날씨가 하루 종일 거리를 텅 비게 했다.",
@@ -2349,22 +2240,6 @@
     "a": 0,
     "full": "The ability (to adapt to new situations) / is",
     "tip": "to adapt 는 가짜 동사 — ability를 뒤에서 꾸미는 ( 형용사구 ) → 진짜 동사 is"
-   },
-   {
-    "src": "연습⑥ 7",
-    "ko": "우리가 성공하느냐 실패하느냐는 대체로 우리의 태도에 달려 있다.",
-    "html": "Whether we succeed or fail depends largely on our attitude.",
-    "blanks": 0,
-    "ask": "주어와 진짜 동사 사이에 / 를 바르게 넣은 것은?",
-    "o": [
-     "Whether we succeed or fail / depends",
-     "Whether we / succeed",
-     "Whether we succeed / or fail",
-     "Whether we succeed or fail depends largely / on"
-    ],
-    "a": 0,
-    "full": "Whether we succeed or fail / depends",
-    "tip": "Whether ~ fail 명사절 통째로 주어 → 진짜 동사 depends (단수!)"
    },
    {
     "src": "연습⑥ 10",
