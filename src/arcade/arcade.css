@@ -504,9 +504,9 @@ body.arc-toast-top .arc-toasts { bottom: auto; top: calc(env(safe-area-inset-top
 .ai-rules b { color: #3A2780; }
 .ai-rules .ai-hl { background: linear-gradient(transparent 55%, #FFE08A 55%); color: #1C2433; }
 .ai-rules .ai-hl.ng { background: linear-gradient(transparent 55%, #FFC4C4 55%); color: #B42318; }
-.tw-throw { position: absolute; inset: 0; z-index: 7; pointer-events: auto; touch-action: none; background: radial-gradient(ellipse at 50% 55%, rgba(27, 18, 64, .55), rgba(10, 6, 30, .85)); overflow: hidden; }
+.tw-throw { position: absolute; inset: 0; z-index: 7; pointer-events: auto; touch-action: none; background: radial-gradient(ellipse at 50% 50%, rgba(27, 18, 64, .25), rgba(10, 6, 30, .6)); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); overflow: hidden; }
 .tw-throw[hidden] { display: none; }
-.tw-table { position: absolute; left: 6%; right: 6%; top: calc(50% - 10px); height: 64px; border-radius: 50%; background: radial-gradient(ellipse, rgba(124, 240, 168, .22), rgba(124, 240, 168, 0) 70%); }
+.tw-table { position: absolute; left: 6%; right: 6%; top: calc(60% - 10px); height: 64px; border-radius: 50%; background: radial-gradient(ellipse, rgba(124, 240, 168, .22), rgba(124, 240, 168, 0) 70%); }
 .tw-shadow { position: absolute; left: 0; top: 0; width: 80px; height: 18px; border-radius: 50%; background: rgba(0, 0, 0, .55); filter: blur(3px); transform-origin: 40px 9px; }
 .tw-dw { position: absolute; left: 0; top: 0; width: 66px; height: 66px; perspective: 420px; transform-origin: 50% 100%; }
 .tw-cube { position: relative; width: 66px; height: 66px; transform-style: preserve-3d; }
@@ -519,13 +519,13 @@ body.arc-toast-top .arc-toasts { bottom: auto; top: calc(env(safe-area-inset-top
 .tw-cube .f4 { transform: rotateY(-90deg) translateZ(33px); }
 .tw-cube .f2 { transform: rotateX(90deg) translateZ(33px); }
 .tw-cube .f5 { transform: rotateX(-90deg) translateZ(33px); }
-.tw-thint { position: absolute; left: 0; right: 0; bottom: 210px; margin: 0; text-align: center; color: #fff; font-family: var(--cute); font-size: 20px; text-shadow: 0 2px 0 #1B1240; }
+.tw-thint { position: absolute; left: 0; right: 0; top: calc(50% + 56px); margin: 0; text-align: center; color: #fff; font-family: var(--cute); font-size: 20px; text-shadow: 0 2px 0 #1B1240; }
 .tw-thint b { color: #FFE08A; font-weight: 400; }
 .tw-thint small { font-family: inherit; font-size: 14px; color: #C9BEF0; }
-.tw-hand { position: absolute; left: 50%; bottom: 70px; margin-left: 14px; font-size: 40px; animation: twSwipe 1.2s ease-in-out infinite; pointer-events: none; }
+.tw-hand { position: absolute; left: 50%; top: calc(50% + 20px); margin-left: 14px; font-size: 40px; animation: twSwipe 1.2s ease-in-out infinite; pointer-events: none; }
 @keyframes twSwipe { 0% { transform: translateY(30px); opacity: 0; } 25% { opacity: 1; } 70% { transform: translateY(-90px); opacity: 1; } 100% { transform: translateY(-110px); opacity: 0; } }
 .tw-throw.flying .tw-thint, .tw-throw.flying .tw-hand { display: none; }
-.tw-res { position: absolute; left: 0; right: 0; top: calc(50% + 50px); text-align: center; font-family: var(--cute); font-size: 26px; color: #fff; text-shadow: 0 3px 0 #1B1240; opacity: 0; transform: scale(.6); transition: .3s; }
+.tw-res { position: absolute; left: 0; right: 0; top: calc(60% + 56px); text-align: center; font-family: var(--cute); font-size: 26px; color: #fff; text-shadow: 0 3px 0 #1B1240; opacity: 0; transform: scale(.6); transition: .3s; }
 .tw-res b { color: #FFE08A; font-weight: 400; }
 .tw-throw.done .tw-res { opacity: 1; transform: scale(1); }
 .tw-throw.done .tw-cube .fc { box-shadow: 0 0 0 4px rgba(255, 224, 138, .8); }
@@ -556,3 +556,14 @@ body.arc-toast-top .arc-toasts { bottom: auto; top: calc(env(safe-area-inset-top
 .bg-fever[hidden] { display: none; }
 @keyframes bgFev { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
 .bg-mission.fever { box-shadow: 0 0 0 4px #FFB86B, 0 0 18px 4px rgba(255, 120, 90, .6), 0 5px 0 rgba(13, 33, 68, .35); }
+
+/* ---- 타워 v4: 가운데 주사위 · 웨이브 배너 ---- */
+.tw-tbanner { position: absolute; left: 50%; top: calc(50% - 150px); transform: translateX(-50%); white-space: nowrap; padding: 8px 22px; border-radius: 999px; background: linear-gradient(180deg, #FFE08A, #E8B94A); border: 3px solid #1B1240; color: #3A2600; font-family: var(--cute); font-size: 24px; box-shadow: 0 5px 0 #1B1240, 0 0 24px rgba(255, 224, 138, .6); animation: twTB .7s ease-in-out infinite alternate; }
+@keyframes twTB { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.07); } }
+.tw-ring { position: absolute; left: 50%; top: 50%; width: 130px; height: 130px; margin: -65px 0 0 -65px; border-radius: 50%; border: 4px dashed rgba(255, 224, 138, .85); animation: twRing 1.6s linear infinite; pointer-events: none; }
+@keyframes twRing { to { transform: rotate(360deg); } }
+.tw-throw.flying .tw-tbanner, .tw-throw.flying .tw-ring { display: none; }
+.tw-wavebn { position: absolute; left: 0; right: 0; top: 34%; z-index: 5; text-align: center; padding: 10px 0; background: linear-gradient(90deg, transparent, rgba(27, 18, 64, .85) 20%, rgba(27, 18, 64, .85) 80%, transparent); color: #FFE08A; font-family: var(--cute); font-size: 30px; text-shadow: 0 3px 0 #1B1240; pointer-events: none; animation: twWave 1.9s ease-in-out forwards; }
+.tw-wavebn.boss { color: #FF8A8A; background: linear-gradient(90deg, transparent, rgba(90, 10, 20, .9) 20%, rgba(90, 10, 20, .9) 80%, transparent); font-size: 32px; }
+@keyframes twWave { 0% { transform: translateX(100%); opacity: 0; } 18% { transform: translateX(0); opacity: 1; } 80% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-100%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-tbanner, .tw-ring, .tw-wavebn { animation: none; } }
