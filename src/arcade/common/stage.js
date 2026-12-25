@@ -21,6 +21,9 @@ export function fx(kind) {
   else if (kind === 'heart') [523, 392].forEach((f, i) => osc(D, t + i * 0.12, 'triangle', f, 0.005, 0.18, 0.08));
   else if (kind === 'mission') [659, 880, 1175].forEach((f, i) => osc(D, t + i * 0.07, 'triangle', f, 0.004, 0.16, 0.06));
   else if (kind === 'win') [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => osc(D, t + i * 0.1, 'triangle', f, 0.005, 0.26, 0.08));
+  else if (kind === 'croak') { osc(D, t, 'sawtooth', 160, 0.01, 0.12, 0.07, 110); osc(D, t + 0.14, 'sawtooth', 150, 0.01, 0.14, 0.07, 95); } // 🐸 개굴개굴
+  else if (kind === 'bonk') { osc(D, t, 'square', 520, 0.002, 0.1, 0.07, 180); nz(D, t, 'lowpass', 1200, 0.06, 0.1); }
+  else if (kind === 'coin') [988, 1319].forEach((f, i) => osc(D, t + i * 0.07, 'square', f, 0.002, 0.12, 0.05));
   else if (kind === 'boom') { nz(D, t, 'lowpass', 1600, 0.4, 0.12); osc(D, t, 'sine', 900, 0.003, 0.4, 0.04, 300); }
 }
 export const vibrate = (ms = 120) => { try { navigator.vibrate?.(ms); } catch { /* 지원 안 함 */ } };

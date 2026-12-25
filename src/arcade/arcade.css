@@ -550,3 +550,9 @@ body.arc-toast-top .arc-toasts { bottom: auto; top: calc(env(safe-area-inset-top
 @keyframes twFade { to { opacity: 1; } }
 .tw-why .cd { font-family: var(--cute); font-size: 15px; color: #B42318; }
 .tw-why .cd i { font-style: normal; font-size: 22px; }
+
+/* ---- 징검다리 v2: 피버 ---- */
+.bg-fever { position: absolute; right: 14px; top: 96px; padding: 4px 12px; border-radius: 999px; background: linear-gradient(90deg, #FF7A59, #FF4FA0); color: #fff; font-family: var(--cute); font-size: 17px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); animation: bgFev .5s ease-in-out infinite alternate; pointer-events: none; }
+.bg-fever[hidden] { display: none; }
+@keyframes bgFev { from { transform: scale(1) rotate(-2deg); } to { transform: scale(1.08) rotate(2deg); } }
+.bg-mission.fever { box-shadow: 0 0 0 4px #FFB86B, 0 0 18px 4px rgba(255, 120, 90, .6), 0 5px 0 rgba(13, 33, 68, .35); }
