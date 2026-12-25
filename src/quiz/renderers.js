@@ -23,7 +23,7 @@ function choiceSpec(q) {
     case 1:
     case 2:
       return {
-        help: '굵게 표시된 단어의 <em>품사</em>를 고르세요',
+        help: '밑줄 친 단어의 <em>품사</em>를 고르세요',
         stem: q.context ? `<div class="stem sent">${boldMd(q.context)}</div>` : `<div class="stem word">${esc(q.word)}</div>`,
         helpNoCtx: '이 단어의 <em>품사</em>를 고르세요',
         options: shuffle(q.options),
@@ -74,7 +74,7 @@ function choiceSpec(q) {
 export function renderChoice(box, q) {
   const sp = choiceSpec(q);
   box._answerInfo = {
-    answerHTML: `정답: <b>${esc(q.type === 5 ? ROLES[q.answer] : q.type === 4 && q.answer === 'X' ? 'X (관사 없음)' : q.answer)}</b>`,
+    answerHTML: `<b>${esc(q.type === 5 ? ROLES[q.answer] : q.type === 4 && q.answer === 'X' ? 'X (관사 없음)' : q.answer)}</b>`,
     questionPlain: sp.plain,
     answerPlain: q.type === 5 ? ROLES[q.answer] : q.answer,
   };
@@ -96,7 +96,7 @@ export function renderChoice(box, q) {
         if (!ok) b.classList.add('wrong');
         const ansLabel = q.type === 5 ? ROLES[q.answer] : q.type === 4 && q.answer === 'X' ? 'X (관사 없음)' : q.answer;
         const mineLabel = q.type === 5 ? ROLES[v] : v;
-        const out = { ok, mine: mineLabel, answerHTML: `정답: <b>${esc(ansLabel)}</b>`, questionPlain: sp.plain, answerPlain: ansLabel };
+        const out = { ok, mine: mineLabel, answerHTML: `<b>${esc(ansLabel)}</b>`, questionPlain: sp.plain, answerPlain: ansLabel };
         if (q.type === 3 && q.pair) setTimeout(() => pairStep(box, q, out, res), ok ? 650 : 1100);
         else res(out);
       };
@@ -134,6 +134,7 @@ function pairStep(box, q, first, res) {
       });
     };
   };
+  box.dispatchEvent(new CustomEvent('qstep', { detail: { sec: 15 } })); // ② 단계는 시간을 새로 (15초)
   box._answerInfo = { ...box._answerInfo, answerHTML: `${first.answerHTML}<div class="pairrule">${esc(P.mod)} = <b>${PNAME[P.modPos]}</b> · ${esc(P.head)} = <b>${PNAME[P.headPos]}</b><br>👉 ${rule}</div>` };
   draw();
 }
