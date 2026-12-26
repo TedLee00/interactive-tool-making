@@ -200,3 +200,13 @@ mark.target::after { content: ']'; color: var(--gold); }
 @keyframes autobar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 @media (prefers-reduced-motion: reduce) { .fb .primary .autobar { animation: none; } }
 .wn .ww { margin-top: 3px; font-size: 13px; color: #7A5A00; background: #FFF8E1; border-radius: 8px; padding: 4px 8px; line-height: 1.5; }
+
+/* ▶ 시작 버튼은 언제나 화면 아래에 보이게 (설명이 길어 스크롤이 생겨도 따라옴) + 살짝 두근두근 */
+.intro.card > #go, .card > #go:last-child, .card > #gp {
+  position: sticky; bottom: 10px; z-index: 5;
+  background: linear-gradient(180deg, #FFE59A, #F2B84B); font-size: 21px;
+  box-shadow: 0 -10px 18px 6px rgba(255, 255, 255, .95), 0 6px 0 #D99A2B, 0 10px 20px rgba(217, 154, 43, .35);
+  animation: goPulse 1.4s ease-in-out infinite;
+}
+@keyframes goPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { .intro.card > #go, .card > #go:last-child, .card > #gp { animation: none; } }

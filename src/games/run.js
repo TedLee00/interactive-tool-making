@@ -1,5 +1,8 @@
-// 청크런 — 횡스크롤 러너. 미션에 맞는 "바르게 꾸민" 음식만 먹고, 장애물은 점프·슬라이드로 피한다.
-import { bagPick, openGame, loadImage, asset, charSprite, rand, pick, clamp, roundRect, tag } from './engine.js';
+// 청크런 — 항구의 컨테이너 위를 달리는 러너 (처음 앱의 초코파이 런 코스로 돌아감)
+// ⬆ 점프: 장애물 · 친구들 · 컨테이너 사이 틈 넘기 / ⬇ 슬라이드: 머리 높이 장애물 밑으로 (짧게)
+// 🍽️ 음식이 나오면 게임이 2초 멈추고 화면 가운데에 크게 → 읽고 판단 → 제자리로 돌아가면 다시 출발
+// 🧠 중간중간 퀴즈 타임 · 🌮 타코 = 한동안 점프력 UP (Ted 변신)
+import { openGame, loadImage, asset, charSprite, rand, pick, clamp, roundRect, tag } from './engine.js';
 import data from '../../data/minigames.json';
 import chars from '../../data/characters.json';
 import { sideSVG, tedSVG } from './runner-art.js';
@@ -12,62 +15,133 @@ const iconFor = (label) => { // 정확한 이름 → 끝 단어 → 문구 속 �
   return k ? I[k] : '🍽️';
 };
 
-// 🙂 쉬워진 청크런 (선생님 요청): 미션 6개 × 17초 + 보스 18초 = 2분 · 하트를 다 잃어도 Ted가 구해 줘서 끝까지 달린다
-// 처음엔 ⬆ 점프 · ⬇ 슬라이드 · ⚡ 2단 점프 · ⬇ 꾹 길게 슬라이드가 나올 때 화면이 딱 멈추고 버튼 설명 (그 버튼을 누르면 다시 출발)
-const MISSION_SEC = 17;
-const BOSS_SEC = 18;
+const MISSION_SEC = 20; // 미션 6개 × 20초 = 2분 (음식 팝업 · 퀴즈 타임으로 멈춘 시간은 빼고)
 const RUN_PICK = [0, 1, 3, 4, 5, 6]; // 형용사+명사 · a/an · very+형용사 · 동사+부사 · 복수 -s · look/feel + 형용사
-const SLIDE_SEC = 1.4; // 한 번 누르면 1.4초 슬라이드 · 꾹 누르고 있으면 계속
-const HINT_UNTIL = 50; // 처음 50초는 다가오는 장애물에 맞는 버튼이 반짝반짝
+const QUIZ_AT = [41.6, 81.6]; // 🧠 퀴즈 타임 (미션 2 · 4가 끝나고 '미션 클리어' 알림이 지나간 뒤)
+const QUIZ_N = 3;
+const POP_SEC = 2; // 음식 팝업 시간
+const SLIDE_SEC = 0.8; // 짧은 슬라이드
+const TACO_SEC = 9; // 타코 효과 시간
+const HINT_UNTIL = 50; // 처음 50초는 다가오는 장애물에 맞는 버튼이 반짝
 const RESCUE_HEARTS = 3;
+const JUMP_V = -500; const JUMP_V_TACO = -610; const GRAV = 980;
+const COLS = ['#E21E8C', '#2E9BDA', '#28A064', '#F2A01E', '#1B2F4E', '#7B5CD6', '#E0453A'];
 
 export function playRun({ charId = 'bboy' } = {}) {
   return openGame({
     id: 'run',
     title: '🏃 청크런',
-    subtitle: '바른 음식만 먹고 끝까지!',
+    subtitle: '컨테이너 위를 달려 끝까지!',
     music: 'mgRun',
     howto: [
-      '<span class="hk g">⭕ 바르게 꾸민 것</span> 먹기 · <b>❌ 틀린 것 피하기</b>',
-      '<span class="hk b">⬆ 점프</span> 한 번 더 누르면 <b>⚡ 2단 점프</b> (부스터 1개)',
-      '<span class="hk c">🧁 컵케이크</span> 2단 점프 부스터 <b>+1</b> (최대 3개)',
-      '<span class="hk p">⬇ 슬라이드</span> 누워서 쭉! <b>꾹 누르면 길게</b> — 긴 터널도 통과',
-      '<span class="hk b">🧱 장애물</span> 부딪혀도 하트는 그대로 · <b>점수만 -50</b>',
-      '<span class="hk y">🌮 Ted 변신</span> 점프력 UP + <b>🛡 보호막 1번</b>',
-      '<span class="hk r">❤️ 하트</span> 틀린 음식만 -1 · 다 잃어도 <b>🦸 Ted가 구조!</b>',
+      '<span class="hk b">⬆ 점프</span> 장애물 · 친구들 · <b>컨테이너 사이 틈</b> 넘기',
+      '<span class="hk p">⬇ 슬라이드</span> 머리 높이 장애물 밑으로 <b>쭉!</b>',
+      '<span class="hk g">🍽️ 음식</span> 나오면 <b>잠깐 멈춰요</b> — 읽고 <b>⭕ 바르면 먹고 ❌ 틀리면 피하기</b>',
+      '<span class="hk c">🧠 퀴즈 타임</span> 중간에 2번 · 만점이면 🌮',
+      '<span class="hk y">🌮 타코</span> 한동안 <b>점프력 UP</b> (Ted 변신)',
+      '<span class="hk r">❤️ 하트</span> 틀린 음식만 -1 · 장애물 · 틈은 점수만 -50 · 다 잃어도 <b>🦸 Ted가 구조!</b>',
     ],
     async setup(ctx) {
-      const { g } = ctx;
-      const [me, ted, choco] = await Promise.all([charSprite(charId), charSprite('ted'), loadImage(asset('snacks/choco.svg'))]);
-      // 방해 캐릭터: 게임 속 친구들 전부 + 익살 캐릭터들. 「주머니 뽑기」로 골고루 (모두 한 번씩 나온 뒤에 다시 섞기)
+      const [ted, choco] = await Promise.all([charSprite('ted'), loadImage(asset('snacks/choco.svg'))]);
+      // 방해 캐릭터: 게임 속 친구들(보강대장 · 묵언수행 …) + 익살 캐릭터들, 주머니 뽑기로 골고루
       const SAYS = { daejang: '보강 와라!', mukeon: '…(묵묵)', yeosin: '반짝!', bboy: '윈드밀!', perm: '머리 망가져!', disco: '디스코 타임~', popper: '삐걱삐걱', latina: '올레!', braids: '비켜 줘~', blond: '스케이트 간다!', bun: '숙제 다 했어?' };
       const friends = chars.players.filter((p) => p.id !== charId);
       const imgs = await Promise.all(friends.map((p) => charSprite(p.id).catch(() => null)));
-      const KIDS = friends.map((p, k) => ({ kind: 'kid', img: imgs[k], say: SAYS[p.id] || '앗!', name: p.name })).filter((k) => k.img);
-      // 익살 캐릭터 (그림으로 그림): 늙크크 · 영크크 · 숙제 더미 · 졸린 판다 · 비둘기 떼
-      ['oldman', 'teen', 'hwmon', 'panda', 'pigeon'].forEach((f) => KIDS.push({ kind: 'funny', f, name: { oldman: '늙크크', teen: '영크크', hwmon: '숙제 더미', panda: '졸린 판다', pigeon: '비둘기 떼' }[f], say: { oldman: '어이쿠!', teen: '앗 죄송!', hwmon: '숙제 같이 하자~', panda: 'zzz…', pigeon: '구구구!' }[f] }));
-      let bag = [];
-      const nextKid = () => { if (!bag.length) bag = [...KIDS].sort(() => Math.random() - 0.5); return bag.pop(); };
+      const KIDS = friends.map((p, k) => ({ img: imgs[k], say: SAYS[p.id] || '앗!', name: p.name })).filter((k) => k.img);
+      ['oldman', 'teen', 'hwmon', 'panda', 'pigeon'].forEach((f) => KIDS.push({ f, name: { oldman: '늙크크', teen: '영크크', hwmon: '숙제 더미', panda: '졸린 판다', pigeon: '비둘기 떼' }[f], say: { oldman: '어이쿠!', teen: '앗 죄송!', hwmon: '숙제 같이 하자~', panda: 'zzz…', pigeon: '구구구!' }[f] }));
+      let kidBag = [];
+      const nextKid = () => { if (!kidBag.length) kidBag = [...KIDS].sort(() => Math.random() - 0.5); return kidBag.pop(); };
+      const bags = {};
+      const bagOf = (key, arr) => { if (!bags[key]?.length) bags[key] = [...arr].sort(() => Math.random() - 0.5); return bags[key].pop(); };
       const POSC = { 명사: '#E0453A', 동사: '#2E7BC4', 형용사: '#28A064', 부사: '#D9822B' };
       const POSAB = { 명사: 'n.', 동사: 'v.', 형용사: 'adj.', 부사: 'adv.' };
-      // 배경 집 간판: 영어 단어 + 품사
-      const SIGNS = Object.entries(data.pos).flatMap(([p, ws]) => ws.slice(0, 6).map((w) => ({ w, p })));
+      const SIGNS = Object.entries(data.pos).flatMap(([p, ws]) => ws.slice(0, 8).map((w) => ({ w, p })));
       const missions = RUN_PICK.map((i) => data.run.missions[i]).filter(Boolean);
-      const GY = () => ctx.H * 0.74; // 땅 높이
-      const S = {
-        x: 0, speed: 198, y: 0, vy: 0, jumps: 0, boost: 1, boostT: 9, slide: 0, hearts: 5, inv: 0, score: 0, combo: 0, best: 0,
-        good: 0, bad: 0, rescues: 0, mGood: 0, mission: 0, phase: 'run', t: 0, taco: 0, ents: [], nextSpawn: 1.2, bossHP: 0, goalX: 0, finished: false, msgT: 0,
-      };
-      const PX = 86;
-      // Ted 선생님이 가끔 수풀 뒤에서 빼꼼
-      const peek = { t: 12 + Math.random() * 8, on: 0, x: 0, say: '' };
-      const PEEK_SAY = ['열심히!', '오~ 잘하는데?', '단어 잘 봐!', '오답 음식 조심!', '야르!', '점프 점프!'];
+      const TOTAL = missions.length * MISSION_SEC;
+      const GY = () => ctx.H * 0.72; // 기본 컨테이너 윗면 높이
+      const PX = 92; // 화면 속 캐릭터 x
       const PH = 74; // 캐릭터 키
 
+      const S = {
+        x: 0, speed: 190, feet: 0, vy: 0, air: false, slide: 0, hearts: 5, inv: 0, score: 0, combo: 0, best: 0,
+        good: 0, bad: 0, rescues: 0, mGood: 0, mission: 0, t: 0, taco: 0, finished: false,
+        boxes: [], ents: [], genX: -200, genI: 0, nextFoodX: 1500, nextTacoX: 2600, quizI: 0, qOK: 0, qN: 0,
+        pop: null, coach: null, quiz: null, goalWX: 0, calm: false, foodSeen: 0,
+      };
+      S.feet = GY();
+
+      // ---------- 코스: 컨테이너를 앞으로 계속 만들어 나간다 ----------
+      // 처음에는 연습 코스(점프 → 슬라이드 → 틈 → 음식)가 정해진 순서로
+      const TUT = [
+        { w: 620, items: [] },
+        { w: 460, items: [[200, 'crate', { tut: 'jump' }]] },
+        { w: 420, items: [[210, 'bar', { tut: 'slide' }]] },
+        { gap: 84, gapTut: true, w: 520, items: [[260, 'food', { good: true, ground: true }]] },
+      ];
+      function addBox(gap, w, dy, items) {
+        S.genX += gap;
+        const top = GY() + dy;
+        const sign = SIGNS[(S.genI * 7) % SIGNS.length];
+        const b = { x: S.genX, w, top, dy, col: COLS[S.genI % COLS.length], sign, gapBefore: gap };
+        S.boxes.push(b);
+        for (const [off, kind, extra] of items) makeEnt(kind, b, b.x + off, extra || {});
+        S.genX += w; S.genI++;
+        return b;
+      }
+      function makeEnt(kind, b, wx, extra) {
+        const top = b.top;
+        if (kind === 'food') {
+          const good = extra.good ?? Math.random() < 0.55;
+          const ground = extra.ground ?? Math.random() < 0.6;
+          // 좋은 음식: 땅(그냥 달려서) · 공중(점프해서) / 틀린 음식: 땅(점프로 넘기) · 머리 높이(슬라이드로 피하기)
+          const by = good ? (ground ? top - 2 : top - 104) : (ground ? top - 2 : top - 50);
+          S.ents.push({ kind, good, head: !good && !ground, air: good && !ground, wx, y: by, w: 46, h: 38, label: '', icon: '🍽️', ...extra });
+        } else if (kind === 'kid') {
+          const k = nextKid();
+          S.ents.push({ kind, ...k, wx, y: top, w: k.f === 'pigeon' ? 54 : 38, h: k.f === 'pigeon' ? 36 : 60, ...extra });
+        } else if (kind === 'bar') {
+          S.ents.push({ kind, look: pick(['bar', 'branch', 'bird', 'balloons', 'laundry']), wx, y: top - 46, base: top, w: 72, h: 22, ...extra });
+        } else if (kind === 'taco') {
+          S.ents.push({ kind, wx, y: top - 96, w: 34, h: 26 });
+        } else if (kind === 'heart') {
+          S.ents.push({ kind, wx, y: top - 92, w: 30, h: 28 });
+        } else { // 땅 장애물
+          const sz = { cone: [24, 32], crate: [32, 32], barrel: [28, 34], snail: [30, 28], hedgehog: [30, 28], mushroom: [28, 30] }[kind] || [30, 32];
+          S.ents.push({ kind, wx, y: top, w: sz[0], h: sz[1], ...extra });
+        }
+      }
+      function genMore() {
+        while (S.genX < S.x + ctx.W + 500) {
+          if (S.genI < TUT.length) { const T = TUT[S.genI]; const b = addBox(T.gap || 0, T.w, 0, T.items); if (T.gapTut) b.gapTut = true; continue; }
+          if (S.calm) { const b = addBox(0, 2400, S.boxes.at(-1).dy, []); if (!S.goalWX) S.goalWX = b.x + 420; continue; }
+          // 틈: 55% · 틈이 있을 때만 높이가 바뀐다 (계단처럼 부딪히지 않게)
+          const prev = S.boxes.at(-1);
+          const hasGap = Math.random() < 0.55;
+          const gap = hasGap ? rand(70, 92) * (S.speed / 190) : 0;
+          const dy = hasGap ? pick([0, -16, 8, -24, 12]) : prev.dy;
+          const w = rand(330, 560);
+          // 칸 안에 물건 배치: 양 끝 130px 비우고, 물건끼리 230~300px
+          const items = [];
+          for (let off = 150; off < w - 130; off += rand(240, 310)) {
+            const wx = S.genX + gap + off;
+            if (wx >= S.nextFoodX) { items.push([off, 'food', {}]); S.nextFoodX = wx + rand(680, 820); continue; } // 음식은 예전의 절반 정도로
+            if (wx >= S.nextTacoX && !S.taco) { items.push([off, 'taco', {}]); S.nextTacoX = wx + rand(4200, 5200); continue; }
+            const r = Math.random();
+            if (r < 0.24) items.push([off, 'kid', {}]);
+            else if (r < 0.48) items.push([off, pick(['cone', 'crate', 'barrel', 'snail', 'hedgehog', 'mushroom']), {}]);
+            else if (r < 0.7) items.push([off, 'bar', {}]);
+            else if (r < 0.76 && S.hearts < 5) items.push([off, 'heart', {}]);
+          }
+          addBox(gap, w, dy, items);
+        }
+      }
+      const topAt = (wx) => { let t = null; for (const b of S.boxes) if (wx + 12 > b.x && wx - 12 < b.x + b.w) t = t === null ? b.top : Math.min(t, b.top); return t; };
+      genMore();
+
+      // ---------- 화면 요소 ----------
       const banner = document.createElement('div');
       banner.className = 'mg-mission';
       ctx.layer.appendChild(banner);
-      // 기존 앱 쿠키런의 옆모습 달리기 캐릭터 (팔다리가 움직인다)
       const P = document.createElement('div');
       P.className = 'rg-p sv run';
       P.innerHTML = sideSVG('bboy');
@@ -81,471 +155,415 @@ export function playRun({ charId = 'bboy' } = {}) {
         banner.classList.remove('pop'); void banner.offsetWidth; banner.classList.add('pop');
       }
       setMission(0);
+      const peek = { t: 14 + Math.random() * 8, on: 0, x: 0, say: '' };
+      const PEEK_SAY = ['열심히!', '오~ 잘하는데?', '음식 잘 읽어!', '틈 조심!', '야르!', '점프 점프!'];
 
+      // ---------- 조작 ----------
       const jump = () => {
-        if (S.finished) return;
+        if (S.finished || S.pop || S.quiz) return;
         if (S.coach) { if (S.coach.need !== 'jump') return; coachDone(); }
-        const isTed = S.taco > 0; // Ted 선생님 변신 중: 더 높이, 2단 점프 공짜
-        if (S.y === 0 && S.slide <= 0) { S.vy = isTed ? -610 : -492; /* 높이는 그대로, 더 멀리 (체공시간 +25%) */ S.jumps = 1; ctx.sfx('hop'); }
-        else if (S.jumps === 1 && (isTed || S.boost > 0)) {
-          S.vy = isTed ? -512 : -464; S.jumps = 2; ctx.sfx('hop');
-          if (!isTed) { S.boost--; syncBoost(); ctx.floatText('⚡ 2단 점프!', PX, GY() + S.y - 70, '#5BE0FF', 16); }
-          ctx.burst(PX, GY() + S.y - 20, 12, ['#fff', '#8FD8FF', '#5BE0FF']);
-        } else if (S.jumps === 1 && !isTed) { S.jumpBuf = 0.22; if (S.vy < 0) ctx.floatText('부스터 없음!', PX, GY() + S.y - 70, '#9A90B5', 14); } // 내려오는 중에 누르면 착지하자마자 점프
-      };
-      const addBoost = (why) => {
-        if (S.boost >= 3) return;
-        S.boost++; syncBoost(); ctx.sfx('reveal');
-        ctx.floatText(`⚡ 2단 점프 부스터 +1 (${S.boost}/3)${why ? ' ' + why : ''}`, ctx.W / 2, GY() - 150, '#5BE0FF', 18);
-        jb.classList.remove('charge'); void jb.offsetWidth; jb.classList.add('charge');
+        if (!S.air && S.slide <= 0) { S.vy = S.taco > 0 ? JUMP_V_TACO : JUMP_V; S.air = true; ctx.sfx('hop'); }
+        else if (S.air && S.vy > 0) S.jumpBuf = 0.2; // 내려오는 중에 누르면 착지하자마자 점프
       };
       const slideDown = () => {
-        S.slideHold = true;
-        if (S.coach?.need === 'slide') coachDone();
-        if (S.y === 0 && !S.coach) { S.slide = Math.max(S.slide, SLIDE_SEC); ctx.sfx('whoosh'); }
+        if (S.finished || S.pop || S.quiz) return;
+        if (S.coach) { if (S.coach.need !== 'slide') return; coachDone(); }
+        if (!S.air && S.slide <= 0) { S.slide = SLIDE_SEC; ctx.sfx('whoosh'); }
       };
-      const sb = ctx.button('⬇<small>슬라이드 · 꾹 = 길게</small>', 'slide', { onDown: slideDown, onUp: () => { S.slideHold = false; } });
-      // 🧑‍🏫 코치: 처음 나오는 장애물 앞에서 딱 멈추고 버튼 설명 → 그 버튼을 누르면 다시 출발
+      const sb = ctx.button('⬇<small>슬라이드</small>', 'slide', { onDown: slideDown });
+      const jb = ctx.button('⬆<small>점프</small>', 'jump', { onDown: jump });
+
+      // 🧑‍🏫 코치: 처음 나오는 장애물 앞에서 딱 멈추고 버튼 설명
       const coachEl = document.createElement('div');
       coachEl.className = 'mg-coach';
       ctx.layer.appendChild(coachEl);
-      function coach(need, html, btn) {
+      function coach(need, html) {
+        const btn = need === 'slide' ? sb : jb;
         S.coach = { need, btn };
-        coachEl.innerHTML = `<div class="cc-card ${btn === sb ? 'l' : 'r'}">${html}<div class="cc-go">👇 아래 <b>${btn === sb ? '⬇ 슬라이드' : '⬆ 점프'}</b> 버튼을 누르세요</div></div>`;
+        coachEl.innerHTML = `<div class="cc-card">${html}<div class="cc-go">👇 아래 <b>${need === 'slide' ? '⬇ 슬라이드' : '⬆ 점프'}</b> 버튼을 누르세요</div></div>`;
         coachEl.classList.add('on'); btn.classList.add('coach'); ctx.sfx('reveal');
       }
-      function coachDone() {
-        if (!S.coach) return;
-        S.coach.btn.classList.remove('coach'); S.coach = null; coachEl.classList.remove('on');
-      }
-      const bigPond = (x) => { const w = Math.max(180, (S.speed * 1.45 - 36) / 0.62); return { kind: 'puddle', big: true, x: x + w / 2, y: GY() + 4, w, h: 8, lily: true, duck: true, seed: Math.random() * 6 }; };
-      const longBar = (x) => { const w = Math.max(240, (S.speed * 1.85 - 36) / 0.62); return { kind: 'bar', long: true, look: 'tunnel', x: x + w / 2, y: GY() - 46, w, h: 22 }; };
-      const jb = ctx.button('⬆<small>점프</small><span class="bst"><em>2단 부스터</em><i></i><i></i><i></i></span>', 'jump', { onDown: jump });
-      function syncBoost() { jb.querySelectorAll('.bst i').forEach((el, k) => el.classList.toggle('on', k < S.boost)); }
-      syncBoost();
+      function coachDone() { if (!S.coach) return; S.coach.btn.classList.remove('coach'); S.coach = null; coachEl.classList.remove('on'); }
 
-      function spawn() {
-        const gy = GY();
-        const r = Math.random();
-        const m = missions[S.mission];
-        if (S.phase === 'boss') return; // 보스 구간은 보스가 던진다
-        if (r < 0.66) {
-          const good = Math.random() < 0.6;
-          // 좋은 음식: 땅 또는 공중(점프해서 먹기) · 오답 음식: 땅(점프로 넘기) 또는 머리 높이(슬라이드로 지나가기)
-          const y = good ? (Math.random() < 0.3 ? gy - 110 : gy - 30) : (Math.random() < 0.5 ? gy - 52 : gy - 4); // 틀린 음식: 땅(점프) 또는 머리 높이(슬라이드)
-          { const label = bagPick(`run${S.mission}${good}`, good ? m.good : m.bad); S.ents.push({ kind: 'food', good, label, icon: iconFor(label), x: ctx.W + 40, y, w: 46, h: 38, head: !good && y < gy - 20 }); }
-        } else if (r < 0.76) {
-          const k = nextKid();
-          S.ents.push({ ...k, kind: 'kid', x: ctx.W + 40, y: gy, w: k.f === 'pigeon' ? 54 : 40, h: k.f === 'pigeon' ? 36 : 62 });
-        } else if (r < 0.83) {
-          // 💧 물웅덩이: 점프로 건너기 (가끔 2~3개가 이어지는 연속 점프 구간)
-          // 2개일 때는 착지해서 다시 뛸 자리가 넉넉하게 (속도에 맞춰 간격)
-          if (S.boost > 0 && S.t > 25 && Math.random() < 0.3) { S.ents.push(bigPond(ctx.W + 80)); S.nextSpawn += 1.2; return; } // 큰 연못 = 2단 점프
-          const n = S.t > 30 && Math.random() < 0.2 ? 2 : 1;
-          const gap = S.speed * 1.7 + 110;
-          for (let k = 0; k < n; k++) { const w = 60 + Math.random() * 22; S.ents.push({ kind: 'puddle', x: ctx.W + 60 + k * gap, y: gy + 4, w, h: 8, lily: Math.random() < 0.5, duck: Math.random() < 0.3, seed: Math.random() * 6 }); }
-          if (n > 1) S.nextSpawn += 1.6;
-        } else if (r < 0.87) {
-          // 귀여운 땅 장애물: 점프로 넘기
-          S.ents.push({ kind: pick(['cone', 'crate', 'snail', 'hedgehog', 'mushroom']), x: ctx.W + 40, y: gy, w: 30, h: 32 });
-        } else if (r < 0.93) {
-          // 머리 높이 장애물: 슬라이드로 통과 (빨래줄 · 낮은 나뭇가지 · 새 · 풍선)
-          if (S.t > 25 && Math.random() < 0.35) { S.ents.push(longBar(ctx.W + 200)); S.nextSpawn += 1.4; return; } // 긴 터널 = 꾹 길게 슬라이드
-          S.ents.push({ kind: 'bar', look: pick(['bar', 'branch', 'bird', 'balloons', 'laundry']), x: ctx.W + 40, y: gy - 46, w: 74, h: 22 }); // 머리 높이 (서 있으면 부딪히고, 누우면 통과)
-        } else if (S.hearts < 5 && Math.random() < 0.8) {
-          S.ents.push({ kind: 'heart', x: ctx.W + 40, y: gy - 100, w: 30, h: 28 });
-        } else if (!S.taco) {
-          S.ents.push({ kind: 'taco', x: ctx.W + 40, y: gy - 110, w: 34, h: 26 });
+      // 🧠 퀴즈 타임 (화면 위 카드)
+      const quizEl = document.createElement('div');
+      quizEl.className = 'rq-quiz';
+      ctx.layer.appendChild(quizEl);
+      function startQuiz() {
+        const upto = missions.slice(0, Math.max(1, Math.floor((S.t - 1.6) / MISSION_SEC))); // 지금까지 달린 미션만
+        const qs = [];
+        for (let k = 0; k < QUIZ_N; k++) {
+          const m = upto[(upto.length - 1 - k + upto.length * 3) % upto.length];
+          const good = bagOf(`qg${missions.indexOf(m)}`, m.good); const bad = bagOf(`qb${missions.indexOf(m)}`, m.bad);
+          qs.push({ m, opts: Math.random() < 0.5 ? [good, bad] : [bad, good], good });
         }
+        S.quiz = { qs, i: 0, ok: 0 };
+        sb.classList.remove('hint'); jb.classList.remove('hint');
+        ctx.sfx('reveal'); showQ();
       }
+      function showQ() {
+        const Q = S.quiz; const q = Q.qs[Q.i];
+        quizEl.innerHTML = `<div class="rq-card"><div class="rq-k">🧠 퀴즈 타임 <span>${Q.i + 1} / ${Q.qs.length}</span></div>
+          <div class="rq-m">${q.m.title}</div><div class="rq-q">바르게 꾸민 것은?</div>
+          <div class="rq-opts">${q.opts.map((o) => `<button class="rq-o" data-o="${o.replace(/"/g, '&quot;')}"><i>${iconFor(o)}</i>${o}</button>`).join('')}</div>
+          <div class="rq-fb"></div></div>`;
+        quizEl.classList.add('on');
+        quizEl.querySelectorAll('.rq-o').forEach((b) => { b.onclick = () => answer(b); });
+      }
+      function answer(b) {
+        const Q = S.quiz; const q = Q.qs[Q.i];
+        if (Q.locked) return; Q.locked = true;
+        const ok = b.dataset.o === q.good;
+        quizEl.querySelectorAll('.rq-o').forEach((x) => { x.disabled = true; if (x.dataset.o === q.good) x.classList.add('ok'); else if (x === b) x.classList.add('no'); });
+        const fb = quizEl.querySelector('.rq-fb');
+        S.qN++;
+        if (ok) { Q.ok++; S.qOK++; S.score += 200; ctx.sfx('ok'); fb.innerHTML = '⭕ 정답! <b>+200</b>'; fb.className = 'rq-fb ok'; }
+        else { ctx.sfx('no'); fb.innerHTML = `❌ 정답은 <b>${q.good}</b><small>💡 ${q.m.hint}</small>`; fb.className = 'rq-fb no'; }
+        setTimeout(() => {
+          Q.locked = false; Q.i++;
+          if (Q.i < Q.qs.length) { showQ(); return; }
+          quizEl.classList.remove('on'); S.quiz = null;
+          if (Q.ok === Q.qs.length) { giveTaco(); ctx.callout('wow', `퀴즈 만점! 🌮 Ted 변신`); } else ctx.callout('nice', `퀴즈 ${Q.ok}/${Q.qs.length} · 다시 달려요!`);
+        }, ok ? 900 : 2000);
+      }
+      function giveTaco() { S.taco = TACO_SEC; setForm('ted'); ctx.burst(PX, S.feet - 60, 30, ['#FFD43B', '#E21E8C', '#fff']); }
 
+      // ---------- 판정 ----------
       function hurt(msg, soft = false) {
         if (S.inv > 0) return;
-        if (soft) { // 🧱 문법과 상관없는 장애물: 하트는 그대로, 점수만 조금
+        if (soft) { // 🧱 문법과 상관없는 장애물 · 틈: 하트는 그대로, 점수만 조금
           S.inv = 1.1; S.combo = 0; S.score = Math.max(0, S.score - 50);
-          ctx.shake(4); ctx.sfx('bounce'); ctx.floatText(`${msg} -50`, PX + 30, GY() - 100, '#9A6A2E', 16);
+          ctx.shake(4); ctx.sfx('bounce'); ctx.floatText(`${msg} -50`, PX + 30, S.feet - 100, '#9A6A2E', 16);
           return;
         }
-        if (S.shield > 0) { // 🛡 Ted 보호막: 한 번은 막아 줌
-          S.shield = 0; S.inv = 1.2; ctx.sfx('reveal'); ctx.burst(PX, GY() + S.y - 40, 26, ['#8FD8FF', '#fff', '#FFD43B']); ctx.floatText('🛡 보호막이 막았다!', PX + 30, GY() - 100, '#2E7BC4', 18); return;
-        }
-        S.hearts--; S.inv = 1.9; S.combo = 0;
-        ctx.shake(8); ctx.sfx('no'); ctx.floatText(msg, PX + 30, GY() - 100, '#E0453A', 18);
-        if (S.hearts <= 0) { // 🦸 게임 오버 대신 Ted 구조: 하트 3개로 다시 · 점수 -300
+        S.hearts--; S.inv = 1.6; S.combo = 0;
+        ctx.shake(8); ctx.sfx('no'); ctx.floatText(msg, PX + 30, S.feet - 100, '#E0453A', 18);
+        if (S.hearts <= 0) { // 🦸 게임 오버 대신 Ted 구조
           S.rescues++; S.hearts = RESCUE_HEARTS; S.inv = 2.6; S.score = Math.max(0, S.score - 300);
-          S.taco = 3; S.shield = 1; setForm('ted');
-          ctx.callout('wow', 'Ted가 구해 줬다! 💗×3'); ctx.burst(PX, GY() - 60, 30, ['#FFD43B', '#E21E8C', '#fff']);
+          giveTaco(); ctx.callout('wow', 'Ted가 구해 줬다! 💗×3');
         }
       }
-
       function result(cleared) {
         const coins = Math.min(30, Math.round(S.score / 300)) + (cleared ? (S.rescues ? 5 : 10) : 0);
         return {
           score: S.score, cleared, coins,
-          snack: cleared && S.good >= 15 && !S.rescues ? 'choco' : null,
+          snack: cleared && S.bad <= 2 && !S.rescues ? 'choco' : null,
           headline: cleared ? (S.bad === 0 ? '노 미스 클리어!' : S.rescues ? `청크런 완주! (Ted 구조 ${S.rescues}번)` : '청크런 완주!') : '하트를 모두 잃었어요',
           legendAt: 3200,
-          lines: [`바른 음식 <b>${S.good}</b>개 · 잘못 꾸민 음식 ${S.bad}개`, `최고 콤보 <b>${S.best}</b>`],
+          lines: [`바른 음식 <b>${S.good}</b>개 · 잘못 꾸민 음식 ${S.bad}개`, `퀴즈 <b>${S.qOK}</b>/${S.qN} · 최고 콤보 <b>${S.best}</b>`],
         };
+      }
+      // 음식 팝업: 음식이 화면에 들어오면 2초 멈추고 가운데에 크게 → 제자리로
+      function startPop(e) {
+        const m = missions[S.mission];
+        e.label = bagOf(`run${S.mission}${e.good}`, e.good ? m.good : m.bad);
+        e.icon = iconFor(e.label);
+        S.foodSeen++;
+        S.pop = { e, t: 0, dur: S.foodSeen === 1 ? POP_SEC + 1.2 : POP_SEC, first: S.foodSeen === 1 };
+        sb.classList.remove('hint'); jb.classList.remove('hint');
+        ctx.sfx('tap');
       }
 
       window.__RUN = () => S.ents.filter((e) => e.kind === 'kid').map((e) => e.name); // 테스트용
-      window.__RUNP = () => S.ents.some((e) => e.kind === 'puddle' && e.x < ctx.W - 20); // 테스트용
       window.__RUNK = () => S.ents.map((e) => e.kind); // 테스트용
-      const hit = (a, px, py, pw, ph, k = 1) => px < a.x + (a.w * k) / 2 && px + pw > a.x - (a.w * k) / 2 && py < a.y && py + ph > a.y - a.h * (k < 1 ? 0.75 : 1);
-      const SAFE = { food: 1.25, shot: 0.85, heart: 1.3, taco: 1.3, boost: 1.3 }; // 먹는 것은 넉넉하게, 부딪히는 것은 작게 (너그럽게)
+      window.__RUNS = S; // 테스트용
+      const hit = (e, px, py, pw, ph, k) => { const ex = e.wx - S.x; return px < ex + (e.w * k) / 2 && px + pw > ex - (e.w * k) / 2 && py < e.y && py + ph > e.y - e.h * (k < 1 ? 0.75 : 1); };
+      const SAFE = { food: 1.25, heart: 1.3, taco: 1.3 }; // 먹는 것은 넉넉하게, 부딪히는 것은 작게
 
       return {
         update(dt) {
-          if (S.finished && S.phase !== 'goal') return;
+          if (S.finished) return;
           if (ctx.input.taps.some((p) => p.y < ctx.H * 0.72)) jump();
           if (ctx.input.keys.ArrowUp || ctx.input.keys[' ']) { if (!S.kh) jump(); S.kh = true; } else S.kh = false;
-          if (ctx.input.keys.ArrowDown) { if (!S.kd) slideDown(); S.kd = true; } else if (S.kd) { S.kd = false; S.slideHold = false; }
-          if (S.coach) return; // ⏸ 코치 설명 중: 화면이 멈춰 있음
-          S.t += dt;
-          if (S.slideHold && S.y === 0) S.slide = Math.max(S.slide, 0.3); // 꾹 누르고 있으면 계속 슬라이드
+          if (ctx.input.keys.ArrowDown) { if (!S.kd) slideDown(); S.kd = true; } else S.kd = false;
+          if (S.pop) { // ⏸ 음식 팝업 중
+            S.pop.t += dt;
+            if (S.pop.t >= S.pop.dur + 0.45) { S.pop.e.popped = true; S.pop = null; }
+            return;
+          }
+          if (S.coach || S.quiz) return; // ⏸ 코치 설명 · 퀴즈 타임
 
-          // 구간 진행
-          const total = missions.length * MISSION_SEC;
-          if (S.phase === 'run') {
+          S.t += dt;
+          // 미션 · 퀴즈 · 결승
+          if (S.t < TOTAL) {
             const mi = Math.min(missions.length - 1, Math.floor(S.t / MISSION_SEC));
             if (mi !== S.mission) { ctx.callout('nice', `미션 ${mi} 클리어! ${S.mGood ? `🍽️×${S.mGood}` : ''}`); S.mGood = 0; setMission(mi); }
-            if (S.t > total) {
-              S.phase = 'boss'; S.bossHP = BOSS_SEC; S.bossT = 0;
-              banner.innerHTML = '<small>BOSS</small><b>장난꾸러기 오답 구름 등장! <span class="tg">잘못 꾸민 음식을 피해요!</span></b><em>💡 날아오는 음식은 모두 오답이에요</em>';
-              banner.classList.remove('pop'); void banner.offsetWidth; banner.classList.add('pop');
-              ctx.shake(10, 0.5);
-            }
-          } else if (S.phase === 'boss') {
-            S.bossT += dt;
-            if (S.bossT > BOSS_SEC) { S.phase = 'goal'; S.goalX = ctx.W + 60; }
-            if (Math.random() < dt * 1.0) { // 보스 공격도 살살
-              const m = missions[Math.floor(Math.random() * missions.length)];
-              { const label = bagPick('runboss-bad', missions.flatMap((mm) => mm.bad)); S.ents.push({ kind: 'shot', good: false, label, icon: iconFor(label), x: ctx.W - 60, y: GY() - 170, vx: -rand(160, 240), vy: rand(-80, 40), w: 46, h: 38 }); }
-            }
-            if (Math.random() < dt * 0.9) {
-              const m = missions[Math.floor(Math.random() * missions.length)];
-              { const label = bagPick('runboss-good', missions.flatMap((mm) => mm.good)); S.ents.push({ kind: 'food', good: true, label, icon: iconFor(label), x: ctx.W + 40, y: GY() - (Math.random() < 0.5 ? 30 : 120), w: 50, h: 40 }); }
-            }
-          }
+          } else if (!S.calm) { S.calm = true; banner.innerHTML = '<small>FINAL</small><b>🏁 결승선까지 달려요! <span class="tg">초코파이를 잡아라</span></b>'; }
+          if (S.quizI < QUIZ_AT.length && S.t >= QUIZ_AT[S.quizI] && !S.air) { S.quizI++; startQuiz(); return; }
 
-          // 🧁 부스터 컵케이크: 가끔 공중에 둥실 (먹으면 2단 점프 부스터 +1)
-          S.boostT -= dt;
-          if (S.boostT <= 0) { S.boostT = rand(9, 14); if (S.boost < 3) S.ents.push({ kind: 'boost', x: ctx.W + 40, y: GY() - rand(70, 120), w: 34, h: 32 }); }
-          // 🎓 시작 연습: ⬆ 점프 → ⬇ 슬라이드 → ⚡ 2단 점프 → ⬇ 꾹 길게 슬라이드 → 🧁 컵케이크 (처음 한 번씩은 멈추고 설명)
-          S.tipTxt = S.t > 17 && S.t < 21 ? '🧁 컵케이크 = 2단 점프 부스터 +1' : '';
-          const TUT = [
-            [1.2, () => ({ kind: 'crate', x: ctx.W + 60, y: GY(), w: 30, h: 32, tut: 'jump' })],
-            [4.6, () => ({ kind: 'bar', look: 'laundry', x: ctx.W + 60, y: GY() - 46, w: 74, h: 22, tut: 'slide' })],
-            [8.4, () => ({ ...bigPond(ctx.W + 60), tut: 'jump2' })],
-            [12.8, () => ({ ...longBar(ctx.W + 60), tut: 'long' })],
-            [17, () => ({ kind: 'boost', x: ctx.W + 40, y: GY() - 90, w: 34, h: 32 })],
-          ];
-          S.tutI ||= 0;
-          if (TUT[S.tutI] && S.t > TUT[S.tutI][0]) { S.ents.push(TUT[S.tutI][1]()); S.tutI++; }
-          for (const e of S.ents) {
-            if (!e.tut || e.coached) continue;
-            const front = e.x - (e.w || 30) * 0.31; // 장애물 앞쪽 끝
-            if (front - PX > 150) continue;
-            e.coached = true;
-            if (e.tut === 'jump') coach('jump', '<b class="t">⬆ 점프!</b> 상자 같은 <b>땅 위 장애물</b>은 뛰어넘어요<small>틀린 음식이 땅에 있을 때도 점프로 넘어가요</small>', jb);
-            else if (e.tut === 'slide') coach('slide', '<b class="t">⬇ 슬라이드!</b> 빨랫줄 · 나뭇가지 같은 <b>머리 높이 장애물</b>은 누워서 쭉<small>머리 높이로 날아오는 틀린 음식도 슬라이드로 피해요</small>', sb);
-            else if (e.tut === 'jump2') { S.boost = Math.max(1, S.boost); syncBoost(); coach('jump', '<b class="t">💧 큰 연못!</b> 한 번 점프로는 모자라요<small>먼저 ⬆ 점프 — 공중에서 한 번 더 누르면 ⚡ 2단 점프</small>', jb); e.mid = true; }
-            else if (e.tut === 'long') coach('slide', '<b class="t">🚇 긴 터널!</b> ⬇ 슬라이드를 <b>꾹 누르고 있으면</b> 길게 미끄러져요<small>터널을 다 지날 때까지 손을 떼지 마세요</small>', sb);
+          // 속도: 190 → 끝 무렵 214 (조금씩)
+          S.speed = (190 + 24 * clamp(S.t / TOTAL, 0, 1)) * (S.taco > 0 ? 1.08 : 1);
+          const move = S.speed * dt;
+          S.x += move;
+          genMore();
+          // 물리: 발밑 컨테이너 윗면 (없으면 틈 → 떨어짐)
+          const wx = S.x + PX;
+          const floor = topAt(wx);
+          const prevFeet = S.feet;
+          if (S.air || floor === null || S.feet < floor - 1) {
+            S.air = true; S.vy += GRAV * dt; S.feet += S.vy * dt;
+            if (floor !== null && S.vy >= 0 && prevFeet <= floor + 8 && S.feet >= floor) {
+              S.feet = floor; S.vy = 0; S.air = false;
+              if (S.jumpBuf > 0) { S.jumpBuf = 0; jump(); }
+            }
+          } else { S.feet = floor; }
+          S.jumpBuf = Math.max(0, (S.jumpBuf || 0) - dt);
+          if (S.feet > ctx.H + 60) { // 틈에 빠짐 → 다음 컨테이너 위에서 다시
+            const nb = S.boxes.find((b) => b.x > wx - 4) || S.boxes.at(-1);
+            S.x = nb.x + 30 - PX; S.feet = nb.top; S.vy = 0; S.air = false;
+            S.ents = S.ents.filter((e) => e.wx > S.x + PX + 140 || e.wx < S.x); // 다시 시작하는 자리 바로 앞은 비우기
+            S.inv = 0; hurt('앗, 틈에 빠졌다! 미리 점프!', true);
           }
-          // ⚡ 2단 점프 연습: 첫 점프의 가장 높은 곳에서 한 번 더 멈춤
-          { const pond = S.ents.find((e) => e.mid && !e.mid2); if (pond && S.jumps === 1 && S.vy > -60) { pond.mid2 = true; coach('jump', '<b class="t">⚡ 지금 한 번 더!</b> 공중에서 점프 = 2단 점프<small>⚡ 2단 부스터를 1개 써요 · 🧁 컵케이크를 먹으면 다시 +1</small>', jb); } }
-          // ✨ 처음 50초: 다가오는 장애물에 맞는 버튼이 커졌다 작아졌다 반짝
+          S.slide = Math.max(0, S.slide - dt);
+          S.inv = Math.max(0, S.inv - dt);
+          if (S.taco > 0) { S.taco -= dt; if (S.taco <= 0) { setForm('bboy'); ctx.floatText('변신 끝!', PX, S.feet - 120, '#6B5F8A'); } }
+
+          // 처음 나오는 장애물 · 틈: 멈추고 설명
+          for (const e of S.ents) {
+            if (!e.tut || e.coached || e.wx - S.x - PX > 150) continue;
+            e.coached = true;
+            if (e.tut === 'jump') coach('jump', '<b class="t">⬆ 점프!</b> 상자 · 콘 · 친구들은 <b>뛰어넘어요</b><small>땅에 있는 틀린 음식도 점프로 넘어가요</small>');
+            else coach('slide', '<b class="t">⬇ 슬라이드!</b> 빨랫줄 · 나뭇가지 같은 <b>머리 높이 장애물</b>은 누워서 쭉<small>머리 높이의 틀린 음식도 슬라이드로 피해요</small>');
+            return;
+          }
+          for (const b of S.boxes) {
+            if (!b.gapTut || b.coached || b.x - b.gapBefore - S.x - PX > 120) continue;
+            b.coached = true; coach('jump', '<b class="t">⬆ 틈 점프!</b> <b>컨테이너 사이 틈</b>은 끝에서 점프로 건너요<small>빠지면 점수 -50 · 다음 컨테이너에서 다시 달려요</small>');
+            return;
+          }
+          // 음식이 화면에 들어오면 팝업
+          for (const e of S.ents) if (e.kind === 'food' && !e.popped && e.wx - S.x < ctx.W - 34) { startPop(e); return; }
+
+          // ✨ 처음 50초: 다가오는 장애물에 맞는 버튼이 반짝
           if (S.t < HINT_UNTIL) {
             let need = '';
             for (const e of S.ents) {
-              if (e.done || e.x - (e.w || 30) * 0.31 - PX > 230 || e.x + (e.w || 30) * 0.31 < PX) continue;
-              if (e.kind === 'bar' || (e.kind === 'food' && !e.good && e.head)) { need = 'slide'; break; }
-              if (['crate', 'cone', 'snail', 'hedgehog', 'mushroom', 'kid', 'puddle'].includes(e.kind) || (e.kind === 'food' && !e.good)) { need = 'jump'; break; }
+              const d = e.wx - S.x - PX;
+              if (e.done || d > 230 || d < -20) continue;
+              if (e.kind === 'bar' || (e.kind === 'food' && e.head)) { need = 'slide'; break; }
+              if (['crate', 'cone', 'barrel', 'snail', 'hedgehog', 'mushroom', 'kid'].includes(e.kind) || (e.kind === 'food' && !e.good)) { need = 'jump'; break; }
             }
+            if (!need) for (const b of S.boxes) { const d = b.x - b.gapBefore - S.x - PX; if (b.gapBefore > 0 && d < 170 && d > -10) { need = 'jump'; break; } }
             sb.classList.toggle('hint', need === 'slide'); jb.classList.toggle('hint', need === 'jump');
-          } else if (S.hintOff !== true) { S.hintOff = true; sb.classList.remove('hint'); jb.classList.remove('hint'); }
+          } else if (!S.hintOff) { S.hintOff = true; sb.classList.remove('hint'); jb.classList.remove('hint'); }
           // Ted 빼꼼
           peek.t -= dt;
           if (peek.t <= 0 && !peek.on) { peek.on = 2.6; peek.x = rand(ctx.W * 0.45, ctx.W - 50); peek.say = pick(PEEK_SAY); }
           if (peek.on) { peek.on = Math.max(0, peek.on - dt); if (!peek.on) peek.t = 20 + Math.random() * 12; }
-          // 속도·위치
-          // 속도 3단계: 처음 1/3 느리게 → 중반 살짝 빠르게 → 마지막 1/3 조금 더 빠르게 (경계는 3초에 걸쳐 부드럽게)
-          const TT = missions.length * MISSION_SEC + BOSS_SEC;
-          const sk = (a) => clamp((S.t - a) / 3, 0, 1);
-          const slowK = 0.62 + 0.12 * sk(TT / 3) + 0.12 * sk((TT * 2) / 3); // 쉬워진 버전: 끝까지 조금 더 느리게
-          S.speed = 212 * slowK * (S.taco > 0 ? 1.12 : 1); // 전체 속도 10% 더 느리게
-          const move = S.speed * dt;
-          S.x += move;
-          S.vy += 960 * dt; // 중력을 약하게 → 같은 높이로 더 멀리 날아감
-          S.y = Math.min(0, S.y + S.vy * dt);
-          if (S.y === 0) { S.vy = 0; S.jumps = 0; if (S.jumpBuf > 0) { S.jumpBuf = 0; jump(); } }
-          S.jumpBuf = Math.max(0, (S.jumpBuf || 0) - dt);
-          S.slide = Math.max(0, S.slide - dt);
-          S.inv = Math.max(0, S.inv - dt);
-          if (S.taco > 0) { S.taco -= dt; if (S.taco <= 0) { setForm('bboy'); ctx.floatText('변신 끝!', PX, GY() - 120, '#6B5F8A'); } }
 
-          S.nextSpawn -= dt;
-          if (S.nextSpawn <= 0 && S.phase === 'run') { spawn(); const ease = S.t < MISSION_SEC ? 1.35 : 1; S.nextSpawn = rand(0.95, 1.45) * ease * (220 / S.speed); } // 장애물 간격 넉넉하게
-
-          const gy = GY();
-          const ph = S.slide > 0 ? PH * 0.5 : PH;
-          const px = PX - 18;
-          const py = gy + S.y - ph;
+          // 충돌
+          const ph = S.slide > 0 && !S.air ? PH * 0.5 : PH;
+          const px = PX - 18; const py = S.feet - ph;
           for (let k = S.ents.length - 1; k >= 0; k--) {
             const e = S.ents[k];
-            if (e.kind === 'shot') { e.x += e.vx * dt - move; e.vy += 200 * dt; e.y = Math.min(gy - 20, e.y + e.vy * dt); } else e.x -= move;
-            if (S.taco > 0 && (e.kind === 'food' && e.good)) { e.x += (PX - e.x) * dt * 4; e.y += (gy + S.y - 40 - e.y) * dt * 4; }
-            if (e.x < -80) { S.ents.splice(k, 1); continue; }
+            if (e.wx - S.x < -90) { S.ents.splice(k, 1); continue; }
+            if (S.taco > 0 && e.kind === 'food' && e.good && e.popped && e.wx - S.x < PX + 160) { e.wx += (S.x + PX - e.wx) * dt * 4; e.y += (S.feet - 40 - e.y) * dt * 4; } // Ted는 바른 음식을 끌어당김
             if (e.done || !hit(e, px, py, 36, ph, SAFE[e.kind] || 0.62)) continue;
-            if (e.kind === 'food' || e.kind === 'shot') {
-              e.done = true;
+            if (e.kind === 'food') {
+              e.done = true; S.ents.splice(k, 1);
+              const sx = e.wx - S.x;
               if (e.good) {
                 S.good++; S.mGood++; S.combo++; S.best = Math.max(S.best, S.combo);
                 const pts = 100 + Math.min(10, S.combo) * 20;
-                S.score += pts;
-                ctx.burst(e.x, e.y - 15, 14);
-                ctx.floatText(`+${pts} ${e.label}`, e.x, e.y - 40, '#1E9B5B', 16);
-                ctx.sfx('ok');
-                if (S.combo % 5 === 0) addBoost('콤보 보너스'); ctx.comboCallout(S.combo, `${S.combo} 콤보!`);
-              } else {
-                S.bad++;
-                ctx.floatText(`✘ ${e.label}`, e.x, e.y - 40, '#E0453A', 16);
-                hurt('잘못 꾸민 음식!');
-              }
-              S.ents.splice(k, 1);
+                S.score += pts; ctx.burst(sx, e.y - 15, 14); ctx.floatText(`+${pts} ${e.label}`, sx, e.y - 40, '#1E9B5B', 16); ctx.sfx('ok');
+                ctx.comboCallout(S.combo, `${S.combo} 콤보!`);
+              } else { S.bad++; ctx.floatText(`✘ ${e.label}`, sx, e.y - 40, '#E0453A', 16); hurt('잘못 꾸민 음식!'); }
             } else if (e.kind === 'heart') {
-              S.hearts = Math.min(5, S.hearts + 1); S.ents.splice(k, 1); ctx.sfx('reveal'); ctx.floatText('💗 +1', PX, gy - 110, '#E21E8C', 20);
-            } else if (e.kind === 'boost') {
-              S.ents.splice(k, 1); ctx.burst(e.x, e.y - 15, 18, ['#5BE0FF', '#fff', '#FFD43B']); addBoost();
+              S.hearts = Math.min(5, S.hearts + 1); S.ents.splice(k, 1); ctx.sfx('reveal'); ctx.floatText('💗 +1', PX, S.feet - 110, '#E21E8C', 20);
             } else if (e.kind === 'taco') {
-              S.taco = 8; S.shield = 1; S.ents.splice(k, 1); setForm('ted'); ctx.burst(PX, gy - 60, 30, ['#FFD43B', '#E21E8C', '#fff']);
-              ctx.callout('wow', 'Ted 변신! 점프 UP + 🛡'); S.score += 200;
+              S.ents.splice(k, 1); giveTaco(); ctx.callout('wow', '🌮 Ted 변신! 점프력 UP'); S.score += 200;
             } else if (e.kind === 'bar') {
-              if (S.slide <= 0) { e.done = true; hurt('쿵! 슬라이드!', true); }
-            } else if (e.kind === 'puddle') {
-              if (S.y > -6) { e.done = true; ctx.burst(e.x, gy, 14, ['#8FD8FF', '#fff', '#4FA3E8']); hurt('풍덩! 점프!', true); }
+              if (!(S.slide > 0 && !S.air)) { e.done = true; hurt('쿵! 슬라이드!', true); }
             } else {
-              e.done = true;
-              hurt(e.kind === 'kid' ? `${e.say} 부딪혔다!` : '쿵!', true);
+              e.done = true; hurt(e.kind === 'kid' ? `${e.say} 부딪혔다!` : '쿵!', true);
             }
           }
-
-          if (S.phase === 'goal') {
-            S.goalX -= move;
-            if (S.goalX < PX + 10 && !S.finished) {
-              S.finished = true; S.score += 500 + S.hearts * 300;
-              ctx.burst(PX, gy - 60, 40); ctx.end(result(true));
-            }
+          // 결승
+          if (S.goalWX && wx >= S.goalWX) {
+            S.finished = true; S.score += 500 + S.hearts * 300;
+            ctx.burst(PX, S.feet - 60, 40); ctx.end(result(true));
           }
-          ctx.hud(`<span class="hearts">${'❤️'.repeat(Math.max(0, S.hearts))}${'🤍'.repeat(Math.max(0, 5 - S.hearts))}</span> ${S.shield ? '🛡 ' : ''}<b>${S.score}</b>${S.combo > 1 ? ` <i>🔥${S.combo}</i>` : ''}`);
+          ctx.hud(`<span class="hearts">${'❤️'.repeat(Math.max(0, S.hearts))}${'🤍'.repeat(Math.max(0, 5 - S.hearts))}</span> <b>${S.score}</b>${S.combo > 1 ? ` <i>🔥${S.combo}</i>` : ''}${S.taco > 0 ? ` 🌮${Math.ceil(S.taco)}` : ''}`);
         },
         draw(gc) {
           const { W, H } = ctx;
           const gy = GY();
+          // 하늘 · 해 · 먼 도시
           const sky = gc.createLinearGradient(0, 0, 0, gy);
-          sky.addColorStop(0, S.phase === 'boss' ? '#C9A2FF' : '#8FD3FF');
-          sky.addColorStop(1, S.phase === 'boss' ? '#FFD0E6' : '#FFE9F3');
-          gc.fillStyle = sky; gc.fillRect(0, 0, W, gy);
-          // 구름 · 언덕 (시차 스크롤)
+          sky.addColorStop(0, '#7FC8F8'); sky.addColorStop(1, '#FFE3EF');
+          gc.fillStyle = sky; gc.fillRect(0, 0, W, H);
+          gc.fillStyle = 'rgba(255,214,107,.85)'; gc.beginPath(); gc.arc(W - 70, 150, 34, 0, 7); gc.fill();
           gc.fillStyle = 'rgba(255,255,255,.9)';
           for (let k = 0; k < 5; k++) {
-            const x = ((k * 160 - S.x * 0.15) % (W + 160) + W + 160) % (W + 160) - 80;
-            const y = 60 + (k % 3) * 40;
-            gc.beginPath(); gc.arc(x, y, 22, 0, 7); gc.arc(x + 24, y - 8, 26, 0, 7); gc.arc(x + 50, y, 20, 0, 7); gc.fill();
+            const x = ((k * 160 - S.x * 0.12) % (W + 160) + W + 160) % (W + 160) - 80; const y = 110 + (k % 3) * 36;
+            gc.beginPath(); gc.arc(x, y, 20, 0, 7); gc.arc(x + 22, y - 8, 24, 0, 7); gc.arc(x + 46, y, 18, 0, 7); gc.fill();
           }
-          ['#B6E88E', '#9BDB7A'].forEach((c, layerI) => {
-            gc.fillStyle = c;
-            gc.beginPath(); gc.moveTo(0, gy);
-            for (let x = 0; x <= W + 10; x += 10) gc.lineTo(x, gy - 50 - layerI * -20 - 30 * Math.sin((x + S.x * (0.3 + layerI * 0.2)) / (90 - layerI * 20)));
-            gc.lineTo(W, gy); gc.fill();
-          });
-          // 품사 마을: 집과 영어 단어 간판 (시차 스크롤)
+          const horizon = gy - 70;
+          gc.fillStyle = '#B9C7E8';
+          for (let k = 0; k < 14; k++) { const x = ((k * 46 - S.x * 0.18) % (W + 46) + W + 46) % (W + 46) - 40; const h = 30 + ((k * 37) % 50); gc.fillRect(x, horizon - h, 34, h); }
+          // 바다
+          gc.fillStyle = '#5FB8E6'; gc.fillRect(0, horizon, W, H - horizon);
+          gc.strokeStyle = 'rgba(255,255,255,.7)'; gc.lineWidth = 2;
+          for (let row = 0; row < 4; row++) { gc.beginPath(); for (let x = -((S.x * (0.3 + row * 0.1)) % 30); x < W; x += 30) { const yy = horizon + 14 + row * 22; gc.moveTo(x, yy); gc.quadraticCurveTo(x + 7, yy - 4, x + 14, yy); } gc.stroke(); }
+          // 항구 크레인 · 야자수 (시차)
+          for (let k = 0; k < 3; k++) {
+            const x = ((k * 330 - S.x * 0.3) % (W + 330) + W + 330) % (W + 330) - 120;
+            gc.strokeStyle = '#E0453A'; gc.lineWidth = 5; gc.beginPath(); gc.moveTo(x, horizon + 6); gc.lineTo(x, horizon - 120); gc.lineTo(x + 90, horizon - 120); gc.moveTo(x, horizon - 100); gc.lineTo(x - 30, horizon - 120); gc.stroke();
+            gc.lineWidth = 1.5; gc.beginPath(); gc.moveTo(x + 70, horizon - 120); gc.lineTo(x + 70, horizon - 70); gc.stroke();
+          }
           for (let k = 0; k < 5; k++) {
-            const span = 210;
-            const raw = k * span - S.x * 0.45;
-            const n = Math.floor(-raw / (span * 5));
-            const x = ((raw % (span * 5)) + span * 5) % (span * 5) - 90;
-            const idx = Math.abs(k + n * 5);
-            const sign = SIGNS[(idx * 7) % SIGNS.length];
-            const hw = 92; const hh = 70; const hy = gy - 26;
-            gc.fillStyle = ['#FFF1D0', '#FFE3F0', '#E2F4FF', '#EAFBE0'][idx % 4]; gc.fillRect(x, hy - hh, hw, hh);
-            gc.strokeStyle = '#2B2350'; gc.lineWidth = 2; gc.strokeRect(x, hy - hh, hw, hh);
-            gc.fillStyle = ['#E0453A', '#9B6BE0', '#2E7BC4', '#F2A01E'][idx % 4];
-            gc.beginPath(); gc.moveTo(x - 8, hy - hh); gc.lineTo(x + hw / 2, hy - hh - 34); gc.lineTo(x + hw + 8, hy - hh); gc.closePath(); gc.fill(); gc.stroke();
-            gc.fillStyle = '#8FD8FF'; gc.fillRect(x + 10, hy - hh + 22, 18, 16); gc.strokeRect(x + 10, hy - hh + 22, 18, 16);
-            gc.fillStyle = '#B07A4F'; gc.fillRect(x + hw - 30, hy - 30, 20, 30); gc.strokeRect(x + hw - 30, hy - 30, 20, 30);
-            // 간판: 단어 + 품사
-            const c = POSC[sign.p];
-            gc.font = "400 13px Jua, 'Noto Sans KR', sans-serif";
-            const tw2 = Math.max(70, gc.measureText(sign.w).width + 18);
-            roundRect(gc, x + hw / 2 - tw2 / 2, hy - hh - 6, tw2, 30, 7); gc.fillStyle = '#fff'; gc.fill(); gc.lineWidth = 2.5; gc.strokeStyle = c; gc.stroke();
-            gc.fillStyle = '#2B2350'; gc.textAlign = 'center'; gc.textBaseline = 'middle'; gc.fillText(sign.w, x + hw / 2, hy - hh + 4);
-            gc.font = "900 9px 'Noto Sans KR', sans-serif"; gc.fillStyle = c; gc.fillText(`${POSAB[sign.p]} ${sign.p}`, x + hw / 2, hy - hh + 17);
+            const x = ((k * 210 + 60 - S.x * 0.45) % (W + 210) + W + 210) % (W + 210) - 80; const base = horizon + 10;
+            gc.strokeStyle = '#8A5A2B'; gc.lineWidth = 6; gc.beginPath(); gc.moveTo(x, base); gc.quadraticCurveTo(x + 8, base - 50, x + 2, base - 90); gc.stroke();
+            gc.fillStyle = '#3FA34D'; for (let a = 0; a < 5; a++) { const an = -Math.PI / 2 + (a - 2) * 0.62; gc.beginPath(); gc.ellipse(x + 2 + Math.cos(an) * 20, base - 92 + Math.sin(an) * 12, 24, 7, an, 0, 7); gc.fill(); }
           }
-          // 마을 입구 아치 (가끔 지나감)
-          {
-            const ax = ((900 - S.x * 0.6) % 1800 + 1800) % 1800 - 200;
-            if (ax < W + 60) {
-              gc.fillStyle = '#4FA65B'; gc.fillRect(ax, gy - 120, 10, 120); gc.fillRect(ax + 150, gy - 120, 10, 120);
-              roundRect(gc, ax - 14, gy - 150, 188, 40, 12); gc.fillStyle = '#FFD36B'; gc.fill(); gc.strokeStyle = '#2B2350'; gc.lineWidth = 3; gc.stroke();
-              gc.font = "400 20px Jua, 'Noto Sans KR', sans-serif"; gc.fillStyle = '#2B2350'; gc.textAlign = 'center'; gc.fillText('품사 마을 POS VILLAGE', ax + 80, gy - 129);
+          // 🚢 컨테이너 (높이가 조금씩 다름) + 옆면에 영어 단어 · 품사
+          for (const b of S.boxes) {
+            const X = b.x - S.x; if (X > W || X + b.w < 0) continue; const T = b.top;
+            roundRect(gc, X, T, b.w, H - T + 6, 5); gc.fillStyle = b.col; gc.fill();
+            gc.fillStyle = 'rgba(0,0,0,.14)'; for (let r = X + 10; r < X + b.w - 6; r += 14) gc.fillRect(r, T + 8, 4, H - T);
+            gc.fillStyle = 'rgba(255,255,255,.4)'; gc.fillRect(X, T, b.w, 5);
+            gc.strokeStyle = 'rgba(0,0,0,.25)'; gc.lineWidth = 2; gc.strokeRect(X + 1, T + 1, b.w - 2, H - T);
+            // 단어 판
+            const c = POSC[b.sign.p] || '#2B2350';
+            gc.font = "400 18px Jua, 'Noto Sans KR', sans-serif"; const tw = Math.max(96, gc.measureText(b.sign.w).width + 24);
+            const sx = X + b.w / 2 - tw / 2; const sy = T + 26;
+            if (b.w > tw + 20) {
+              roundRect(gc, sx, sy, tw, 44, 8); gc.fillStyle = 'rgba(255,255,255,.92)'; gc.fill(); gc.lineWidth = 3; gc.strokeStyle = c; gc.stroke();
+              gc.fillStyle = '#2B2350'; gc.textAlign = 'center'; gc.textBaseline = 'middle'; gc.fillText(b.sign.w, X + b.w / 2, sy + 16);
+              gc.font = "900 11px 'Noto Sans KR', sans-serif"; gc.fillStyle = c; gc.fillText(`${POSAB[b.sign.p]} ${b.sign.p}`, X + b.w / 2, sy + 34);
             }
           }
-          // 나무
-          for (let k = 0; k < 6; k++) {
-            const x = ((k * 130 - S.x * 0.6) % (W + 130) + W + 130) % (W + 130) - 50;
-            gc.fillStyle = '#B07A4F'; gc.fillRect(x - 3, gy - 46, 6, 46);
-            gc.fillStyle = k % 2 ? '#FFB7D5' : '#7ED07A';
-            gc.beginPath(); gc.arc(x, gy - 56, 22, 0, 7); gc.fill();
-          }
-          // 땅 (사탕 줄무늬)
-          gc.fillStyle = '#FFE1B8'; gc.fillRect(0, gy, W, H - gy);
-          gc.fillStyle = '#FFC98A';
-          for (let x = -((S.x) % 40); x < W; x += 40) gc.fillRect(x, gy, 20, 10);
-          gc.fillStyle = '#F2B84B'; gc.fillRect(0, gy, W, 3);
-
           // 결승 깃발 + 초코파이
-          if (S.phase === 'goal') {
-            gc.fillStyle = '#6B4F2A'; gc.fillRect(S.goalX, gy - 140, 6, 140);
-            gc.fillStyle = '#FF9ECB'; gc.beginPath(); gc.moveTo(S.goalX + 6, gy - 140); gc.lineTo(S.goalX + 60, gy - 122); gc.lineTo(S.goalX + 6, gy - 104); gc.fill();
-            if (choco) gc.drawImage(choco, S.goalX + 14, gy - 80, 80, 48);
-            tag(gc, 'GOAL!', S.goalX + 40, gy - 160, { bg: '#FFD43B' });
+          if (S.goalWX) {
+            const X = S.goalWX - S.x; const T = topAt(S.goalWX) ?? gy;
+            if (X < W + 120) {
+              gc.fillStyle = '#6B4F2A'; gc.fillRect(X, T - 140, 6, 140);
+              gc.fillStyle = '#FF9ECB'; gc.beginPath(); gc.moveTo(X + 6, T - 140); gc.lineTo(X + 60, T - 122); gc.lineTo(X + 6, T - 104); gc.fill();
+              if (choco) gc.drawImage(choco, X - 40, T - 110, 80, 48);
+              tag(gc, 'GOAL!', X + 30, T - 160, { bg: '#FFD43B' });
+            }
           }
-          // 보스
-          if (S.phase === 'boss') {
-            const bx = W - 70;
-            const by = gy - 190 + Math.sin(S.t * 3) * 14;
-            gc.fillStyle = '#7A3FA8'; gc.beginPath(); gc.ellipse(bx, by, 52, 46, 0, 0, 7); gc.fill();
-            gc.fillStyle = '#9B6BE0'; gc.beginPath(); gc.ellipse(bx - 8, by - 10, 30, 22, 0, 0, 7); gc.fill();
-            gc.fillStyle = '#fff'; [-16, 14].forEach((dx) => { gc.beginPath(); gc.arc(bx + dx, by - 6, 11, 0, 7); gc.fill(); });
-            gc.fillStyle = '#2B2350'; [-14, 16].forEach((dx) => { gc.beginPath(); gc.arc(bx + dx - 4, by - 4, 5, 0, 7); gc.fill(); });
-            gc.strokeStyle = '#2B2350'; gc.lineWidth = 4; gc.beginPath(); gc.arc(bx, by + 18, 14, 3.4, 6); gc.stroke();
-            tag(gc, '오답 구름', bx, by - 62, { bg: '#FF8A8A', fg: '#fff', border: '#7A1F1F', size: 13 });
-            const left = Math.max(0, 1 - S.bossT / BOSS_SEC);
-            roundRect(gc, 20, 70, W - 40, 10, 5); gc.fillStyle = 'rgba(255,255,255,.6)'; gc.fill();
-            roundRect(gc, 20, 70, (W - 40) * left, 10, 5); gc.fillStyle = '#E0453A'; gc.fill();
-          }
-
           // 물체
           for (const e of S.ents) {
-            // 💡 처음(첫 미션 + 위험할 때) 다가오는 장애물에 어떻게 피할지 작은 힌트
-            if ((S.t < MISSION_SEC * 1.2 || S.hearts <= 2) && !e.done && e.x > PX + 60 && e.x < PX + 300 && !['food', 'shot', 'heart', 'taco', 'boost'].includes(e.kind)) {
+            if (S.pop && S.pop.e === e) continue; // 팝업 중인 음식은 가운데에 그림
+            const ex = e.wx - S.x; if (ex < -90 || ex > W + 90) continue;
+            const d = ex - PX;
+            if ((S.t < 25 || S.hearts <= 2) && !e.done && d > 50 && d < 300 && !['food', 'heart', 'taco', 'kid'].includes(e.kind)) {
               const isBar = e.kind === 'bar';
-              tag(gc, isBar ? (e.long ? '⬇ 꾹 길게 슬라이드!' : '⬇ 슬라이드!') : e.big ? '⚡ 2단 점프!' : '⬆ 점프!', e.x, (isBar ? e.y - 40 : e.y - (e.h || 30) - 30), { size: 13, bg: isBar ? '#CFE6FF' : '#FFE59A', pad: 5 });
+              tag(gc, isBar ? '⬇ 슬라이드!' : '⬆ 점프!', ex, isBar ? e.y - 40 : e.y - (e.h || 30) - 26, { size: 13, bg: isBar ? '#CFE6FF' : '#FFE59A', pad: 5 });
             }
-            if (e.kind === 'food' || e.kind === 'shot') {
-              gc.fillStyle = 'rgba(255,255,255,.85)'; gc.beginPath(); gc.arc(e.x, e.y - e.h / 2, 22, 0, 7); gc.fill();
-              gc.font = "30px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; gc.textAlign = 'center'; gc.textBaseline = 'middle';
-              gc.fillText(e.icon, e.x, e.y - e.h / 2 + 2);
-              tag(gc, e.label, e.x, e.y - e.h - 16, { size: 18, bg: e.kind === 'shot' ? '#FFE3E3' : '#FFFBF0', pad: 7 });
-            } else if (e.kind === 'kid') {
-              if (e.f) drawFunny(gc, e.f, e.x, e.y, S.t);
-              else if (e.img) { const ih = 74; const iw = ih * (e.img.width / e.img.height); gc.drawImage(e.img, e.x - iw / 2, e.y - ih, iw, ih); }
-              tag(gc, e.name, e.x, e.y - 84, { size: 12, bg: '#FFE3F0', pad: 6 });
-              tag(gc, '⬆ 점프!', e.x, e.y - 104, { size: 11, bg: '#FFF4D6', pad: 5 });
-            } else if (e.kind === 'puddle') {
-              // 💧 물웅덩이: 진흙 테두리 · 물결 · 하늘 반사 · 연잎/고무오리 · 튀는 물방울
-              const wob = Math.sin(S.t * 6 + e.seed) * 2;
-              gc.fillStyle = '#B98A5A'; gc.beginPath(); gc.ellipse(e.x, gy + 4, e.w / 2 + 6 + wob, 10, 0, 0, 7); gc.fill();
-              const pg = gc.createLinearGradient(0, gy - 4, 0, gy + 12); pg.addColorStop(0, '#8FD8FF'); pg.addColorStop(1, '#2E7BC4');
-              gc.fillStyle = pg; gc.beginPath(); gc.ellipse(e.x, gy + 4, e.w / 2 + wob, 7.5, 0, 0, 7); gc.fill();
-              gc.fillStyle = 'rgba(255,255,255,.55)'; gc.beginPath(); gc.ellipse(e.x - e.w * 0.18, gy + 2, e.w * 0.16, 2, -0.1, 0, 7); gc.fill();
-              gc.strokeStyle = 'rgba(255,255,255,.75)'; gc.lineWidth = 1.5;
-              [0, 0.5].forEach((o) => { const rr2 = ((S.t * 0.8 + o + e.seed) % 1); gc.globalAlpha = 1 - rr2; gc.beginPath(); gc.ellipse(e.x + e.w * 0.15, gy + 4, 4 + rr2 * e.w * 0.25, 1.5 + rr2 * 3, 0, 0, 7); gc.stroke(); });
-              gc.globalAlpha = 1;
-              if (e.lily) { gc.fillStyle = '#5FB85A'; gc.beginPath(); gc.ellipse(e.x - e.w * 0.25, gy + 4, 7, 3, 0, 0.3, Math.PI * 2 - 0.3); gc.lineTo(e.x - e.w * 0.25, gy + 4); gc.fill(); }
-              if (e.duck) { const dx = e.x + e.w * 0.22; const dy = gy + 1 + Math.sin(S.t * 4) * 1.2; gc.fillStyle = '#FFD43B'; gc.beginPath(); gc.ellipse(dx, dy, 7, 4.5, 0, 0, 7); gc.arc(dx + 4, dy - 5, 3.5, 0, 7); gc.fill(); gc.fillStyle = '#F2A01E'; gc.fillRect(dx + 7, dy - 6, 3, 2); gc.fillStyle = '#2B2350'; gc.beginPath(); gc.arc(dx + 5, dy - 6, 0.9, 0, 7); gc.fill(); }
-              if (!e.tip) tag(gc, e.big ? '💧 큰 연못 · ⚡ 2단 점프!' : '💧 점프!', e.x, gy - 22, { size: e.big ? 13 : 11, bg: '#E2F4FF', pad: 5 });
-            } else if (e.kind === 'snail' || e.kind === 'hedgehog' || e.kind === 'mushroom') {
-              drawCute(gc, e.kind, e.x, gy, S.t);
-            } else if (e.kind === 'cone') {
-              gc.fillStyle = '#FF8A3D'; gc.beginPath(); gc.moveTo(e.x, e.y - e.h); gc.lineTo(e.x + 14, e.y); gc.lineTo(e.x - 14, e.y); gc.fill();
-              gc.fillStyle = '#fff'; gc.fillRect(e.x - 8, e.y - 16, 16, 5);
+            if (e.kind === 'food') drawFood(gc, e, ex, e.y, 1);
+            else if (e.kind === 'kid') {
+              if (e.f) drawFunny(gc, e.f, ex, e.y, S.t);
+              else if (e.img) { const ih = 72; const iw = ih * (e.img.width / e.img.height); gc.drawImage(e.img, ex - iw / 2, e.y - ih, iw, ih); }
+              tag(gc, e.name, ex, e.y - 82, { size: 12, bg: '#FFE3F0', pad: 6 });
+              if (S.t < 60) tag(gc, '⬆ 점프!', ex, e.y - 102, { size: 11, bg: '#FFF4D6', pad: 5 });
+            } else if (e.kind === 'snail' || e.kind === 'hedgehog' || e.kind === 'mushroom') drawCute(gc, e.kind, ex, e.y, S.t);
+            else if (e.kind === 'cone') {
+              gc.fillStyle = '#FF7A1A'; gc.beginPath(); gc.moveTo(ex, e.y - e.h); gc.lineTo(ex + 13, e.y); gc.lineTo(ex - 13, e.y); gc.closePath(); gc.fill();
+              gc.fillStyle = '#fff'; gc.fillRect(ex - 7, e.y - 17, 14, 5); gc.fillStyle = '#D9620E'; gc.fillRect(ex - 15, e.y - 5, 30, 5);
             } else if (e.kind === 'crate') {
-              roundRect(gc, e.x - 15, e.y - 30, 30, 30, 5); gc.fillStyle = '#E8B47E'; gc.fill(); gc.strokeStyle = '#B07A4F'; gc.lineWidth = 3; gc.stroke();
-            } else if (e.kind === 'bar') {
-              drawSlideObs(gc, e, gy, S.t);
-            } else if (e.kind === 'heart') {
+              roundRect(gc, ex - 16, e.y - 32, 32, 32, 3); gc.fillStyle = '#C98B4F'; gc.fill(); gc.strokeStyle = '#8A5A2B'; gc.lineWidth = 3; gc.strokeRect(ex - 14, e.y - 30, 28, 28);
+              gc.beginPath(); gc.moveTo(ex - 13, e.y - 29); gc.lineTo(ex + 13, e.y - 3); gc.moveTo(ex + 13, e.y - 29); gc.lineTo(ex - 13, e.y - 3); gc.stroke();
+            } else if (e.kind === 'barrel') {
+              roundRect(gc, ex - 14, e.y - 34, 28, 34, 6); gc.fillStyle = '#2E6FD8'; gc.fill(); gc.fillStyle = '#1B4FA8'; gc.fillRect(ex - 14, e.y - 24, 28, 4); gc.fillRect(ex - 14, e.y - 12, 28, 4);
+            } else if (e.kind === 'bar') drawSlideObs(gc, { ...e, x: ex }, e.base, S.t);
+            else if (e.kind === 'heart') {
               const hy = e.y - 14 + Math.sin(S.t * 6) * 4;
-              gc.fillStyle = '#FF6FA8'; gc.beginPath(); gc.moveTo(e.x, hy + 10);
-              gc.bezierCurveTo(e.x - 18, hy - 2, e.x - 10, hy - 16, e.x, hy - 6); gc.bezierCurveTo(e.x + 10, hy - 16, e.x + 18, hy - 2, e.x, hy + 10); gc.fill();
+              gc.fillStyle = '#FF6FA8'; gc.beginPath(); gc.moveTo(ex, hy + 10);
+              gc.bezierCurveTo(ex - 18, hy - 2, ex - 10, hy - 16, ex, hy - 6); gc.bezierCurveTo(ex + 10, hy - 16, ex + 18, hy - 2, ex, hy + 10); gc.fill();
               gc.strokeStyle = '#fff'; gc.lineWidth = 2; gc.stroke();
-            } else if (e.kind === 'boost') {
-              // 🧁 날개 달린 부스터 컵케이크 + 번쩍이는 테두리
-              const by = e.y - 16 + Math.sin(S.t * 5) * 5;
-              gc.strokeStyle = `rgba(91,224,255,${0.5 + 0.5 * Math.sin(S.t * 12)})`; gc.lineWidth = 4; gc.beginPath(); gc.arc(e.x, by, 24, 0, 7); gc.stroke();
-              gc.fillStyle = '#fff'; [-1, 1].forEach((sd) => { gc.beginPath(); gc.ellipse(e.x + sd * 20, by - 4, 10, 6, sd * -0.5 + Math.sin(S.t * 20) * 0.3 * sd, 0, 7); gc.fill(); });
-              gc.fillStyle = '#E8A0C8'; gc.beginPath(); gc.moveTo(e.x - 13, by); gc.lineTo(e.x + 13, by); gc.lineTo(e.x + 9, by + 14); gc.lineTo(e.x - 9, by + 14); gc.closePath(); gc.fill();
-              gc.strokeStyle = '#B85A8E'; gc.lineWidth = 1.5; for (let q = -6; q <= 6; q += 4) { gc.beginPath(); gc.moveTo(e.x + q, by + 1); gc.lineTo(e.x + q * 0.7, by + 13); gc.stroke(); }
-              gc.fillStyle = '#FFF4F8'; gc.beginPath(); gc.arc(e.x - 6, by - 2, 8, 0, 7); gc.arc(e.x + 6, by - 2, 8, 0, 7); gc.arc(e.x, by - 9, 8, 0, 7); gc.fill();
-              gc.fillStyle = '#E0453A'; gc.beginPath(); gc.arc(e.x, by - 17, 4, 0, 7); gc.fill();
-              gc.font = "400 14px Jua, sans-serif"; gc.fillStyle = '#2E9BDA'; gc.textAlign = 'center'; gc.fillText('⚡', e.x + 15, by + 14);
-              tag(gc, '⚡ 2단 부스터', e.x, by - 34, { size: 12, bg: '#E0F8FF' });
             } else if (e.kind === 'taco') {
-              gc.fillStyle = '#F2C14E'; gc.beginPath(); gc.arc(e.x, e.y - 6, 17, Math.PI, 0); gc.fill();
-              gc.fillStyle = '#7ED07A'; gc.fillRect(e.x - 14, e.y - 9, 28, 4);
-              gc.fillStyle = '#E0453A'; gc.fillRect(e.x - 10, e.y - 12, 6, 3); gc.fillRect(e.x + 3, e.y - 12, 6, 3);
-              tag(gc, '🌮 타코', e.x, e.y - 34, { size: 12, bg: '#FFF4D6' });
+              const ty = e.y - 8 + Math.sin(S.t * 4) * 3; const pulse = 0.5 + 0.5 * Math.sin(S.t * 8);
+              gc.fillStyle = `rgba(255,212,59,${0.3 + 0.35 * pulse})`; gc.beginPath(); gc.arc(ex, ty, 24 + pulse * 6, 0, 7); gc.fill();
+              gc.font = "34px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; gc.textAlign = 'center'; gc.textBaseline = 'middle'; gc.fillText('🌮', ex, ty);
+              tag(gc, '🌮 점프력 UP!', ex, ty - 38, { size: 12, bg: '#FFF4D6' });
             }
           }
-
-          { // 🏁 코스 진행 막대: 미션 깃발 · 보스 · 결승점 + 지금 내 위치
-            const TT = missions.length * MISSION_SEC + BOSS_SEC;
-            const prog = S.phase === 'goal' ? 1 : Math.min(1, S.t / TT);
-            const bx = 40; const bw = W - 80; const by = gy + 26; // 땅 위쪽 띠 (부스터 표시와 안 겹치게)
+          // 🏁 코스 진행 막대 (미션 눈금 · 퀴즈 🧠 · 결승)
+          {
+            const prog = Math.min(1, S.t / TOTAL);
+            const bx = 40; const bw = W - 80; const by = H - 18;
             roundRect(gc, bx - 5, by - 10, bw + 10, 20, 10); gc.fillStyle = 'rgba(43,35,80,.6)'; gc.fill();
-            roundRect(gc, bx, by - 6, bw, 12, 6); gc.fillStyle = 'rgba(255,255,255,.35)'; gc.fill();
             const pg = gc.createLinearGradient(bx, 0, bx + bw, 0); pg.addColorStop(0, '#8FE08A'); pg.addColorStop(0.7, '#FFD43B'); pg.addColorStop(1, '#FF6F6F');
             roundRect(gc, bx, by - 6, Math.max(12, bw * prog), 12, 6); gc.fillStyle = pg; gc.fill();
+            for (let k = 1; k < missions.length; k++) { const x = bx + bw * (k / missions.length); gc.fillStyle = k <= S.mission ? '#fff' : 'rgba(255,255,255,.55)'; gc.fillRect(x - 1, by - 7, 2, 14); }
             gc.textAlign = 'center'; gc.textBaseline = 'middle';
-            for (let k = 1; k <= missions.length; k++) { const x = bx + bw * ((k * MISSION_SEC) / TT); gc.fillStyle = k <= S.mission ? '#fff' : 'rgba(255,255,255,.55)'; gc.fillRect(x - 1, by - 7, 2, 14); }
             gc.font = "14px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
-            gc.fillText('☁️', bx + bw * ((missions.length * MISSION_SEC) / TT) + 10, by - 14);
-            gc.fillText('🏁', bx + bw + 2, by - 14);
+            QUIZ_AT.forEach((q) => gc.fillText('🧠', bx + bw * (q / TOTAL), by - 16));
+            gc.fillText('🏁', bx + bw + 2, by - 16);
             gc.fillStyle = '#fff'; gc.strokeStyle = '#E0453A'; gc.lineWidth = 3; gc.beginPath(); gc.arc(bx + bw * prog, by, 8, 0, 7); gc.fill(); gc.stroke();
-            gc.font = "22px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; gc.fillText(S.taco > 0 ? '👨‍🏫' : '🏃', bx + bw * prog, by - 16 + Math.sin(S.t * 14) * 1.5);
-            gc.font = "400 13px Jua, 'Noto Sans KR', sans-serif"; gc.fillStyle = '#2B2350'; gc.fillText(`${Math.round(prog * 100)}%`, bx - 20, by);
           }
-          if (S.tipTxt) {
-            let fs = 21; gc.textAlign = 'center'; gc.textBaseline = 'middle';
-            do { gc.font = `400 ${fs}px Jua, 'Noto Sans KR', sans-serif`; fs--; } while (gc.measureText(S.tipTxt).width + 30 > ctx.W - 16 && fs > 12);
-            const tw3 = gc.measureText(S.tipTxt).width + 30; const ty3 = ctx.H * 0.3;
-            roundRect(gc, ctx.W / 2 - tw3 / 2, ty3 - 22, tw3, 44, 20); gc.fillStyle = 'rgba(224,69,58,.92)'; gc.fill();
-            gc.lineWidth = 3; gc.strokeStyle = '#fff'; gc.stroke(); gc.fillStyle = '#fff'; gc.fillText(S.tipTxt, ctx.W / 2, ty3 + 1);
-          }
-          // Ted 선생님 빼꼼 (수풀 위로 고개만)
+          // Ted 선생님 빼꼼
           if (peek.on && ted) {
             const up = Math.min(1, peek.on * 2, (2.6 - peek.on) * 3);
             const ih = 70; const iw = ih * (ted.width / ted.height);
-            gc.save(); gc.beginPath(); gc.rect(peek.x - 60, gy - 120, 120, 120 - 6); gc.clip();
-            gc.drawImage(ted, peek.x - iw / 2, gy - 6 - ih * 0.55 * up, iw, ih);
-            gc.restore();
-            gc.fillStyle = '#5FB85A'; gc.beginPath(); gc.arc(peek.x - 26, gy - 6, 20, Math.PI, 0); gc.arc(peek.x + 4, gy - 10, 24, Math.PI, 0); gc.arc(peek.x + 32, gy - 6, 18, Math.PI, 0); gc.fill();
-            if (up > 0.8) tag(gc, peek.say, peek.x + 34, gy - 6 - ih * 0.55 - 6, { size: 13, bg: '#FFF4D6', pad: 6 });
+            const base = gy - 70;
+            gc.save(); gc.beginPath(); gc.rect(peek.x - 60, base - 120, 120, 120); gc.clip();
+            gc.drawImage(ted, peek.x - iw / 2, base - ih * 0.55 * up, iw, ih); gc.restore();
+            if (up > 0.8) tag(gc, peek.say, peek.x + 34, base - ih * 0.55 - 6, { size: 13, bg: '#FFF4D6', pad: 6 });
           }
           // 플레이어 (DOM 캐릭터를 캔버스 좌표에 맞춘다)
           {
             const sc = ctx.scale || 1;
             const PW = form === 'ted' ? 64 : 52;
             const FOOT = form === 'ted' ? PW * 146 / 105 * (141 - 2.6) / 146 : PW * 82 / 64;
-            const sliding = S.slide > 0 && S.y === 0;
-            const want = sliding ? 'slide' : form === 'ted' ? (S.y < 0 ? 'tj' : 'tr') : (S.y < 0 ? 'jump' : 'run');
+            const sliding = S.slide > 0 && !S.air;
+            const want = sliding ? 'slide' : form === 'ted' ? (S.air ? 'tj' : 'tr') : (S.air ? 'jump' : 'run');
             if (!P.classList.contains(want)) { P.classList.remove('run', 'jump', 'idle', 'tr', 'tj', 'ti', 'slide'); P.classList.add(want); }
-            // 슬라이딩: 발을 축으로 뒤로 눕기 (축구 슬라이딩 태클)
             const squash = sliding ? ' translateX(14px) rotate(-68deg)' : '';
-            if (sliding && Math.random() < 0.5) ctx.burst(PX + 18, gy - 2, 2, ['#E8C89A', '#fff']);
-            P.style.width = `${PW * sc}px`;
-            P.style.transformOrigin = '50% 100%';
-            P.style.transform = `translate(${(PX - PW / 2) * sc}px,${(gy + S.y - FOOT) * sc}px)${squash}`;
+            if (sliding && Math.random() < 0.5) ctx.burst(PX + 18, S.feet - 2, 2, ['#E8C89A', '#fff']);
+            P.style.width = `${PW * sc}px`; P.style.transformOrigin = '50% 100%';
+            P.style.transform = `translate(${(PX - PW / 2) * sc}px,${(S.feet - FOOT) * sc}px)${squash}`;
             P.style.opacity = S.inv > 0 && Math.floor(S.inv * 12) % 2 ? 0.35 : 1;
-            if (S.shield > 0) { const r = PH * 0.66 + Math.sin(S.t * 6) * 2; const sg = gc.createRadialGradient(PX, gy + S.y - PH / 2, r * 0.6, PX, gy + S.y - PH / 2, r); sg.addColorStop(0, 'rgba(143,216,255,0)'); sg.addColorStop(1, 'rgba(143,216,255,.45)'); gc.fillStyle = sg; gc.beginPath(); gc.arc(PX, gy + S.y - PH / 2, r, 0, 7); gc.fill(); gc.strokeStyle = `rgba(91,224,255,${0.6 + 0.3 * Math.sin(S.t * 10)})`; gc.lineWidth = 3; gc.stroke(); }
+            const fl = topAt(S.x + PX);
+            if (fl !== null) { gc.fillStyle = 'rgba(43,35,80,.22)'; gc.beginPath(); gc.ellipse(PX, fl + 3, Math.max(8, 22 - (fl - S.feet) * 0.08), 5, 0, 0, 7); gc.fill(); }
           }
-          gc.fillStyle = 'rgba(43,35,80,.18)'; gc.beginPath(); gc.ellipse(PX, gy + 3, 22 + S.y * 0.05, 5, 0, 0, 7); gc.fill();
+          // 🍽️ 음식 팝업: 화면 가운데에 크게 → 끝나면 제자리로 날아감
+          if (S.pop) {
+            const { e, t, dur, first } = S.pop;
+            const back = clamp((t - dur) / 0.45, 0, 1); const ease = back * back * (3 - 2 * back);
+            const inA = clamp(t / 0.2, 0, 1);
+            gc.fillStyle = `rgba(43,35,80,${0.45 * (1 - ease) * inA})`; gc.fillRect(0, 0, W, H);
+            const cx = W / 2; const cy = H * 0.42; const ex = e.wx - S.x;
+            const x = cx + (ex - cx) * ease; const y = cy + (e.y - e.h / 2 - cy) * ease;
+            const s = (0.6 + 0.4 * inA) * (2.4 - 1.4 * ease);
+            const fit = (txt, px, wt, fam, maxW) => { let f = px; do { gc.font = `${wt} ${f}px ${fam}`; f--; } while (gc.measureText(txt).width > maxW && f > 10); };
+            if (ease < 0.6) {
+              const m = missions[S.mission];
+              gc.globalAlpha = 1 - ease / 0.6;
+              roundRect(gc, 18, cy - 160, W - 36, 320, 26); gc.fillStyle = '#FFFBF0'; gc.fill(); gc.lineWidth = 5; gc.strokeStyle = '#F2B84B'; gc.stroke();
+              gc.textAlign = 'center'; gc.textBaseline = 'middle';
+              fit(`미션: ${m.title.replace(/<[^>]+>/g, '')}`, 15, 900, "'Noto Sans KR', sans-serif", W - 70); gc.fillStyle = '#D9822B';
+              gc.fillText(`미션: ${m.title.replace(/<[^>]+>/g, '')}`, cx, cy - 136);
+              const ask = first ? '⭕ 맞게 꾸몄으면 먹고 · ❌ 틀렸으면 피해요' : '먹을까? 피할까?';
+              fit(ask, first ? 17 : 22, 400, "Jua, 'Noto Sans KR', sans-serif", W - 70); gc.fillStyle = '#2B2350';
+              gc.fillText(ask, cx, cy + 108);
+              if (first) { fit('음식이 나오면 잠깐 멈춰요 · 잘 읽어 보세요!', 13, 700, "'Noto Sans KR', sans-serif", W - 70); gc.fillStyle = '#7A6F8A'; gc.fillText('음식이 나오면 잠깐 멈춰요 · 잘 읽어 보세요!', cx, cy - 114); }
+              const left = clamp(1 - t / dur, 0, 1);
+              roundRect(gc, 60, cy + 134, W - 120, 8, 4); gc.fillStyle = '#EDE6F7'; gc.fill();
+              roundRect(gc, 60, cy + 134, (W - 120) * left, 8, 4); gc.fillStyle = '#F2B84B'; gc.fill();
+              gc.globalAlpha = 1;
+            }
+            drawFood(gc, e, x, y + e.h / 2 + 24 * (1 - ease), s, true, W - 60);
+          }
         },
       };
     },
   });
+}
+
+/** 음식: 그림 + 이름표 (s = 크기 배율) */
+function drawFood(g, e, x, y, s = 1, big = false, maxW = 360) {
+  g.save(); g.translate(x, y - e.h / 2); g.scale(s, s);
+  g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.arc(0, 0, 22, 0, 7); g.fill();
+  g.font = "30px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif"; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(e.icon, 0, 2);
+  g.restore();
+  if (!e.label) return;
+  let size = big ? Math.min(30, Math.round(13 * s)) : 18;
+  if (big) { do { g.font = `400 ${size}px Jua, 'Noto Sans KR', sans-serif`; size--; } while (g.measureText(e.label).width + 24 > maxW && size > 14); size++; }
+  tag(g, e.label, x, y - e.h / 2 - 22 * s - (big ? 8 + size * 0.7 : 14), { size, bg: '#FFFBF0', pad: big ? 10 : 7 });
 }
 
 /** 익살 방해 캐릭터 (간단한 그림) — 발 위치 (x, y) */

@@ -239,6 +239,10 @@ body.arc button { font-family: inherit; cursor: pointer; -webkit-tap-highlight-c
 .ai-rules { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: 16px; line-height: 1.45; word-break: keep-all; }
 .ai-extra { margin: 0; font-size: 14px; color: #6A3FA0; background: #F0E8FB; border-radius: 12px; padding: 8px 10px; word-break: keep-all; }
 .ai-go { width: 100%; font-size: 22px; min-height: 56px; }
+/* ▶ 시작 버튼은 언제나 화면 아래에 보이게 */
+.ai-go { position: sticky; bottom: 10px; z-index: 5; animation: aiGoPulse 1.4s ease-in-out infinite; }
+@keyframes aiGoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+@media (prefers-reduced-motion: reduce) { .ai-go { animation: none; } }
 .ai-back { align-self: center; min-height: 44px; background: none; border: 0; color: #5A6472; font-size: 15px; }
 
 .arc-count { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; pointer-events: none; }
