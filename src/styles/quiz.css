@@ -183,3 +183,20 @@ mark.target::after { content: ']'; color: var(--gold); }
 .pat-hint { background: #EEF6FF; border: 2px solid #8FBFF0; border-radius: 10px; padding: 6px 10px; margin: 6px 0; font-size: 14px; font-weight: 700; color: #1F5C99; }
 .pat-hint b { color: #C0322A; }
 .tower .thint { font-size: 12px; font-weight: 800; color: #1F5C99; background: #E5F1FF; border-radius: 8px; padding: 1px 7px; align-self: flex-start; }
+
+/* 🧭 문제 화면 v2 — ❓ 문제가 맨 먼저 · 기호 예시는 그 아래 · 정답이어도 한 줄 정리 */
+.card.q { display: flex; flex-direction: column; }
+.card.q > * { flex: none; }
+.card.q > .qhelp { order: -1; }
+.q .qhelp { position: relative; background: #1E2A4A; color: #fff; border: 3px solid #FFD43B; border-left-width: 3px; border-radius: 14px; padding: 30px 14px 12px; box-shadow: 0 4px 0 #0D1530; font-size: 18px; }
+.q .qhelp::before { content: '❓ 문제'; position: absolute; top: 7px; left: 12px; font-size: 12.5px; font-weight: 900; color: #1E2A4A; background: #FFD43B; border-radius: 999px; padding: 2px 9px; }
+.q .qhelp b { color: #fff; }
+.q .qhelp em { color: #FFD43B; }
+.q .qhelp small { color: #C9D3EA; }
+.q .sym-legend { margin-top: 2px; }
+.fb-box.why.mini { padding: 8px 12px; font-size: 14.5px; }
+.fb .primary.auto { position: relative; overflow: hidden; }
+.fb .primary .autobar { position: absolute; left: 0; bottom: 0; height: 4px; width: 100%; background: rgba(43, 35, 80, .35); transform-origin: left; animation: autobar 2.6s linear forwards; }
+@keyframes autobar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .fb .primary .autobar { animation: none; } }
+.wn .ww { margin-top: 3px; font-size: 13px; color: #7A5A00; background: #FFF8E1; border-radius: 8px; padding: 4px 8px; line-height: 1.5; }

@@ -5,6 +5,7 @@ import { cellReward } from './grade.js';
 import { esc } from './notation.js';
 import { sfx } from './sound.js';
 
+const AUTO_MS = 2600; // 정답일 때 자동으로 넘어가기까지
 const wait = (el, sel) => new Promise((r) => { el.querySelector(sel).onclick = r; });
 
 /**
@@ -14,7 +15,7 @@ const wait = (el, sel) => new Promise((r) => { el.querySelector(sel).onclick = r
  */
 /** 해설을 읽기 쉽게: 문장마다 한 줄 · 청크 기호(○□( )< >)와 품사 이름에 교재 색 */
 function explainHTML(text) {
-  const parts = String(text).split(/(?<=[.!?])\s+(?=\S)|\s+·\s+/).filter(Boolean);
+  const parts = String(text).split(/(?<=[.!?])\s+(?=[^\s→])|\s+·\s+/).filter(Boolean);
   const color = (h) => h
     .replace(/→/g, '<i class="ar">→</i>')
     .replace(/○\s?([^\s.,!?)]+(?:\s[a-z][^\s.,!?)]*)*)/g, '<b class="cN">○$1</b>')
@@ -36,9 +37,10 @@ export function timeLimitFor(type, region, config) {
 
 /** 제한시간 막대 — 다 되면 resolve('timeout') */
 function startTimer(el, sec) {
-  let stop;
+  let stop; let reset = () => {};
   const p = new Promise((res) => {
-    const t0 = performance.now();
+    let t0 = performance.now();
+    reset = (s) => { sec = s || sec; t0 = performance.now(); lastSec = sec; };
     let lastSec = sec;
     const bar = el.querySelector('i');
     const num = el.querySelector('b');
@@ -57,7 +59,7 @@ function startTimer(el, sec) {
     raf = requestAnimationFrame(step);
     stop = () => cancelAnimationFrame(raf);
   });
-  return { p, stop: () => stop() };
+  return { p, stop: () => stop(), reset: (s) => reset(s) };
 }
 
 export async function runCell(root, { type, questions, config, showIntro = true, hooks = {}, timeLimit = 0 }) {
@@ -93,6 +95,7 @@ export async function runCell(root, { type, questions, config, showIntro = true,
     let r;
     if (timeLimit) {
       const tm = startTimer(wrap.querySelector('.qtimer'), timeLimit);
+      box.addEventListener('qstep', (e) => tm.reset(e.detail?.sec)); // 2단계 문제(짝꿍 품사 등)는 시간을 새로
       r = await Promise.race([rp, tm.p]);
       tm.stop();
       if (r === 'timeout') {
@@ -104,18 +107,20 @@ export async function runCell(root, { type, questions, config, showIntro = true,
     } else r = await rp;
     if (r.ok) { correct++; if (!hooks.onAnswer) sfx('ok'); } else {
       if (!hooks.onAnswer) sfx('no');
-      wrongs.push({ idx: i, type, id: q.id, question: r.questionPlain, mine: r.mine, answer: r.answerPlain });
+      wrongs.push({ idx: i, type, id: q.id, question: r.questionPlain, mine: r.mine, answer: r.answerPlain, why: q.explain || '' });
     }
     const fb = wrap.querySelector('#fb');
     fb.innerHTML = `<div class="fb ${r.ok ? 'ok' : 'no'}">
       <div class="fb-head"><span class="ico">${r.ok ? '👏' : r.timeout ? '⏰' : '😅'}</span><h3>${r.ok ? '정답!' : r.timeout ? '시간 초과!' : '아쉬워요!'}</h3>
         ${!r.ok && r.mine && !r.timeout ? `<span class="mine">내 답 <s>${esc(r.mine)}</s></span>` : ''}</div>
-      ${r.ok ? '' : `<div class="fb-box ans"><div class="lab">✅ 정답</div>${r.answerHTML}</div>
+      ${r.ok ? (q.explain ? `<div class="fb-box why mini"><div class="lab">💡 한 줄 정리</div>${explainHTML(q.explain)}</div>` : '')
+    : `<div class="fb-box ans"><div class="lab">✅ 정답</div>${r.answerHTML}</div>
       <div class="fb-box why"><div class="lab">💡 왜 그럴까?</div>${explainHTML(q.explain)}</div>`}
-      ${r.ok ? '' : `<button class="primary" id="next">${i === questions.length - 1 ? '결과 보기 ▶' : '다음 ▶'}</button>`}</div>`;
+      <button class="primary ${r.ok ? 'auto' : ''}" id="next">${i === questions.length - 1 ? '결과 보기 ▶' : '다음 문제 ▶'}${r.ok ? '<i class="autobar"></i>' : ''}</button></div>`;
     fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     // 정답이면 다음 버튼 없이 잠깐 뒤 자동으로 다음 문제 · 틀리면 해설을 읽고 '다음' 버튼
-    const nextClick = r.ok ? new Promise((res) => setTimeout(res, box.querySelector('.near') ? 2200 : 1100)) : wait(fb, '#next');
+    // 정답: 한 줄 정리를 보여 주고 잠깐 뒤 자동으로 넘어감 (버튼을 누르면 바로) · 오답: 해설을 읽고 버튼
+    const nextClick = r.ok ? Promise.race([new Promise((res) => setTimeout(res, AUTO_MS)), wait(fb, '#next')]) : wait(fb, '#next');
     if (hooks.onAnswer) await hooks.onAnswer(r.ok, { index: i, last: i === questions.length - 1 });
     await nextClick;
   }
@@ -126,7 +131,7 @@ export async function runCell(root, { type, questions, config, showIntro = true,
     ${reward.perfect ? '<div class="perfect-banner">PERFECT!</div>' : ''}
     <div class="score">${correct}<small>/${questions.length}</small></div>
     <div class="reward">${reward.move ? `🎲 <b>${reward.move}칸 전진</b>` : '이동 없음'} · 🪙 코인 <b>+${reward.coins}</b></div>
-    ${wrongs.length ? `<div class="wrong-note"><h4>📒 오답노트</h4>${wrongs.map((w) => `<div class="wn"><div class="wq">${esc(w.question)}</div><div class="wm">내 답: ${esc(w.mine)}</div><div class="wa">정답: ${esc(w.answer)}</div></div>`).join('')}</div>` : '<p class="no-wrong">🎉 틀린 문제가 없어요!</p>'}
+    ${wrongs.length ? `<div class="wrong-note"><h4>📒 오답노트</h4>${wrongs.map((w) => `<div class="wn"><div class="wq">${esc(w.question)}</div><div class="wm">내 답: ${esc(w.mine)}</div><div class="wa">정답: ${esc(w.answer)}</div>${w.why ? `<div class="ww">💡 ${esc(w.why)}</div>` : ''}</div>`).join('')}</div>` : '<p class="no-wrong">🎉 틀린 문제가 없어요!</p>'}
     <p class="sign"><b>${esc(config.signature || 'Ted')}</b></p>
     <button class="primary big" id="done">계속 ▶</button></div>`;
   if (hooks.onResult) hooks.onResult(reward, correct);
