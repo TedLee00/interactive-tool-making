@@ -368,3 +368,18 @@
 .dq-lbl.ok { color: #1F7A45; }
 .kq-ko b { font-size: 11px; color: #fff; background: #8A7A7A; border-radius: 6px; padding: 1px 6px; margin-right: 4px; }
 .mg-freeze .card.q .kq-ask.qa, .dq-card .dq-q.qa { color: #fff; font-size: 16px; }
+
+/* 🏃 청크런 코치 · 버튼 반짝 */
+.mg-btn.hint, .mg-btn.coach { animation: mgBtnPulse .75s ease-in-out infinite; position: relative; z-index: 3; }
+.mg-btn.coach { outline: 4px solid #FFD43B; outline-offset: 3px; }
+@keyframes mgBtnPulse { 0%, 100% { transform: scale(1); box-shadow: 0 5px 0 #C9B8F0, 0 0 0 0 rgba(255, 212, 59, .9); } 50% { transform: scale(1.12); box-shadow: 0 5px 0 #C9B8F0, 0 0 0 12px rgba(255, 212, 59, 0); } }
+.mg-coach { position: absolute; inset: 0; display: none; align-items: flex-start; justify-content: center; padding: 96px 12px 0; background: rgba(43, 35, 80, .28); z-index: 4; pointer-events: none; }
+.mg-coach.on { display: flex; }
+.mg-coach .cc-card { width: 100%; max-width: 380px; background: #FFFBF0; border: 4px solid #FFD43B; border-radius: 20px; padding: 12px 14px; text-align: center; font-family: 'Jua', sans-serif; color: #2B2350; box-shadow: 0 8px 20px rgba(43, 35, 80, .3); }
+.mg-coach .cc-card b { color: #E0453A; font-weight: 400; }
+.mg-coach .cc-card > b.t { display: block; font-size: 24px; font-weight: 400; color: #E0453A; }
+.mg-coach .cc-card small { display: block; margin-top: 4px; font-family: 'Noto Sans KR', sans-serif; font-size: 14px; font-weight: 700; color: #5A4F6A; }
+.mg-coach .cc-go { margin-top: 8px; font-size: 18px; background: #2B2350; color: #FFD43B; border-radius: 999px; padding: 6px 10px; }
+.mg-coach .cc-go b { font-weight: 400; color: #fff; }
+.mg-coach .cc-card.l .cc-go { text-align: left; } .mg-coach .cc-card.r .cc-go { text-align: right; }
+@media (prefers-reduced-motion: reduce) { .mg-btn.hint, .mg-btn.coach { animation: none; } }

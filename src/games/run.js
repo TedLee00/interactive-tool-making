@@ -12,10 +12,13 @@ const iconFor = (label) => { // 정확한 이름 → 끝 단어 → 문구 속 �
   return k ? I[k] : '🍽️';
 };
 
-// 🙂 쉬워진 청크런 (선생님 요청): 미션 5개 × 15초 + 보스 15초 ≈ 1분 30초 · 하트를 다 잃어도 Ted가 구해 줘서 끝까지 달린다
-const MISSION_SEC = 15;
-const BOSS_SEC = 15;
-const RUN_PICK = [0, 1, 3, 4, 5]; // 형용사+명사 · a/an · very+형용사 · 동사+부사 · 복수 -s (헷갈리는 셀 수 없는 명사 · 감각동사 · this/these 는 뺌)
+// 🙂 쉬워진 청크런 (선생님 요청): 미션 6개 × 17초 + 보스 18초 = 2분 · 하트를 다 잃어도 Ted가 구해 줘서 끝까지 달린다
+// 처음엔 ⬆ 점프 · ⬇ 슬라이드 · ⚡ 2단 점프 · ⬇ 꾹 길게 슬라이드가 나올 때 화면이 딱 멈추고 버튼 설명 (그 버튼을 누르면 다시 출발)
+const MISSION_SEC = 17;
+const BOSS_SEC = 18;
+const RUN_PICK = [0, 1, 3, 4, 5, 6]; // 형용사+명사 · a/an · very+형용사 · 동사+부사 · 복수 -s · look/feel + 형용사
+const SLIDE_SEC = 1.4; // 한 번 누르면 1.4초 슬라이드 · 꾹 누르고 있으면 계속
+const HINT_UNTIL = 50; // 처음 50초는 다가오는 장애물에 맞는 버튼이 반짝반짝
 const RESCUE_HEARTS = 3;
 
 export function playRun({ charId = 'bboy' } = {}) {
@@ -28,7 +31,8 @@ export function playRun({ charId = 'bboy' } = {}) {
       '<span class="hk g">⭕ 바르게 꾸민 것</span> 먹기 · <b>❌ 틀린 것 피하기</b>',
       '<span class="hk b">⬆ 점프</span> 한 번 더 누르면 <b>⚡ 2단 점프</b> (부스터 1개)',
       '<span class="hk c">🧁 컵케이크</span> 2단 점프 부스터 <b>+1</b> (최대 3개)',
-      '<span class="hk p">⬇ 슬라이드</span> 누워서 쭉! <b>머리 높이 장애물</b> 통과 · 장애물은 <b>점수만 -50</b>',
+      '<span class="hk p">⬇ 슬라이드</span> 누워서 쭉! <b>꾹 누르면 길게</b> — 긴 터널도 통과',
+      '<span class="hk b">🧱 장애물</span> 부딪혀도 하트는 그대로 · <b>점수만 -50</b>',
       '<span class="hk y">🌮 Ted 변신</span> 점프력 UP + <b>🛡 보호막 1번</b>',
       '<span class="hk r">❤️ 하트</span> 틀린 음식만 -1 · 다 잃어도 <b>🦸 Ted가 구조!</b>',
     ],
@@ -80,6 +84,7 @@ export function playRun({ charId = 'bboy' } = {}) {
 
       const jump = () => {
         if (S.finished) return;
+        if (S.coach) { if (S.coach.need !== 'jump') return; coachDone(); }
         const isTed = S.taco > 0; // Ted 선생님 변신 중: 더 높이, 2단 점프 공짜
         if (S.y === 0 && S.slide <= 0) { S.vy = isTed ? -610 : -492; /* 높이는 그대로, 더 멀리 (체공시간 +25%) */ S.jumps = 1; ctx.sfx('hop'); }
         else if (S.jumps === 1 && (isTed || S.boost > 0)) {
@@ -94,7 +99,27 @@ export function playRun({ charId = 'bboy' } = {}) {
         ctx.floatText(`⚡ 2단 점프 부스터 +1 (${S.boost}/3)${why ? ' ' + why : ''}`, ctx.W / 2, GY() - 150, '#5BE0FF', 18);
         jb.classList.remove('charge'); void jb.offsetWidth; jb.classList.add('charge');
       };
-      ctx.button('⬇<small>슬라이드</small>', 'slide', { onDown: () => { if (S.y === 0) { S.slide = 1.05; ctx.sfx('whoosh'); } } }); // 슬라이딩 20% 더 길게 (0.875 → 1.05초)
+      const slideDown = () => {
+        S.slideHold = true;
+        if (S.coach?.need === 'slide') coachDone();
+        if (S.y === 0 && !S.coach) { S.slide = Math.max(S.slide, SLIDE_SEC); ctx.sfx('whoosh'); }
+      };
+      const sb = ctx.button('⬇<small>슬라이드 · 꾹 = 길게</small>', 'slide', { onDown: slideDown, onUp: () => { S.slideHold = false; } });
+      // 🧑‍🏫 코치: 처음 나오는 장애물 앞에서 딱 멈추고 버튼 설명 → 그 버튼을 누르면 다시 출발
+      const coachEl = document.createElement('div');
+      coachEl.className = 'mg-coach';
+      ctx.layer.appendChild(coachEl);
+      function coach(need, html, btn) {
+        S.coach = { need, btn };
+        coachEl.innerHTML = `<div class="cc-card ${btn === sb ? 'l' : 'r'}">${html}<div class="cc-go">👇 아래 <b>${btn === sb ? '⬇ 슬라이드' : '⬆ 점프'}</b> 버튼을 누르세요</div></div>`;
+        coachEl.classList.add('on'); btn.classList.add('coach'); ctx.sfx('reveal');
+      }
+      function coachDone() {
+        if (!S.coach) return;
+        S.coach.btn.classList.remove('coach'); S.coach = null; coachEl.classList.remove('on');
+      }
+      const bigPond = (x) => { const w = Math.max(180, (S.speed * 1.45 - 36) / 0.62); return { kind: 'puddle', big: true, x: x + w / 2, y: GY() + 4, w, h: 8, lily: true, duck: true, seed: Math.random() * 6 }; };
+      const longBar = (x) => { const w = Math.max(240, (S.speed * 1.85 - 36) / 0.62); return { kind: 'bar', long: true, look: 'tunnel', x: x + w / 2, y: GY() - 46, w, h: 22 }; };
       const jb = ctx.button('⬆<small>점프</small><span class="bst"><em>2단 부스터</em><i></i><i></i><i></i></span>', 'jump', { onDown: jump });
       function syncBoost() { jb.querySelectorAll('.bst i').forEach((el, k) => el.classList.toggle('on', k < S.boost)); }
       syncBoost();
@@ -107,7 +132,7 @@ export function playRun({ charId = 'bboy' } = {}) {
         if (r < 0.66) {
           const good = Math.random() < 0.6;
           // 좋은 음식: 땅 또는 공중(점프해서 먹기) · 오답 음식: 땅(점프로 넘기) 또는 머리 높이(슬라이드로 지나가기)
-          const y = good ? (Math.random() < 0.3 ? gy - 110 : gy - 30) : gy - 4; // 틀린 음식은 늘 땅 위 (점프로 넘기면 끝)
+          const y = good ? (Math.random() < 0.3 ? gy - 110 : gy - 30) : (Math.random() < 0.5 ? gy - 52 : gy - 4); // 틀린 음식: 땅(점프) 또는 머리 높이(슬라이드)
           { const label = bagPick(`run${S.mission}${good}`, good ? m.good : m.bad); S.ents.push({ kind: 'food', good, label, icon: iconFor(label), x: ctx.W + 40, y, w: 46, h: 38, head: !good && y < gy - 20 }); }
         } else if (r < 0.76) {
           const k = nextKid();
@@ -115,6 +140,7 @@ export function playRun({ charId = 'bboy' } = {}) {
         } else if (r < 0.83) {
           // 💧 물웅덩이: 점프로 건너기 (가끔 2~3개가 이어지는 연속 점프 구간)
           // 2개일 때는 착지해서 다시 뛸 자리가 넉넉하게 (속도에 맞춰 간격)
+          if (S.boost > 0 && S.t > 25 && Math.random() < 0.3) { S.ents.push(bigPond(ctx.W + 80)); S.nextSpawn += 1.2; return; } // 큰 연못 = 2단 점프
           const n = S.t > 30 && Math.random() < 0.2 ? 2 : 1;
           const gap = S.speed * 1.7 + 110;
           for (let k = 0; k < n; k++) { const w = 60 + Math.random() * 22; S.ents.push({ kind: 'puddle', x: ctx.W + 60 + k * gap, y: gy + 4, w, h: 8, lily: Math.random() < 0.5, duck: Math.random() < 0.3, seed: Math.random() * 6 }); }
@@ -124,6 +150,7 @@ export function playRun({ charId = 'bboy' } = {}) {
           S.ents.push({ kind: pick(['cone', 'crate', 'snail', 'hedgehog', 'mushroom']), x: ctx.W + 40, y: gy, w: 30, h: 32 });
         } else if (r < 0.93) {
           // 머리 높이 장애물: 슬라이드로 통과 (빨래줄 · 낮은 나뭇가지 · 새 · 풍선)
+          if (S.t > 25 && Math.random() < 0.35) { S.ents.push(longBar(ctx.W + 200)); S.nextSpawn += 1.4; return; } // 긴 터널 = 꾹 길게 슬라이드
           S.ents.push({ kind: 'bar', look: pick(['bar', 'branch', 'bird', 'balloons', 'laundry']), x: ctx.W + 40, y: gy - 46, w: 74, h: 22 }); // 머리 높이 (서 있으면 부딪히고, 누우면 통과)
         } else if (S.hearts < 5 && Math.random() < 0.8) {
           S.ents.push({ kind: 'heart', x: ctx.W + 40, y: gy - 100, w: 30, h: 28 });
@@ -171,10 +198,12 @@ export function playRun({ charId = 'bboy' } = {}) {
       return {
         update(dt) {
           if (S.finished && S.phase !== 'goal') return;
-          S.t += dt;
           if (ctx.input.taps.some((p) => p.y < ctx.H * 0.72)) jump();
           if (ctx.input.keys.ArrowUp || ctx.input.keys[' ']) { if (!S.kh) jump(); S.kh = true; } else S.kh = false;
-          if (ctx.input.keys.ArrowDown && S.y === 0) S.slide = Math.max(S.slide, 0.6);
+          if (ctx.input.keys.ArrowDown) { if (!S.kd) slideDown(); S.kd = true; } else if (S.kd) { S.kd = false; S.slideHold = false; }
+          if (S.coach) return; // ⏸ 코치 설명 중: 화면이 멈춰 있음
+          S.t += dt;
+          if (S.slideHold && S.y === 0) S.slide = Math.max(S.slide, 0.3); // 꾹 누르고 있으면 계속 슬라이드
 
           // 구간 진행
           const total = missions.length * MISSION_SEC;
@@ -203,12 +232,39 @@ export function playRun({ charId = 'bboy' } = {}) {
           // 🧁 부스터 컵케이크: 가끔 공중에 둥실 (먹으면 2단 점프 부스터 +1)
           S.boostT -= dt;
           if (S.boostT <= 0) { S.boostT = rand(9, 14); if (S.boost < 3) S.ents.push({ kind: 'boost', x: ctx.W + 40, y: GY() - rand(70, 120), w: 34, h: 32 }); }
-          // 시작할 때 크게: 2단 점프 부스터 · 슬라이드 안내
-          // 시작 연습: 2단 점프 → 컵케이크 → 슬라이드 (설명 + 연습 장애물)
-          S.tipTxt = S.t < 4.5 ? '⬆ 공중에서 한 번 더 = ⚡ 2단 점프!' : S.t < 9 ? '🧁 컵케이크 = 2단 점프 부스터 +1' : S.t < 14 ? '⬇ 슬라이드! 장애물 밑으로 쭉' : '';
-          if (!S.tut1 && S.t > 2) { S.tut1 = true; S.ents.push({ kind: 'crate', x: ctx.W + 60, y: GY(), w: 30, h: 32 }); }
-          if (!S.tut2 && S.t > 6) { S.tut2 = true; S.ents.push({ kind: 'boost', x: ctx.W + 40, y: GY() - 90, w: 34, h: 32 }); }
-          if (!S.tut3 && S.t > 10) { S.tut3 = true; S.ents.push({ kind: 'bar', look: 'laundry', x: ctx.W + 60, y: GY() - 46, w: 74, h: 22 }); }
+          // 🎓 시작 연습: ⬆ 점프 → ⬇ 슬라이드 → ⚡ 2단 점프 → ⬇ 꾹 길게 슬라이드 → 🧁 컵케이크 (처음 한 번씩은 멈추고 설명)
+          S.tipTxt = S.t > 17 && S.t < 21 ? '🧁 컵케이크 = 2단 점프 부스터 +1' : '';
+          const TUT = [
+            [1.2, () => ({ kind: 'crate', x: ctx.W + 60, y: GY(), w: 30, h: 32, tut: 'jump' })],
+            [4.6, () => ({ kind: 'bar', look: 'laundry', x: ctx.W + 60, y: GY() - 46, w: 74, h: 22, tut: 'slide' })],
+            [8.4, () => ({ ...bigPond(ctx.W + 60), tut: 'jump2' })],
+            [12.8, () => ({ ...longBar(ctx.W + 60), tut: 'long' })],
+            [17, () => ({ kind: 'boost', x: ctx.W + 40, y: GY() - 90, w: 34, h: 32 })],
+          ];
+          S.tutI ||= 0;
+          if (TUT[S.tutI] && S.t > TUT[S.tutI][0]) { S.ents.push(TUT[S.tutI][1]()); S.tutI++; }
+          for (const e of S.ents) {
+            if (!e.tut || e.coached) continue;
+            const front = e.x - (e.w || 30) * 0.31; // 장애물 앞쪽 끝
+            if (front - PX > 150) continue;
+            e.coached = true;
+            if (e.tut === 'jump') coach('jump', '<b class="t">⬆ 점프!</b> 상자 같은 <b>땅 위 장애물</b>은 뛰어넘어요<small>틀린 음식이 땅에 있을 때도 점프로 넘어가요</small>', jb);
+            else if (e.tut === 'slide') coach('slide', '<b class="t">⬇ 슬라이드!</b> 빨랫줄 · 나뭇가지 같은 <b>머리 높이 장애물</b>은 누워서 쭉<small>머리 높이로 날아오는 틀린 음식도 슬라이드로 피해요</small>', sb);
+            else if (e.tut === 'jump2') { S.boost = Math.max(1, S.boost); syncBoost(); coach('jump', '<b class="t">💧 큰 연못!</b> 한 번 점프로는 모자라요<small>먼저 ⬆ 점프 — 공중에서 한 번 더 누르면 ⚡ 2단 점프</small>', jb); e.mid = true; }
+            else if (e.tut === 'long') coach('slide', '<b class="t">🚇 긴 터널!</b> ⬇ 슬라이드를 <b>꾹 누르고 있으면</b> 길게 미끄러져요<small>터널을 다 지날 때까지 손을 떼지 마세요</small>', sb);
+          }
+          // ⚡ 2단 점프 연습: 첫 점프의 가장 높은 곳에서 한 번 더 멈춤
+          { const pond = S.ents.find((e) => e.mid && !e.mid2); if (pond && S.jumps === 1 && S.vy > -60) { pond.mid2 = true; coach('jump', '<b class="t">⚡ 지금 한 번 더!</b> 공중에서 점프 = 2단 점프<small>⚡ 2단 부스터를 1개 써요 · 🧁 컵케이크를 먹으면 다시 +1</small>', jb); } }
+          // ✨ 처음 50초: 다가오는 장애물에 맞는 버튼이 커졌다 작아졌다 반짝
+          if (S.t < HINT_UNTIL) {
+            let need = '';
+            for (const e of S.ents) {
+              if (e.done || e.x - (e.w || 30) * 0.31 - PX > 230 || e.x + (e.w || 30) * 0.31 < PX) continue;
+              if (e.kind === 'bar' || (e.kind === 'food' && !e.good && e.head)) { need = 'slide'; break; }
+              if (['crate', 'cone', 'snail', 'hedgehog', 'mushroom', 'kid', 'puddle'].includes(e.kind) || (e.kind === 'food' && !e.good)) { need = 'jump'; break; }
+            }
+            sb.classList.toggle('hint', need === 'slide'); jb.classList.toggle('hint', need === 'jump');
+          } else if (S.hintOff !== true) { S.hintOff = true; sb.classList.remove('hint'); jb.classList.remove('hint'); }
           // Ted 빼꼼
           peek.t -= dt;
           if (peek.t <= 0 && !peek.on) { peek.on = 2.6; peek.x = rand(ctx.W * 0.45, ctx.W - 50); peek.say = pick(PEEK_SAY); }
@@ -376,7 +432,7 @@ export function playRun({ charId = 'bboy' } = {}) {
             // 💡 처음(첫 미션 + 위험할 때) 다가오는 장애물에 어떻게 피할지 작은 힌트
             if ((S.t < MISSION_SEC * 1.2 || S.hearts <= 2) && !e.done && e.x > PX + 60 && e.x < PX + 300 && !['food', 'shot', 'heart', 'taco', 'boost'].includes(e.kind)) {
               const isBar = e.kind === 'bar';
-              tag(gc, isBar ? '⬇ 슬라이드!' : '⬆ 점프!', e.x, (isBar ? e.y - 40 : e.y - (e.h || 30) - 30), { size: 13, bg: isBar ? '#CFE6FF' : '#FFE59A', pad: 5 });
+              tag(gc, isBar ? (e.long ? '⬇ 꾹 길게 슬라이드!' : '⬇ 슬라이드!') : e.big ? '⚡ 2단 점프!' : '⬆ 점프!', e.x, (isBar ? e.y - 40 : e.y - (e.h || 30) - 30), { size: 13, bg: isBar ? '#CFE6FF' : '#FFE59A', pad: 5 });
             }
             if (e.kind === 'food' || e.kind === 'shot') {
               gc.fillStyle = 'rgba(255,255,255,.85)'; gc.beginPath(); gc.arc(e.x, e.y - e.h / 2, 22, 0, 7); gc.fill();
@@ -400,7 +456,7 @@ export function playRun({ charId = 'bboy' } = {}) {
               gc.globalAlpha = 1;
               if (e.lily) { gc.fillStyle = '#5FB85A'; gc.beginPath(); gc.ellipse(e.x - e.w * 0.25, gy + 4, 7, 3, 0, 0.3, Math.PI * 2 - 0.3); gc.lineTo(e.x - e.w * 0.25, gy + 4); gc.fill(); }
               if (e.duck) { const dx = e.x + e.w * 0.22; const dy = gy + 1 + Math.sin(S.t * 4) * 1.2; gc.fillStyle = '#FFD43B'; gc.beginPath(); gc.ellipse(dx, dy, 7, 4.5, 0, 0, 7); gc.arc(dx + 4, dy - 5, 3.5, 0, 7); gc.fill(); gc.fillStyle = '#F2A01E'; gc.fillRect(dx + 7, dy - 6, 3, 2); gc.fillStyle = '#2B2350'; gc.beginPath(); gc.arc(dx + 5, dy - 6, 0.9, 0, 7); gc.fill(); }
-              if (!e.tip) tag(gc, '💧 점프!', e.x, gy - 22, { size: 11, bg: '#E2F4FF', pad: 5 });
+              if (!e.tip) tag(gc, e.big ? '💧 큰 연못 · ⚡ 2단 점프!' : '💧 점프!', e.x, gy - 22, { size: e.big ? 13 : 11, bg: '#E2F4FF', pad: 5 });
             } else if (e.kind === 'snail' || e.kind === 'hedgehog' || e.kind === 'mushroom') {
               drawCute(gc, e.kind, e.x, gy, S.t);
             } else if (e.kind === 'cone') {
@@ -570,7 +626,13 @@ function drawCute(g, k, x, gy, t) {
 /** 머리 높이 장애물 (슬라이드로 통과): 빨래줄 · 나뭇가지 · 새 · 풍선 · 막대 */
 function drawSlideObs(g, e, gy, t) {
   const ink = '#2B2350'; const x = e.x; const y = e.y - e.h; g.lineWidth = 2.2; g.strokeStyle = ink;
-  const label = () => tag(g, '⬇ 슬라이드', x, y - 14, { size: 11, bg: '#fff' });
+  const label = () => tag(g, e.long ? '⬇ 꾹 길게!' : '⬇ 슬라이드', x, y - 14, { size: 11, bg: '#fff' });
+  if (e.look === 'tunnel') { // 🚇 긴 터널: 기둥 여러 개 + 긴 지붕 (꾹 눌러 길게 슬라이드)
+    const L = x - e.w / 2; g.fillStyle = '#8E6CF0'; g.beginPath(); g.roundRect(L, y - 8, e.w, e.h + 8, 8); g.fill(); g.stroke();
+    g.fillStyle = '#FFD43B'; for (let k = 14; k < e.w - 10; k += 34) { g.beginPath(); g.arc(L + k, y + 4, 4, 0, 7); g.fill(); }
+    g.fillStyle = '#6B4FC8'; for (let k = 0; k <= e.w; k += Math.max(60, e.w / 4)) { g.fillRect(Math.min(L + k, L + e.w - 8), y + e.h, 8, gy - y - e.h); }
+    label(); return;
+  }
   if (e.look === 'branch') {
     g.fillStyle = '#8A5A35'; g.fillRect(x - e.w / 2 - 20, y + 4, e.w + 20, 9); g.strokeRect(x - e.w / 2 - 20, y + 4, e.w + 20, 9);
     g.fillStyle = '#5FB85A'; [-24, -4, 16, 30].forEach((dx, k) => { g.beginPath(); g.ellipse(x + dx, y + 4 + (k % 2) * 4, 12, 7, 0.3, 0, 7); g.fill(); g.stroke(); });
