@@ -383,3 +383,5 @@
 .mg-coach .cc-go b { font-weight: 400; color: #fff; }
 .mg-coach .cc-card.l .cc-go { text-align: left; } .mg-coach .cc-card.r .cc-go { text-align: right; }
 @media (prefers-reduced-motion: reduce) { .mg-btn.hint, .mg-btn.coach { animation: none; } }
+.mg-intro .mg-card #mgGo { bottom: 10px; box-shadow: 0 -10px 18px 6px rgba(255, 251, 240, .95), 0 6px 0 #D99A2B; animation: goPulse 1.4s ease-in-out infinite; }
+@keyframes goPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.035); } }
