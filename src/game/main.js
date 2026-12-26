@@ -341,6 +341,7 @@ function title() {
       <p>주사위를 굴려 「문장의 성」까지!</p>
     </div>
     <div class="title-btns">
+      <div class="resume-note"><b>💾 하다가 나가도 <mark>나중에 이어하기 가능!</mark></b><small>자동 저장 · 같은 기기와 브라우저면 멈춘 칸부터</small></div>
       ${can ? `<button class="primary big" id="cont">이어하기 · ${esc(sv.name)} (${sv.pos}/${board.cells.length - 1}칸)</button>` : ''}
       <button class="${can ? 'ghost big' : 'primary big'}" id="new">${can ? '처음부터 새로 하기' : '시작하기 ▶'}</button>
       <button class="ghost big study-btn" id="study">📚 출발 전 개념 학습</button>

@@ -224,3 +224,9 @@ img.face { border-radius: 50%; background: radial-gradient(circle at 50% 35%, #F
 .title-screen .arcade-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; min-height: 56px; border-radius: 18px; text-decoration: none; font-family: 'Jua', sans-serif; font-size: 20px; color: #FFE9A8; background: linear-gradient(180deg, #16305E, #0D2144); border: 3px solid #C9A84C; box-shadow: 0 5px 0 #071328, 0 8px 18px rgba(13, 33, 68, .3); }
 .title-screen .arcade-btn small { font-family: 'Noto Sans KR', sans-serif; font-size: 12px; font-weight: 700; color: #F4E9C8; opacity: .9; }
 .title-screen .arcade-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #071328; }
+
+/* 💾 첫 화면: 나갔다 와도 이어하기 가능 안내 */
+.resume-note { text-align: center; background: #fff; border: 3px solid #E21E8C; border-radius: 18px; padding: 9px 10px 10px; color: var(--plum); box-shadow: 0 6px 18px rgba(80, 50, 120, .25); word-break: keep-all; }
+.resume-note b { display: block; font-family: var(--cute); font-weight: 400; font-size: clamp(16px, 4.9vw, 20px); line-height: 1.35; }
+.resume-note mark { color: #C4126F; background: linear-gradient(transparent 55%, #FFE45C 55%); padding: 0 2px; white-space: nowrap; }
+.resume-note small { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.4; font-weight: 700; color: #5A4E7A; }
